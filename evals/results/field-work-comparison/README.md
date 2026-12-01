@@ -94,3 +94,33 @@ of model execution across two sessions. The released Harness used 7,298 tokens
 and 158.9 seconds in one session. The candidate used 7,938 tokens and 166.2
 seconds in one. These timings exclude user and evaluator waiting time. This is
 one observed route to acceptance on one product, with no known minimum.
+
+## Broader qualification against the released engineering benchmark
+
+After the field study we ran all 42 natural trials in the v0.12.0 benchmark on
+the exact candidate runtime from PR #20. The 19 cases, rubric and release
+criteria were held fixed. Fresh candidate sessions used the same model, tools,
+and evaluation inputs. All 42 prior no-Harness control receipts matched those
+inputs and verified absence of the plugin.
+
+| Engineering benchmark | Trials passing | Output tokens | Median model seconds |
+| --- | ---: | ---: | ---: |
+| No Harness, matched historical controls | 25/42 | 45,482 | 28.8 |
+| Released v0.12.0 | 42/42 | 91,410 | 44.8 |
+| v0.13.0 candidate | 42/42 | 96,273 | 41.3 |
+
+Independent review scored the candidate 585/588 across the seven dimensions.
+In one critical deadline trial the authors' aggregate assertion could also
+have passed if lock acquisition had never been reached. The reviewer directly
+checked that acquisition was reached and the commit remained blocked on that
+same submitted model. The original evidence lost one point. All trials met
+the frozen release gate. Measuring the cohorts at different times limits the
+wall-time comparison. The broad result supports promoting this candidate while
+the field results identify where the added guidance costs more for the same
+user outcome.
+
+The tested source was `83faa28b6d8d4e7dd028f15a8e7870e63f69083c`. The
+plugin tree was `2fa373584c0df5a8121dd694bbc4e97824a8998a` and the
+evaluation tree was `792568f26d77041b53bd316a04fbbbedc1ce7c66`. The
+independently graded rollup has SHA-256
+`815c98053a84bfcdcc114b032a129c4db3033858637187bf3bc7d130f7a97050`.
