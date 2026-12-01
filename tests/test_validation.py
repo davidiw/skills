@@ -185,6 +185,25 @@ class ProfileDiscoveryTest(unittest.TestCase):
         self.assertTrue(evidence)
         self.assertTrue(all(not Path(item["path"]).is_absolute() for item in evidence))
 
+    def test_github_actions_paths_do_not_imply_application_workflows(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repository = Path(directory)
+            workflows = repository / ".github" / "workflows"
+            workflows.mkdir(parents=True)
+            (workflows / "ci.yml").write_text("name: CI\n")
+            (workflows / "publish.yml").write_text("name: Publish\n")
+
+            capabilities = scan_repository(repository)["capabilities"]
+            self.assertFalse(capabilities["durable_work"]["suggested"])
+            self.assertTrue(capabilities["artifact_publication"]["suggested"])
+
+            application = repository / "src" / "workflows"
+            application.mkdir(parents=True)
+            (application / "orders.py").write_text("def process_order(): pass\n")
+            durable_work = scan_repository(repository)["capabilities"]["durable_work"]
+            self.assertTrue(durable_work["suggested"])
+            self.assertEqual([item["path"] for item in durable_work["evidence"]], ["src/workflows/orders.py"])
+
     def test_backend_server_and_api_roots_are_not_multiple_clients(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             repository = Path(directory)

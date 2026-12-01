@@ -20,6 +20,11 @@ review receipts remain valid for their exact revision and scope. No new
 mandatory adversarial pass, release gate, role inventory, or publication
 authority is introduced.
 
+Discovery now excludes GitHub Actions workflow paths from the application
+durable-work owner rule. If an accepted profile enabled `durable_work` solely
+from that directory, rerun discovery and review the capability against the
+application source before updating the profile.
+
 ## 0.11.0 - 2026-11-08
 
 Clarifies compact-first placement, milestone stopping conditions and prepared

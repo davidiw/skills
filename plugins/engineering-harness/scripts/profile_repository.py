@@ -181,6 +181,8 @@ def _rule_match(rule: SignalRule, relative: str, content: str) -> bool:
         return False
     if first == "deploy" and rule.capability not in {"generated_artifacts", "artifact_publication", "shared_production_state"}:
         return False
+    if rule.name == "durable-owner-path" and relative.startswith(".github/workflows/"):
+        return False
     if rule.path_pattern and re.search(rule.path_pattern, relative.lower()):
         return True
     if not rule.content_terms:
