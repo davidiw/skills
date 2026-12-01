@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.0 - unreleased
+## 0.12.0 - 2026-12-01
 
 Adds a coordinator completion loop for delegated work. Workers and bounded
 reviewers can hand back early findings or blockers, while the coordinator keeps
@@ -15,8 +15,8 @@ coverage remains uncertain.
 
 Migration from 0.11.0: match each requested outcome to its evidence in the
 existing handback. A table can help with multiple outcomes. Preserve reviewer
-coverage limits and route concrete gaps back through correction and focused verification. Existing
-review receipts remain valid for their exact revision and scope. No new
+coverage limits and route concrete gaps back through correction and focused
+verification. Existing review receipts remain valid for their exact revision and scope. No new
 mandatory adversarial pass, release gate, role inventory, or publication
 authority is introduced. For a launch gate, the coordinator sends the evidence
 to the assigned independent reviewer. An ordinary source review can proceed
@@ -51,7 +51,7 @@ proof handoffs.
 The experience owners now cover creating a first working slice from a brief
 and evolving it after feedback. The implicit router advertises creation,
 evolution, and review. Reuse explicit design authority and preserve settled
-constraints. These refinements retain the unreleased 0.12.0 version.
+constraints.
 
 ## 0.11.0 - 2026-11-08
 
