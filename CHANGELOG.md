@@ -9,13 +9,13 @@ blocked state and continues authorized correction and proof until every outcome
 is verified or no authorized action can advance the remaining outcome. During
 bounded discovery the reviewer records blockers as they arise and continues on
 the pinned revision. After discovery, the author batches corrections and the
-same reviewer verifies the delta. Broad, cross-owner
-or reopened work uses an independent read-only evidence check and can reuse
-a reviewer whose context stayed independent.
+same reviewer verifies the delta. For broad, cross-owner or reopened work,
+a coordinator can reuse an independent reviewer when evidence conflicts or
+coverage remains uncertain.
 
-Migration from 0.11.0: coordinators should add an outcome/evidence table to
-their existing task or review packet, preserve reviewer coverage limits, and
-route concrete gaps back through correction and focused verification. Existing
+Migration from 0.11.0: match each requested outcome to its evidence in the
+existing handback. A table can help with multiple outcomes. Preserve reviewer
+coverage limits and route concrete gaps back through correction and focused verification. Existing
 review receipts remain valid for their exact revision and scope. No new
 mandatory adversarial pass, release gate, role inventory, or publication
 authority is introduced.

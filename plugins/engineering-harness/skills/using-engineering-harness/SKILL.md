@@ -13,7 +13,9 @@ Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
 For requests limited to planning or critique, inspect and propose without
-changing production. To build or redesign a product experience, follow the
+changing production. If implementing a proposal would change a protected
+boundary, name the independent review it would trigger and why. To build or
+redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
 ## Select the path

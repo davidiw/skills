@@ -83,14 +83,13 @@ may report a clean scoped result while author proof, a required correction, or a
 cooperating caller remains unverified. Preserve that distinction and continue
 the coordinator completion loop in the change-classification contract.
 
-For the conditional completion check, reuse the existing independent read-only
-reviewer if its context remains separate from the builder's private reasoning.
-Launch a fresh read-only reviewer only when no suitable reviewer is available.
-Supply the original request, amendments, exact candidate revision,
-outcome/evidence table and explicit coverage limits. The check
-must answer only whether each requested outcome has sufficient evidence. It may
-identify a gap or confirm closure, but it does not reopen a general audit,
-replace a required independent gate, or extend the adversarial review budget.
+When the coordinator seeks a second judgment on coverage, reuse an independent
+read-only reviewer whose context stayed separate from the builder's reasoning.
+If a fresh reviewer is needed, ask only which requested outcome lacks proof
+at the corrected revision. Supply the request, amendments, evidence and limits.
+If a reviewer is unavailable, use direct replay where it settles the question
+and identify any remaining uncertainty. Required independent gates still need
+their own receipts.
 
 Wait for the complete handback before editing its snapshot or acting on partial
 findings. Continue independent work elsewhere; prefer 60-second bounded
