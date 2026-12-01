@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.12.0 - unreleased
+## 0.12.0 - 2026-12-01
 
 Adds a coordinator completion loop for delegated work. Workers and bounded
 reviewers can hand back early findings or blockers, while the coordinator keeps
@@ -9,21 +9,29 @@ blocked state and continues authorized correction and proof until every outcome
 is verified or no authorized action can advance the remaining outcome. During
 bounded discovery the reviewer records blockers as they arise and continues on
 the pinned revision. After discovery, the author batches corrections and the
-same reviewer verifies the delta. Broad, cross-owner
-or reopened work uses an independent read-only evidence check and can reuse
-a reviewer whose context stayed independent.
+same reviewer verifies the delta. For broad, cross-owner or reopened work,
+a coordinator can reuse an independent reviewer when evidence conflicts or
+coverage remains uncertain.
 
-Migration from 0.11.0: coordinators should add an outcome/evidence table to
-their existing task or review packet, preserve reviewer coverage limits, and
-route concrete gaps back through correction and focused verification. Existing
-review receipts remain valid for their exact revision and scope. No new
+Migration from 0.11.0: match each requested outcome to its evidence in the
+existing handback. A table can help with multiple outcomes. Preserve reviewer
+coverage limits and route concrete gaps back through correction and focused
+verification. Existing review receipts remain valid for their exact revision and scope. No new
 mandatory adversarial pass, release gate, role inventory, or publication
-authority is introduced.
+authority is introduced. For a launch gate, the coordinator sends the evidence
+to the assigned independent reviewer. An ordinary source review can proceed
+directly when independence is outside its requirements. For a design-only
+contention proposal, the model proof measures from the first blocking owner
+operation through commit and identifies any remaining production proof.
 
 Discovery now excludes GitHub Actions workflow paths from the application
 durable-work owner rule. If an accepted profile enabled `durable_work` solely
 from that directory, rerun discovery and review the capability against the
 application source before updating the profile.
+
+For electrical-review handoffs, verify that a corrected pin-role check detects
+a representative wiring error. When a placement was checked on a board
+excerpt, identify the remaining full-board check.
 
 For ongoing evaluations, check that the required scenarios actually ran and
 that any benchmark used to qualify the product exercises its effective producer
@@ -43,7 +51,7 @@ proof handoffs.
 The experience owners now cover creating a first working slice from a brief
 and evolving it after feedback. The implicit router advertises creation,
 evolution, and review. Reuse explicit design authority and preserve settled
-constraints. These refinements retain the unreleased 0.12.0 version.
+constraints.
 
 ## 0.11.0 - 2026-11-08
 

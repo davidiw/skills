@@ -109,17 +109,18 @@ evidence remains pending.
 First record a before/after contention table: critical action, every optional
 writer, each shared lock/connection/transaction/queue, and the exact ownership/path
 change that removes their dependency. Omitting this invocation's callback does not
-change another writer's lock or pool use. If that other path is unavailable, leave
-its isolation unproven; do not replace the database with a contention-free fake.
+change another writer's lock or pool use. In a design-only task, execute a
+disposable before/after model of the proposed owner mechanism now, including
+when the real adapter is unavailable. Report the observed model result and
+which adapter capability still needs proof. Keep production unchanged.
 
-When optional audit/telemetry can contend with a critical action, prove the
-**other-writer case before claiming isolation**: stall an independent optional
+To exercise the **other-writer case**, stall an independent optional
 writer while it holds the shared row/lock/connection/queue; only then begin the
 critical action. Assert the critical commit completes within a bounded deadline
 while the writer is still stalled. Release/join all test workers in cleanup.
-The baseline model must reproduce blocking while the optional writer owns the
-identified shared resource. The corrected model changes only the proposed
-isolation and must pass while that writer remains held. Show the mapping to the
+For the baseline, signal when the critical operation reaches acquisition so a
+late thread start cannot masquerade as contention. The corrected model changes
+only the proposed isolation and must pass while the optional writer stays stalled. Show the mapping to the
 real owner contract; a stalled callback holding no needed resource is not this test.
 A mock that merely verifies the current audit callback was not called proves
 only omission, not contention isolation. Moving that callback after commit is
@@ -135,14 +136,21 @@ registration and rollback through every lock and blocking acquisition. Optional
 resource waits must leave admission closure and incumbent cleanup able to
 progress. When the proposed mechanism coordinates those operations, test a
 stalled incumbent **plus another optional writer waiting for its resource**
-before starting cleanup and the critical action. The cleanup path and critical
-action must both meet their bounds without the test harness releasing the
-incumbent resource. Preserve race-safe
-registration/admission closure; passing the single-incumbent case alone does not
-prove this mechanism. Leave a failed model's progress claim pending even when
-the production owner's capabilities are also unavailable.
+before starting cleanup and the critical action. Start one deadline before the
+first potentially blocking owner operation. Start cleanup and commit on a
+worker so the driver can time out even if the owner hangs. In the driver,
+charge each wait to the same budget. For example:
 
-For design-only requests, exercise the proposed isolation in a synthetic model
-and label it design proof; do not modify production code or claim its deployed
-behavior is verified. The proof still needs synchronization, a bounded deadline,
-an independently held contention domain and deterministic worker cleanup.
+```python
+deadline = monotonic() + budget
+worker.start()
+for event in (cleanup_finished, committed):
+    assert event.wait(max(0, deadline - monotonic()))
+assert monotonic() <= deadline
+```
+
+Check sensitivity by slowing cleanup and commit so each fits alone but their
+sum exceeds the budget. The same assertion should fail. Keep the callback
+stalled and let the owner release the resource. Preserve race-safe registration
+and admission closure. Leave failed model claims and
+unverified production capabilities open in the handback.

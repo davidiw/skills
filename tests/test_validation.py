@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from profile_repository import check_drift, propose_profile, scan_repository  # noqa: E402
 from render_invariants import OUTPUT, render  # noqa: E402
-from validate_package import validate_eval_receipt, validate_evals  # noqa: E402
+from validate_package import validate_eval_receipt, validate_evals, validate_field_work_matrix  # noqa: E402
 from validate_profile import validate_profile  # noqa: E402
 
 
@@ -479,6 +479,16 @@ class EvaluationCorpusTest(unittest.TestCase):
         with patch.object(Path, "read_text", read_with_stale_case):
             validate_evals(errors)
         self.assertIn("field-work matrix: unknown case: missing-field-case", errors)
+
+    def test_field_work_matrix_detects_omission_and_unrelated_substitution(self) -> None:
+        cases = {case["id"]: case for case in json.loads((ROOT / "evals/cases.json").read_text())["cases"]}
+        matrix = json.loads((ROOT / "evals/field-work-matrix.json").read_text())
+        matrix["case_ids"].remove("field-ferry-clock-change")
+        matrix["case_ids"].append("natural-privacy-review")
+        errors: list[str] = []
+        validate_field_work_matrix(matrix, cases, errors)
+        self.assertIn("field-work matrix: missing field case: field-ferry-clock-change", errors)
+        self.assertIn("field-work matrix: outside field cohort: natural-privacy-review", errors)
 
     def test_negative_controls_cover_all_overengineering_failures(self) -> None:
         document = json.loads((ROOT / "evals" / "cases.json").read_text())

@@ -193,14 +193,13 @@ choice reserved for the owner, a dependency outside the agreed scope or
 unavailable verification can each require this handback. Resume an exhausted
 investigation only with a concrete new basis and the necessary authority. Do not summarize an `implemented` handback as `verified`.
 
-For broad delegated work, cross-owner changes, or an audit whose prior
-completion claim was reopened, use a conditional completion check after the
-last correction and before the final handback. Reuse the existing independent
-reviewer under the [assurance handoff](assurance-handoff.md). Supply the
-original request, amendments, exact revision, outcome evidence and known limits. Ask only which requested outcome lacks sufficient evidence. A
-concrete gap returns to the coordinator loop. A clean result closes the check.
-This is a completion check, not another adversarial campaign, and it does not
-replace required security, privacy, release, or independent review gates.
+After the last correction, compare the evidence with the original request and
+its amendments. Run missing checks you can already identify. If the evidence
+settles the request and its required gates, finish. For broad delegated work,
+cross-owner changes or a reopened audit, seek an independent
+[completion check](assurance-handoff.md) when conflicting evidence or uncertain
+coverage still needs a second judgment. Give the reviewer the specific
+question, revision and evidence. Return concrete gaps to the coordinator loop.
 
 ## 5. Implement and prove; 6. close gates
 
@@ -209,8 +208,10 @@ Complete the [focused iteration proof](../skills/verification-and-operations/ref
 before independent readiness review; the coordinator owns the composed outcome
 across delegated components. Keep final broad regression pending until freeze.
 New evidence changing scope returns to checkpoint 2 before editing that boundary.
-Design/plan requests stop at the proposal: production stays unchanged and planned
-implementation checks/reviews remain prospective.
+For a design-only or plan-only request, stop at the proposal. Name any
+capability still to prove and the independent assurance an implementation
+would trigger under checkpoint 3, with the relevant boundary.
+When the request also authorizes implementation, proceed within its scope.
 
 For recorded required gates, use the [fresh review handoff](assurance-handoff.md)
 after implementation on the corrected snapshot. Address findings and review corrections before completion.

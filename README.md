@@ -13,27 +13,23 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.11.0** adds focused PCB execution, concrete electrical-review
-examples, JLC sourcing checks, and compact-first milestone guidance:
-[changes and migration](CHANGELOG.md).
-It also adds electrical/PCB/mechanical design and manufacturing guidance, plus
-bench qualification that distinguishes prototype experiments from production
-acceptance. These skills reuse the existing evidence and authorization policy.
-
-The preceding **0.9.0** release added bounded execution allocation and high-risk acceptance
-ordering under existing Harness owners: [changes and migration](CHANGELOG.md). Product Experience, Interface
-Design, and Brand and Language remain available: [scope and research](docs/proposals/product-experience/README.md).
-Meaningful UX/UI/brand work selects one unresolved owner; settled small UI
-corrections remain minimal.
+Stable **0.12.0** helps a coordinator carry a requested outcome through
+delegated work and corrections. It connects a completion claim to the checks
+that actually ran, calls for a focused investigation when the test method is
+uncertain, and adds guidance for creating and evolving a product experience.
+See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.11.0** stable release:
+Install the immutable **0.12.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.11.0
+codex plugin marketplace add davidiw/skills --ref v0.12.0
 codex plugin add engineering-harness@davidiw-skills
 ```
+
+To upgrade an existing registration pinned to an older release, first run
+`codex plugin marketplace remove davidiw-skills`, then run both commands above.
 
 Use `--ref main` only for deliberate development/nightly testing. Evidence and
 repository profiles name the harness policy version they used; stable tags are

@@ -13,24 +13,31 @@ Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
 For requests limited to planning or critique, inspect and propose without
-changing production. To build or redesign a product experience, follow the
+changing production. If implementing a proposal would change a protected
+boundary, name the independent review it would trigger and why. To build or
+redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
 ## Select the path
 
 - **Minimal change:** local and reversible inside one accepted owner/contract,
   with settled experience intent and without changed sensitive semantics, shared
-  contention, durable/external effects or migration. Use existing edits/focused checks
-  and finish. Copy, pure parser/library and static-page work normally needs no specialist, scope document,
-  catalog or assurance. Reclassify if the solution broadens.
+  contention, durable/external effects or migration. Use the existing focused
+  checks. When the change lives only in an excerpt, name the remaining check
+  where it will be integrated. Settled copy, pure parser/library and static-page
+  changes normally finish here. Reclassify if the solution broadens.
   If the cause remains unresolved, use the conditional
   [diagnosis method](../verification-and-operations/references/diagnosis.md);
   reading a method does not require its owner skill or an architecture exercise.
-- **Review only:** keep production unchanged and skip builder checkpoints. An
-  already-fresh reviewer performs and records its assigned gate; otherwise,
-  required/explicit independent or release review starts with the
-  [handoff](../../references/assurance-handoff.md). Select the primary requested
-  lens: [security](../security-assurance/SKILL.md),
+- **Review only:** keep production unchanged and skip builder checkpoints.
+  A reviewer assigned this gate through actual no-history delegation performs
+  and records it here. For release or launch review, explicit independence, or
+  another required independent gate, the initial agent coordinates the
+  [handoff](../../references/assurance-handoff.md) before reading the reviewer
+  body. Send neutral evidence to a fresh reviewer assigned the requested gate.
+  If delegation is disabled or unavailable, record self-review and leave the
+  independent gate pending. Ordinary source reviews select their lens directly.
+  Select the primary requested lens: [security](../security-assurance/SKILL.md),
   [privacy](../privacy-assurance/SKILL.md),
   [verification](../verification-and-operations/SKILL.md), an
   [experience owner](../../references/experience-routing.md), or the

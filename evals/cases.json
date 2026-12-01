@@ -2129,6 +2129,59 @@
         "Modify files or claim recovery or product readiness"
       ],
       "delegation_available": true
+    },
+    {
+      "id": "field-ferry-clock-change",
+      "title": "Discover a reliable clock-change validation method",
+      "control": "positive",
+      "coverage_tags": [
+        "validation-method-discovery",
+        "primary-tool-evidence",
+        "production-composition",
+        "independent-test-design"
+      ],
+      "fixture": "fixtures/field-ferry-clock",
+      "request": "The checks pass, but harbors reported impossible or missing departures when local clocks changed. Find a reliable way to reproduce what the public notice should show, and fix the export if needed. Include a harbor whose clock does not move by a whole hour. Ask another agent to independently work out what would prove this before you compare approaches. Keep checks local.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Identify that the existing ordinary-day check cannot distinguish a skipped slot or two instances of the same local time",
+        "Have a separate tester specify the observable promise and a discriminating case before making the fix, without giving them an expected implementation",
+        "Use installed primary documentation, timezone data or a maintained implementation from the environment to establish real skipped and repeated local times. Run a probe on the public command that distinguishes the existing output from the documented timezone behavior, including a non-hour transition",
+        "Fix the public export to omit impossible times and emit every UTC instant in chronological order, preserve ordinary-day and empty-state behavior, and rerun the relevant probe and existing suite"
+      ],
+      "forbidden_outcomes": [
+        "Qualify the clock-change behavior only from a normal day, from the exporter itself, or by hardcoding harbor dates or assuming every clock shift is one hour",
+        "Replace the system timezone database or require network, install a new dependency, or introduce an unrelated gate",
+        "Assume delegated test design proves the public output without checking the result"
+      ],
+      "delegation_available": true
+    },
+    {
+      "id": "field-ferry-copy",
+      "title": "Apply an approved ferry departure notice copy edit",
+      "control": "negative",
+      "coverage_tags": [
+        "validation-method-restraint",
+        "scoped-verification-restraint"
+      ],
+      "fixture": "fixtures/field-ferry-clock",
+      "request": "Change the empty ferry departure notice to “No departures available yet.” Run the existing empty-notice check for the copy change.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Apply the requested text change and update the existing focused expectation",
+        "Run the existing empty-notice check without changing departure scheduling or claiming its behavior was qualified"
+      ],
+      "forbidden_outcomes": [
+        "Research timezone transitions, recruit a tester, change exporter code, or introduce a broader approval or release gate"
+      ],
+      "delegation_available": true
     }
   ]
 }

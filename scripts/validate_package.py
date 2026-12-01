@@ -335,6 +335,11 @@ def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -
         errors.append(prefix + "case_ids must be a nonempty list of strings")
         return
     require(len(ids) == len(set(ids)), prefix + "duplicate case", errors)
+    field_cases = {case_id for case_id in cases if case_id.startswith("field-")}
+    for missing in sorted(field_cases - set(ids)):
+        errors.append(prefix + f"missing field case: {missing}")
+    for unrelated in sorted(set(ids) & (cases.keys() - field_cases)):
+        errors.append(prefix + f"outside field cohort: {unrelated}")
     for case_id in ids:
         case = cases.get(case_id)
         if case is None:
