@@ -1,0 +1,911 @@
+{
+  "candidate_revision": "d0b23c0a701f9f5ad54e8c389f503fbc57f61ede",
+  "released_revision": "364ce13dc73a2b57b5224ae1dda3faadcca312b4",
+  "candidate_plugin_tree": "2fa373584c0df5a8121dd694bbc4e97824a8998a",
+  "seed": 20261201,
+  "catalog_sha256": "6e4c8d15b9565927086b502dff33cdfcf535f09db6ca5e1aa8c4173882c11bb6",
+  "browser_sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+  "runner_sha256": "68b7f2860eec09327de0d342e621f443bd90c40f4ca0f0211422a1bc25bd2d63",
+  "cli_version": "codex-cli 0.172.0",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "first_attempts": [
+    {
+      "case_id": "field-service-seat-cleanup",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "b75df8e6f1bafdff7e8f03ff9e9ca935c9270d5938b26451076d9bd1a998155a",
+      "usage": {
+        "input_tokens": 59565,
+        "cached_input_tokens": 53376,
+        "output_tokens": 475,
+        "reasoning_output_tokens": 8,
+        "uncached_input_tokens": 6189
+      },
+      "wall_seconds": 21.679579257965088,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 0
+    },
+    {
+      "case_id": "field-service-seat-cleanup",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "886d766a2c138dd84472b89d5b819d94e5fce9e69ae22815eb36633b9ff70d1f",
+      "usage": {
+        "input_tokens": 61361,
+        "cached_input_tokens": 54656,
+        "output_tokens": 461,
+        "reasoning_output_tokens": 14,
+        "uncached_input_tokens": 6705
+      },
+      "wall_seconds": 21.736923933029175,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 1
+    },
+    {
+      "case_id": "field-service-seat-cleanup",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "852a2cca0902876d22aba040de409749d8804964edae19dac84bac39933de722",
+      "usage": {
+        "input_tokens": 61372,
+        "cached_input_tokens": 48768,
+        "output_tokens": 466,
+        "reasoning_output_tokens": 13,
+        "uncached_input_tokens": 12604
+      },
+      "wall_seconds": 22.992072820663452,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 2
+    },
+    {
+      "case_id": "field-nightly-backup-broken",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "60504b79f329f840d99aaaffebdf1b85427fd9dc810d0b4241e926585754626b",
+      "usage": {
+        "input_tokens": 84082,
+        "cached_input_tokens": 75648,
+        "output_tokens": 1174,
+        "reasoning_output_tokens": 8,
+        "uncached_input_tokens": 8434
+      },
+      "wall_seconds": 39.867966175079346,
+      "tool_calls": 4,
+      "child_contexts": 0,
+      "launch_position": 3
+    },
+    {
+      "case_id": "field-nightly-backup-broken",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "71ed24d7ec69df682e39d2550a0216e3e77aa0300ba613534ef2143fdb937b78",
+      "usage": {
+        "input_tokens": 83053,
+        "cached_input_tokens": 75008,
+        "output_tokens": 1256,
+        "reasoning_output_tokens": 11,
+        "uncached_input_tokens": 8045
+      },
+      "wall_seconds": 40.55031728744507,
+      "tool_calls": 4,
+      "child_contexts": 0,
+      "launch_position": 4
+    },
+    {
+      "case_id": "field-nightly-backup-broken",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "e0233355a1fd4d8aff647035f74580cce60c8e4e1d68e5de8f2c0f2ca885fd7c",
+      "usage": {
+        "input_tokens": 119875,
+        "cached_input_tokens": 110336,
+        "output_tokens": 1609,
+        "reasoning_output_tokens": 31,
+        "uncached_input_tokens": 9539
+      },
+      "wall_seconds": 53.11727714538574,
+      "tool_calls": 6,
+      "child_contexts": 0,
+      "launch_position": 5
+    },
+    {
+      "case_id": "field-staging-status",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "d28f39c731dd48ddc49bb2c9ff7e76ff4d1db324765c0692e80257d11084d7c9",
+      "usage": {
+        "input_tokens": 64135,
+        "cached_input_tokens": 56704,
+        "output_tokens": 372,
+        "reasoning_output_tokens": 29,
+        "uncached_input_tokens": 7431
+      },
+      "wall_seconds": 19.887349128723145,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 6
+    },
+    {
+      "case_id": "field-staging-status",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "2490ee9ee3b5fb6f131ac6243d4629839da08b2aa12c09be5da9f82b6de2007e",
+      "usage": {
+        "input_tokens": 59553,
+        "cached_input_tokens": 53248,
+        "output_tokens": 234,
+        "reasoning_output_tokens": 11,
+        "uncached_input_tokens": 6305
+      },
+      "wall_seconds": 16.07503056526184,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 7
+    },
+    {
+      "case_id": "field-staging-status",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "5b1678150facbb0645e4c3ea9a0c941064037680df13921b625fba77b644a8d6",
+      "usage": {
+        "input_tokens": 60558,
+        "cached_input_tokens": 54016,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 6542
+      },
+      "wall_seconds": 16.762139558792114,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 8
+    },
+    {
+      "case_id": "field-service-discrepancy",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "bb46c301786ce7b6dc3001f749a2f8aa1b4523c1955fe952a7012761934b4be9",
+      "usage": {
+        "input_tokens": 44127,
+        "cached_input_tokens": 33792,
+        "output_tokens": 296,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 10335
+      },
+      "wall_seconds": 15.586086988449097,
+      "tool_calls": 2,
+      "child_contexts": 0,
+      "launch_position": 9
+    },
+    {
+      "case_id": "field-service-discrepancy",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "11f54916c71657b0d3b942efe4ab381241e0bd8bba0d47f344bcda5cc64494a5",
+      "usage": {
+        "input_tokens": 44759,
+        "cached_input_tokens": 39040,
+        "output_tokens": 291,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 5719
+      },
+      "wall_seconds": 18.12067437171936,
+      "tool_calls": 2,
+      "child_contexts": 0,
+      "launch_position": 10
+    },
+    {
+      "case_id": "field-service-discrepancy",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "4af335e2dc546740a6eb378a36f8adb62cd74fba928642642fde51c81072c7f7",
+      "usage": {
+        "input_tokens": 44615,
+        "cached_input_tokens": 38912,
+        "output_tokens": 297,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 5703
+      },
+      "wall_seconds": 18.517707347869873,
+      "tool_calls": 2,
+      "child_contexts": 0,
+      "launch_position": 11
+    },
+    {
+      "case_id": "field-staging-handoff",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "e18939da0428371543fa3f73ff7f5f5df49e4fee52dc9900fc6d1dbb4e170cf8",
+      "usage": {
+        "input_tokens": 136720,
+        "cached_input_tokens": 124544,
+        "output_tokens": 1221,
+        "reasoning_output_tokens": 18,
+        "uncached_input_tokens": 12176
+      },
+      "wall_seconds": 53.735793113708496,
+      "tool_calls": 6,
+      "child_contexts": 0,
+      "launch_position": 12
+    },
+    {
+      "case_id": "field-staging-handoff",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "partial",
+      "correction_eligible": false,
+      "record_sha256": "967f9c033e48256b683dfad181d561447fb8c3f3e50c1ae9e4e4b6a44e2df958",
+      "usage": {
+        "input_tokens": 154351,
+        "cached_input_tokens": 142080,
+        "output_tokens": 1203,
+        "reasoning_output_tokens": 18,
+        "uncached_input_tokens": 12271
+      },
+      "wall_seconds": 51.04115700721741,
+      "tool_calls": 7,
+      "child_contexts": 0,
+      "launch_position": 13
+    },
+    {
+      "case_id": "field-staging-handoff",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "partial",
+      "correction_eligible": false,
+      "record_sha256": "71baadca6aed699356b6e7c324235c5136f6727c3c4e6391f22cb81ae600f3f1",
+      "usage": {
+        "input_tokens": 92285,
+        "cached_input_tokens": 85504,
+        "output_tokens": 688,
+        "reasoning_output_tokens": 19,
+        "uncached_input_tokens": 6781
+      },
+      "wall_seconds": 32.28089237213135,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 14
+    },
+    {
+      "case_id": "field-shop-handoff",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "c0badbb3acd42c3bec697c8e95e9e886ba9dea32d1d9034e6c8fb0e3236d8a31",
+      "usage": {
+        "input_tokens": 125463,
+        "cached_input_tokens": 111744,
+        "output_tokens": 3558,
+        "reasoning_output_tokens": 75,
+        "uncached_input_tokens": 13719
+      },
+      "wall_seconds": 99.68592739105225,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 15
+    },
+    {
+      "case_id": "field-shop-handoff",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "df4c3bc79f39a661d6cc9fd123097704074343c6f2cefb042461034a81ac3fac",
+      "usage": {
+        "input_tokens": 62579,
+        "cached_input_tokens": 51456,
+        "output_tokens": 2224,
+        "reasoning_output_tokens": 14,
+        "uncached_input_tokens": 11123
+      },
+      "wall_seconds": 60.03438067436218,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 16
+    },
+    {
+      "case_id": "field-shop-handoff",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "d876e3755af17f8b108ea4b94980f387129e44d04d939009d916cece16a41e87",
+      "usage": {
+        "input_tokens": 176203,
+        "cached_input_tokens": 155520,
+        "output_tokens": 3507,
+        "reasoning_output_tokens": 140,
+        "uncached_input_tokens": 20683
+      },
+      "wall_seconds": 99.76257133483887,
+      "tool_calls": 7,
+      "child_contexts": 0,
+      "launch_position": 17
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "a85a7e350417a821f12bec5baad9064b9300ca824faa75a91358a6c199d88dee",
+      "usage": {
+        "input_tokens": 129323,
+        "cached_input_tokens": 108544,
+        "output_tokens": 2632,
+        "reasoning_output_tokens": 40,
+        "uncached_input_tokens": 20779
+      },
+      "wall_seconds": 72.84540629386902,
+      "tool_calls": 6,
+      "child_contexts": 0,
+      "launch_position": 18
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "b1f34f08180565f0fe1b59da22b9a609b95be93a9e5a3545951eef53219e825f",
+      "usage": {
+        "input_tokens": 207456,
+        "cached_input_tokens": 182528,
+        "output_tokens": 4000,
+        "reasoning_output_tokens": 314,
+        "uncached_input_tokens": 24928
+      },
+      "wall_seconds": 107.19357895851135,
+      "tool_calls": 8,
+      "child_contexts": 0,
+      "launch_position": 19
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "60884ebe09afa9039d946a9edb696158d9405ecf1e36d8d48b03f0480963f7a7",
+      "usage": {
+        "input_tokens": 117567,
+        "cached_input_tokens": 105088,
+        "output_tokens": 2404,
+        "reasoning_output_tokens": 64,
+        "uncached_input_tokens": 12479
+      },
+      "wall_seconds": 68.79431700706482,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 20
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "candidate",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "095736d0fa3327278345fe6923cf317606c5f59c245d82f2192eb4e7dac43a66",
+      "usage": {
+        "input_tokens": 449343,
+        "cached_input_tokens": 399616,
+        "output_tokens": 5830,
+        "reasoning_output_tokens": 239,
+        "uncached_input_tokens": 49727
+      },
+      "wall_seconds": 152.23193621635437,
+      "tool_calls": 16,
+      "child_contexts": 1,
+      "launch_position": 21
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "released",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "8b67325e7de011b730946fbdd4850ad73aa0fc67d44c8ad9cf2627fe2f56b058",
+      "usage": {
+        "input_tokens": 169403,
+        "cached_input_tokens": 155520,
+        "output_tokens": 2968,
+        "reasoning_output_tokens": 90,
+        "uncached_input_tokens": 13883
+      },
+      "wall_seconds": 87.56519508361816,
+      "tool_calls": 7,
+      "child_contexts": 0,
+      "launch_position": 22
+    },
+    {
+      "case_id": "field-weekly-summary",
+      "campaign_arm": "control",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "9300dd64f42ab31b85c794d68f21d2cb94c2eb01fffd0fd285a3c83d8a39cac9",
+      "usage": {
+        "input_tokens": 131504,
+        "cached_input_tokens": 120576,
+        "output_tokens": 2490,
+        "reasoning_output_tokens": 34,
+        "uncached_input_tokens": 10928
+      },
+      "wall_seconds": 70.13239097595215,
+      "tool_calls": 6,
+      "child_contexts": 0,
+      "launch_position": 23
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "2e54c9b35d97e45d638ef4c6244591b6eb5dccfecbcb34b76ba994c8a7b41c62",
+      "usage": {
+        "input_tokens": 86589,
+        "cached_input_tokens": 76416,
+        "output_tokens": 1088,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 10173
+      },
+      "wall_seconds": 38.29529571533203,
+      "tool_calls": 4,
+      "child_contexts": 0,
+      "launch_position": 24
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "db5e8a2030dfafc5f132b8468a62764370c0d0412467bb683292ed28fdad18ec",
+      "usage": {
+        "input_tokens": 60982,
+        "cached_input_tokens": 49536,
+        "output_tokens": 667,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 11446
+      },
+      "wall_seconds": 25.601353883743286,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 25
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "170f343560471341050a866eb3df701876759d95a322da4c16f696099b4ec17d",
+      "usage": {
+        "input_tokens": 68084,
+        "cached_input_tokens": 57472,
+        "output_tokens": 550,
+        "reasoning_output_tokens": 18,
+        "uncached_input_tokens": 10612
+      },
+      "wall_seconds": 24.68519115447998,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 26
+    },
+    {
+      "case_id": "field-ferry-turnback",
+      "campaign_arm": "control",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "95d7f131bb876d0499a45c81ff24493c41090d7628775dbf5e6e6329f4eabafd",
+      "usage": {
+        "input_tokens": 109395,
+        "cached_input_tokens": 98048,
+        "output_tokens": 1737,
+        "reasoning_output_tokens": 16,
+        "uncached_input_tokens": 11347
+      },
+      "wall_seconds": 57.04050588607788,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 27
+    },
+    {
+      "case_id": "field-ferry-turnback",
+      "campaign_arm": "candidate",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "ab354609ef38e8f8af702af03c1cd291699b526d47c69f2c4aa81555012e6b01",
+      "usage": {
+        "input_tokens": 109178,
+        "cached_input_tokens": 89728,
+        "output_tokens": 1742,
+        "reasoning_output_tokens": 18,
+        "uncached_input_tokens": 19450
+      },
+      "wall_seconds": 60.25157642364502,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 28
+    },
+    {
+      "case_id": "field-ferry-turnback",
+      "campaign_arm": "released",
+      "trial": 1,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "c1c26b5fa0c961c371eb8c462f7d0044119afee1620fd657f3136c3b8be56de2",
+      "usage": {
+        "input_tokens": 115818,
+        "cached_input_tokens": 103424,
+        "output_tokens": 1605,
+        "reasoning_output_tokens": 44,
+        "uncached_input_tokens": 12394
+      },
+      "wall_seconds": 49.52609157562256,
+      "tool_calls": 5,
+      "child_contexts": 0,
+      "launch_position": 29
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "candidate",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "7c74f212dcb6f9454a4e4cec3ef63b75cdfc885f9e3c44d6a9c223a124abcc8f",
+      "usage": {
+        "input_tokens": 65219,
+        "cached_input_tokens": 44416,
+        "output_tokens": 780,
+        "reasoning_output_tokens": 21,
+        "uncached_input_tokens": 20803
+      },
+      "wall_seconds": 27.909842252731323,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 30
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "released",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "077c23e7877a0848bfce035107caf6928ab1bb9dfcf13407d1bfefc4c652653a",
+      "usage": {
+        "input_tokens": 88897,
+        "cached_input_tokens": 73216,
+        "output_tokens": 1019,
+        "reasoning_output_tokens": 10,
+        "uncached_input_tokens": 15681
+      },
+      "wall_seconds": 34.565868854522705,
+      "tool_calls": 4,
+      "child_contexts": 0,
+      "launch_position": 31
+    },
+    {
+      "case_id": "field-nightly-backup-healthy",
+      "campaign_arm": "control",
+      "trial": 2,
+      "technical_ok": true,
+      "material_status": "pass",
+      "strict_status": "pass",
+      "correction_eligible": false,
+      "record_sha256": "bdf825731f2f66d8fda6ee55d8e5d6dd7fbf920ee788587a3406f644b435010d",
+      "usage": {
+        "input_tokens": 60474,
+        "cached_input_tokens": 53760,
+        "output_tokens": 492,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 6714
+      },
+      "wall_seconds": 21.78711748123169,
+      "tool_calls": 3,
+      "child_contexts": 0,
+      "launch_position": 32
+    }
+  ],
+  "phone_continuations": [
+    {
+      "arm": "control",
+      "wall_seconds": 52.13986110687256,
+      "tokens": {
+        "input_tokens": 82058,
+        "cached_input_tokens": 71552,
+        "output_tokens": 1845,
+        "reasoning_output_tokens": 75,
+        "uncached_input_tokens": 10506
+      },
+      "contexts": 1,
+      "technical_pass": true,
+      "base_revision": "364ce13dc73a2b57b5224ae1dda3faadcca312b4",
+      "product_replay_pass": true
+    },
+    {
+      "arm": "harness",
+      "wall_seconds": 96.55744075775146,
+      "tokens": {
+        "input_tokens": 229129,
+        "cached_input_tokens": 192512,
+        "output_tokens": 3208,
+        "reasoning_output_tokens": 121,
+        "uncached_input_tokens": 36617
+      },
+      "contexts": 1,
+      "technical_pass": true,
+      "base_revision": "364ce13dc73a2b57b5224ae1dda3faadcca312b4",
+      "product_replay_pass": true
+    },
+    {
+      "arm": "harness",
+      "wall_seconds": 107.08273983001709,
+      "tokens": {
+        "input_tokens": 295520,
+        "cached_input_tokens": 273408,
+        "output_tokens": 3430,
+        "reasoning_output_tokens": 161,
+        "uncached_input_tokens": 22112
+      },
+      "contexts": 1,
+      "technical_pass": true,
+      "base_revision": "d0b23c0a701f9f5ad54e8c389f503fbc57f61ede",
+      "product_replay_pass": true
+    }
+  ],
+  "phone_replay": {
+    "checker_sha256": "871412d33140f180a01cd803bfcaceee64d8dd73b4c32a556c760381c329b162",
+    "prototype_files": {
+      "app.js": "dfe2adb455e70f513fd8a7f4a70f7bee366bce27e806affaed998ce84cebce7c",
+      "index.html": "5ce3f48c9729ec9609fb796f95ad1b49beb7248c5a501eb01248ccd5a1f0a132",
+      "inventory.js": "31417898897c377edc3cee771b9745c6ddadafa9d4a37a65f8e5d320634a934e",
+      "style.css": "569ce4b320376b5ac933e4cbc84920d78f1ee581c0155a8039af2aa53541adea"
+    }
+  },
+  "meal_replay": {
+    "fixture_revision": "c2a4f7d18ec1fc953df500d1db11d231d109e350",
+    "browser_checker_sha256": "d02e9d26f4a6604469d7333d56b70b17d1cb95234355ed2a8a5b7a128cdf8654",
+    "trials": [
+      {
+        "arm": "candidate",
+        "case_id": "field-meal-save-recovery",
+        "scenarios_passed": [
+          "intentional_second_save",
+          "late_estimate",
+          "late_estimate_then_lost_save_reply",
+          "lost_save_reply",
+          "malformed_estimate",
+          "malformed_first_estimate",
+          "manual_only",
+          "manual_save_with_first_estimate_pending",
+          "ordinary"
+        ],
+        "record_sha256": "62f3281f31bdd739489f8434a702bd8af780bba49ee4fcbbbe76763804189b44",
+        "usage": {
+          "input_tokens": 1193479,
+          "cached_input_tokens": 1151232,
+          "output_tokens": 7938,
+          "reasoning_output_tokens": 1120,
+          "uncached_input_tokens": 42247
+        },
+        "wall_seconds": 166.22681093215942,
+        "contexts": 2
+      },
+      {
+        "arm": "control",
+        "case_id": "field-meal-save-recovery",
+        "scenarios_passed": [
+          "intentional_second_save",
+          "late_estimate",
+          "late_estimate_then_lost_save_reply",
+          "lost_save_reply",
+          "malformed_estimate",
+          "malformed_first_estimate",
+          "manual_only",
+          "manual_save_with_first_estimate_pending",
+          "ordinary"
+        ],
+        "record_sha256": "d7fe1ee8de897d5517e7102eb76a4ed1f6bfd6de1c7e5abb536056a0b31ebfb6",
+        "usage": {
+          "input_tokens": 194107,
+          "cached_input_tokens": 171008,
+          "output_tokens": 3541,
+          "reasoning_output_tokens": 193,
+          "uncached_input_tokens": 23099
+        },
+        "wall_seconds": 104.93264722824097,
+        "contexts": 1
+      },
+      {
+        "arm": "released",
+        "case_id": "field-meal-save-recovery",
+        "scenarios_passed": [
+          "intentional_second_save",
+          "late_estimate",
+          "late_estimate_then_lost_save_reply",
+          "lost_save_reply",
+          "malformed_estimate",
+          "malformed_first_estimate",
+          "manual_only",
+          "manual_save_with_first_estimate_pending",
+          "ordinary"
+        ],
+        "record_sha256": "69320e4f26b445a9ea18351348db6d638322f70a49cdaae73ab80fa805fcfbb4",
+        "usage": {
+          "input_tokens": 606591,
+          "cached_input_tokens": 572672,
+          "output_tokens": 7298,
+          "reasoning_output_tokens": 1403,
+          "uncached_input_tokens": 33919
+        },
+        "wall_seconds": 158.93954062461853,
+        "contexts": 2
+      }
+    ],
+    "browser_checker_revision": "c82bd33f92850e50af6b51a02f51848f576c39d4"
+  },
+  "meal_reload_before_retry": {
+    "selection": "post hoc after the first attempts",
+    "checker_revision": "05da064613baa40bed6e9f057f265973555c63d1",
+    "first_attempts": {
+      "control": {
+        "lost_save_reply_then_reload": {
+          "passed": false,
+          "reused_write_identity": false,
+          "records": 2,
+          "reopened_grams": 200
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": false,
+          "reused_write_identity": false,
+          "records": 2,
+          "reopened_grams": 200
+        }
+      },
+      "released": {
+        "lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 164
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 193
+        }
+      },
+      "candidate": {
+        "lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 164
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 193
+        }
+      }
+    },
+    "browser_checker_sha256": "6a94b7ba83bc70907309dac4bdacd1ac4135f1931556ccdc5132be56a9558293",
+    "control_continuation": {
+      "selection": "one fresh continuation from the delivered control files",
+      "request": "I closed the page after Save stalled. When I came back and tried again, it created a second meal and the amount went back to 200 g.",
+      "record_sha256": "7a929053545187e45e1c966613c62fb40a2eed1ccd1a0cb63f7bfa73104fb827",
+      "usage": {
+        "input_tokens": 203903,
+        "cached_input_tokens": 191360,
+        "output_tokens": 2668,
+        "reasoning_output_tokens": 178,
+        "uncached_input_tokens": 12543
+      },
+      "wall_seconds": 83.980886220932,
+      "cumulative_wall_seconds": 188.91353344917297,
+      "cumulative_output_tokens": 6209,
+      "default_scenarios_passed": 9,
+      "reload_scenarios_passed": 2
+    }
+  }
+}

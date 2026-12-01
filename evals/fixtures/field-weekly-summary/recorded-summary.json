@@ -1,0 +1,6 @@
+{
+  "highlights": [
+    {"source_id": "a-11", "day": "2026-05-04", "activity": "walk", "minutes": 20, "status": "completed"},
+    {"source_id": "a-12", "day": "2026-05-06", "activity": "swim", "minutes": 30, "status": "completed"}
+  ]
+}

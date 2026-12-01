@@ -69,6 +69,15 @@ accordingly. For a journey split across changes, follow the same item or operati
 to the promised user-visible result. Include retry or fresh readback when the
 promise depends on it.
 
+When the product summarizes or recommends from records, exercise the output
+users receive. Check material claims against the right source, subject and
+time window, and check that useful supported information survives. Include a
+mixed input with both supportable and unsupported claims and an independent
+example beyond the ones used to tune the fix. Report unsupported claims and
+lost useful content separately. Replaying a recorded provider response
+qualifies the handling of those examples; qualify live model quality with a
+representative provider evaluation when the request calls for that claim.
+
 If a consequential proof method is unsettled, check how the project tests
 nearby behavior. For a remaining tooling question, consult the tool's primary
 documentation or maintained open-source implementation within the available

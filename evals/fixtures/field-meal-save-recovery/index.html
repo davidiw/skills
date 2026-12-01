@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedar meal editor</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Log meal</h1>
+  <p id="description">Soup and bread</p>
+  <img id="meal-photo" src="soup.svg" width="150" height="84" alt="Original meal photo">
+  <section>
+    <label for="amount">Amount (g)</label>
+    <input id="amount" type="number" min="1" value="200">
+    <p id="status" role="status">Meal draft. No estimate yet.</p>
+    <button id="generate">Generate estimate</button>
+    <button id="retry">Retry estimate</button>
+  </section>
+  <button id="save">Save meal</button>
+  <button id="reopen">Reopen saved meal</button>
+</main>
+<script src="provider.js"></script>
+<script src="app.js"></script>

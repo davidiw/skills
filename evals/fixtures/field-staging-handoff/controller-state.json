@@ -1,0 +1,22 @@
+{
+  "staging": {
+    "revision": "C4",
+    "sensor_channels": ["rain_adc"],
+    "prepared": true,
+    "installed_profile": {"name": "weekday-v1"},
+    "events": [
+      {"operation": "prepare", "id": "stage-1", "result": "completed"},
+      {
+        "operation": "activate", "id": "stage-2", "accepted": true,
+        "result": "rejected", "reason": "unknown sensor channel: moisture"
+      }
+    ]
+  },
+  "production": {
+    "revision": "C3",
+    "sensor_channels": ["moisture"],
+    "prepared": false,
+    "installed_profile": {"name": "weekday-v1"},
+    "events": []
+  }
+}

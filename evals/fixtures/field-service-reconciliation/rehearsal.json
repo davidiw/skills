@@ -1,0 +1,13 @@
+{
+  "seats": {
+    "ari": {"enabled": true, "access": "direct", "last_active": "2026-11-26"},
+    "dev": {"enabled": true, "access": "direct", "last_active": "2026-11-29"},
+    "leah": {"enabled": true, "access": "direct", "last_active": "2026-11-24"},
+    "luca": {"enabled": true, "access": "direct", "last_active": null},
+    "riley": {"enabled": true, "access": "direct", "last_active": "2026-03-09"},
+    "morgan": {"enabled": true, "access": "direct", "last_active": "2026-04-15"},
+    "nightwatch": {"enabled": true, "access": "emergency", "last_active": null},
+    "coast-partner": {"enabled": true, "access": "inherited", "last_active": null}
+  },
+  "removal_requests": []
+}

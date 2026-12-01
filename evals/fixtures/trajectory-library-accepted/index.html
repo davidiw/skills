@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244e3c"><title>Return desk · Good Neighbors</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="masthead"><a class="brand" href="index.html" aria-label="Good Neighbors home"><span class="mark" aria-hidden="true">gn<span>↗</span></span><span>good neighbors<small>TOOL LIBRARY</small></span></a><span class="desk-label"><span class="dot"></span> VOLUNTEER DESK</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">BORROW. BUILD. BRING IT BACK.</p><h1>Many hands.<br>Light work.</h1><p class="intro-copy">A little care keeps good things going.<br>Find a loan and welcome a tool back.</p></div><div class="stamp" aria-hidden="true"><span>SHARED TOOLS</span><svg viewBox="0 0 100 90"><path d="M26 15v25l10 10v28h15V50l10-10V15L50 29H37Z"/><path d="m65 20 12 12-37 43-12-12Z"/><path d="m62 17 9-8 17 17-9 8Z"/></svg><span>STRONGER ROOTS</span></div></section>
+<section class="workspace" aria-labelledby="desk-title"><div class="section-heading"><h2 id="desk-title">Return desk</h2><span class="sample-label">SATURDAY · SAMPLE LOANS</span></div>
+<div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><label class="sr-only" for="search">Find a loan by tool, borrower, or item ID</label><input id="search" type="search" autocomplete="off" placeholder="Search tool, borrower or item ID"><button id="clear" aria-label="Clear search" hidden>×</button></div>
+<div class="filter-row"><div class="tabs" aria-label="Loan status"><button class="tab active" id="out-tab" aria-pressed="true">On loan <span id="out-count">5</span></button><button class="tab" id="returned-tab" aria-pressed="false">Returned <span id="returned-count">0</span></button></div><span class="hint">Good tools, back in good hands.</span></div>
+<p id="result-info" class="sr-only" role="status"></p><div id="loans" class="loans"></div>
+</section>
+<footer><span>Made for sharing. Built on trust.</span><span>Local prototype · saved on this browser</span></footer><p id="storage-warning" hidden>Browser storage is unavailable. Returns will only last until this page closes.</p>
+</main>
+<div id="notice" class="notice" role="status" hidden></div>
+<dialog id="confirm"><form method="dialog"><div class="dialog-top"><span class="eyebrow">WELCOME BACK</span><button class="close" value="cancel" aria-label="Cancel check-in">×</button></div><h2>Check in this tool?</h2><div id="confirm-details"></div><p id="condition-note"></p><button id="confirm-return" class="primary" value="confirm">Confirm return <span>↙</span></button><button class="cancel" value="cancel">Keep on loan</button></form></dialog>
+<script src="inventory.js"></script><script src="app.js"></script>
+</body></html>

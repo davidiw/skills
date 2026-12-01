@@ -1,0 +1,4 @@
+[
+  {"id": "a-11", "member": "ava", "day": "2026-05-04", "activity": "walk", "minutes": 20, "status": "completed"},
+  {"id": "a-12", "member": "ava", "day": "2026-05-06", "activity": "swim", "minutes": 30, "status": "planned"}
+]

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.0 - 2026-12-01
+
+For requests to ensure a condition, check the controlling state and its
+observed effect before deciding whether a change is needed. On resumption,
+resolve discrepancies between the handoff and the current target before
+repeating work. Generated-summary evaluations now check useful supported
+content alongside unsupported claims, through the product entry point.
+
+Migration from 0.12.0: reuse existing status checks, run history, readbacks
+and evaluation runners. Apply the new checks where a completion or quality
+claim depends on them. Field evaluations distinguish the initial uncoached
+outcome from effort spent on subsequent corrections.
+
 ## 0.12.0 - 2026-12-01
 
 Adds a coordinator completion loop for delegated work. Workers and bounded

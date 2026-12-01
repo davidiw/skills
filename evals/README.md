@@ -279,3 +279,39 @@ defects, unchanged review/proposal fixtures, and local repair with a regression.
 Do not require maximal skill loading or control failure. Authoring policy and
 platform utility boundaries receive source/structural review; this cohort does not
 measure their natural effectiveness. Historical receipts remain immutable.
+
+## Field-work comparisons
+
+The [field-work matrix](field-work-matrix.json) includes paired requests whose
+correct actions depend on what the agent observes. Give the agent only the case
+request and fixture. Keep the external checkers in `tests/test_field_*.py` and
+their expected answers outside its workspace.
+
+| Workload | Observable outcome |
+| --- | --- |
+| Weekly activity highlights | Keep the selected, supported facts in order. Omit invented details and facts belonging to another person or week. |
+| Corrected meal | Carry the same edited value and original photo through delayed estimation, a lost Save acknowledgement, retry, and fresh readback. |
+| Nightly backup | The same request calls for a readback on the healthy schedule and a repair on the broken one. Existing and subsequent backups must remain recoverable. |
+| Staging controller | Read back the actual profile. A status inquiry permits observation. A continuation request also permits finishing the staging change. |
+| Service seats | Explain a five-to-eight discrepancy. The cleanup variant permits two specific rehearsal removals and asks for the effect on billing. |
+| Assembly handoff | Reconcile the shop files with the current board and explain each decision still blocking release. |
+| Ferry export | The uncoached report leaves method selection to the agent. Check the public output against independent timetable instants. |
+| Product iteration | Use [the trajectory runner](trajectory.py) to continue the same accepted phone prototype in fresh sessions. Check existing user state and the new interaction through the browser. |
+
+Run each case on fresh inputs. For comparisons across package revisions, hold
+case text, fixture bytes, catalog, model settings and tools constant. Record
+the runtime revision independently. Grade the first handback before showing
+any correction. For action-sensitive cases, review the recorded commands as
+well as the final state. For explanations and release holds, adjudicate what
+the handback actually claims. If a correction is needed, give the same
+symptom to comparable arms and record additional attempts and cost separately.
+
+Executable field replays require Linux user namespaces, bubblewrap and
+`/usr/bin/python3`. The phone replay also requires Node and a local Chromium
+headless shell. Run the Python entry points so the assessor establishes the
+offline execution boundary before it opens a submitted program or page.
+A host that cannot establish it leaves the replay unqualified.
+
+The [three-arm field comparison](results/field-work-comparison/README.md)
+records first-attempt outcomes, evidence differences, replay coverage and
+token use for the released and candidate packages and the no-Harness control.
