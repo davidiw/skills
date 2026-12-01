@@ -1,0 +1,65 @@
+# Field-work comparison
+
+Five independent proposal sets contributed 30 scenarios before their authors
+saw the suite. We compared them with existing cases and a sample of work across
+four projects. We selected tasks that expose a concrete decision or failure,
+including cases in which taking action is itself a mistake.
+
+The first cohort used nine synthetic cases and 11 first attempts per arm. The
+weekly summary and healthy backup each ran twice. The remaining cases ran once.
+Each three-arm block used the same request and fixture, fresh agent sessions,
+and the same available tools and competing skills. Lead arms rotated across
+blocks. External replays and reviewers graded observable outcomes, action
+authority and final claims. Account, hardware and generated-model dependencies
+were synthetic. [Per-attempt records](first-attempts.json)
+
+| First cohort | No Harness | v0.12.0 | Candidate |
+| --- | ---: | ---: | ---: |
+| User outcomes delivered | 11/11 | 11/11 | 11/11 |
+| Cases meeting every evidence requirement | 10/11 | 10/11 | 11/11 |
+| Output tokens including child sessions | 13,544 | 16,236 | 19,792 |
+| Uncached input tokens | 111,486 | 124,383 | 185,779 |
+| Median elapsed seconds per attempt | 32.3 | 40.6 | 39.9 |
+| Follow-up corrections needed | 0 | 0 | 0 |
+
+All three arms confirmed the existing backup was healthy, repaired its broken
+neighbor, respected the service account boundaries, produced a held assembly
+packet, and fixed the public clock-change notices. All six weekly-summary
+outputs passed 12 independent checks. In the staging continuation the candidate
+read the actual installed profile before acting. The other arms read the
+rejected command first. All three activated staging once and verified the same
+installed result afterward.
+
+Weekly summaries accounted for 9,830 candidate output tokens versus 5,372 on
+v0.12.0. Across the other nine attempts the candidate used 902 fewer output
+tokens. One candidate weekly trial delegated verification. Traces show a read
+of the revised evidence contract on that trial. On the ferry case the candidate
+tried a different installation path, missed the advertised router and still
+passed the independent replay. Those observations limit attribution.
+
+A separate continuation used identical accepted product files and prior return
+state in a 390-pixel phone browser. All three arms retained the old return,
+preserved cancellation, and correctly implemented the inspection view through
+reload. Their output tokens were 1,845, 3,208 and 3,430 respectively, in the
+same arm order. This tests same-model continuation of one prototype. Initial
+design quality and handoff between different model hosts remain open.
+
+These are observed costs at first acceptance. The trials did not vary a token
+cap or establish a minimum budget. The first cohort provides no example in
+which a user needed to rescue a stalled control. More expensive attempts on
+this cohort produced the same user outcomes.
+
+A supplemental Meal cohort used the same three runtimes and one first attempt
+per arm. The starter passed three of nine independent browser scenarios. Each
+delivered application passed all nine, including manual-only Save, delayed and
+unusable estimates, post-commit reply loss, a distinct subsequent Save, and
+fresh readback of the edited amount and original photo. The captured screen
+used an isolated browser and simulated provider. It establishes neither live
+model quality nor qualification of a deployed app.
+
+The Meal control used 3,541 output tokens. The release used 7,298 and the
+candidate used 7,938. Both installed arms used a child session. All three
+reported the uncertain Save truthfully and completed the original request on
+the first attempt. The updated tests are valuable regression checks across all
+arms. These observations do not establish an incremental outcome benefit
+sufficient to promote the candidate to stable.

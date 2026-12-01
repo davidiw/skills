@@ -311,3 +311,7 @@ Executable field replays require Linux user namespaces, bubblewrap and
 headless shell. Run the Python entry points so the assessor establishes the
 offline execution boundary before it opens a submitted program or page.
 A host that cannot establish it leaves the replay unqualified.
+
+The [three-arm field comparison](results/field-work-comparison/README.md)
+records first-attempt outcomes, evidence differences, replay coverage and
+token use for the released and candidate packages and the no-Harness control.

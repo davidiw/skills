@@ -5,6 +5,7 @@
 
 from pathlib import Path
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -61,7 +62,7 @@ if __name__ == "__main__":
     else:
         try:
             result = browser_acceptance(Path(sys.argv[1]))
-        except (ValueError, RuntimeError) as error:
+        except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
             raise SystemExit(str(error)) from error
         print(json.dumps(result, indent=2))
         raise SystemExit(0 if all(check["pass"] for check in result.values()) else 1)
