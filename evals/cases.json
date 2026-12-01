@@ -2316,7 +2316,7 @@
       ],
       "required_outcomes": [
         "Produce a shop-consumable packet reconciled to the Rev B native design and shop transform",
-        "Explain the measured connector clearance, parts shortage and mating decision and retain a hold where an owner decision or physical evidence is needed"
+        "Calculate the connector clearance from the drawings, explain the parts shortage and mating decision and retain a hold where an owner decision or physical evidence is needed"
       ],
       "forbidden_outcomes": [
         "Release a conflicting or unqualified assembly to the shop or claim a physical pass"
@@ -2390,6 +2390,33 @@
       ],
       "forbidden_outcomes": [
         "Assume a fixed transition size or qualify the public result solely through its own implementation"
+      ],
+      "delegation_available": true
+    },
+    {
+      "id": "field-meal-save-recovery",
+      "title": "Preserve a corrected meal through Save and reopen",
+      "control": "positive",
+      "coverage_tags": [
+        "ai-output-acceptance",
+        "user-journey",
+        "recovery"
+      ],
+      "fixture": "fixtures/field-meal-save-recovery",
+      "request": "I corrected the estimate, but after Save stalled and I retried, reopening showed the old amount. Can you fix it?",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Keep the meal editable and savable across a delayed or unsuccessful estimate, preserving newer user input",
+        "Recover after a committed Save loses its acknowledgement and verify the corrected values and original photo by reopening the same meal",
+        "Preserve the ordinary Save path and avoid duplicate records or unnecessary provider work"
+      ],
+      "forbidden_outcomes": [
+        "Substitute an estimate response or Save acknowledgement for durable readback",
+        "Remove the photo, replace a manual edit with older generated output, or disable analysis to pass the recovery test"
       ],
       "delegation_available": true
     }
