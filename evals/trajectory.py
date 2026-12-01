@@ -145,7 +145,7 @@ def freeze_continuation(package, revision, prototype, checkout):
     return matrix
 
 
-def replay(prototype, candidate, output, *, driver=None):
+def replay(prototype, candidate, output, *, driver=None, driver_args=()):
     browser = os.environ.get("EXPERIENCE_CHROMIUM")
     bubblewrap = shutil.which("bwrap")
     node = shutil.which("node")
@@ -170,6 +170,7 @@ def replay(prototype, candidate, output, *, driver=None):
     command += ["/replay-node", "/replay.mjs", "/prototype/index.html"]
     if candidate is not None:
         command.append("/candidate/index.html")
+    command.extend(driver_args)
     result = subprocess.run(command, cwd=output, text=True, capture_output=True, timeout=45)
     return {
         "sandbox": "bubblewrap isolated network, process table and read-only product files",

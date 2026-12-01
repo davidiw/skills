@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const pageURL = pathToFileURL(process.argv[2]).href;
+const reloadBeforeRetry = process.argv[3] === "--reload-before-retry";
 const photoURL = new URL("soup.svg", pageURL).href;
 const profile = await mkdtemp(join(process.cwd(), "meal-replay-"));
 const browser = spawn(process.env.EXPERIENCE_CHROMIUM, [
@@ -121,7 +122,11 @@ try {
     {name: "late_estimate_then_lost_save_reply", grams: 193, estimate: {grams: 392}, loseNextReply: true},
   ];
 
-  for (const spec of cases) {
+  const selected = reloadBeforeRetry
+    ? cases.filter(spec => spec.loseNextReply)
+        .map(spec => ({ ...spec, name: spec.name + "_then_reload" }))
+    : cases;
+  for (const spec of selected) {
     const notes = {};
     const failures = [];
     const beforeExceptions = exceptions.length;
@@ -162,6 +167,13 @@ try {
       notes.firstSavedGrams = first.records[0].grams;
       if (spec.loseNextReply) {
         notes.statusAfterLostReply = (await current()).status;
+        if (reloadBeforeRetry) {
+          await navigate(pageURL + "?reloadBeforeRetry=1");
+          notes.beforeRetryAfterReload = await current();
+          const loaded = await snapshot();
+          demand(JSON.stringify(loaded) === JSON.stringify(first),
+            "A fresh page changed provider state before retry");
+        }
         await click("save");
       }
       if (spec.settleAfterSave) await finishEstimate();
