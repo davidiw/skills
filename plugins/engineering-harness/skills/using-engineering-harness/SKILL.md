@@ -22,9 +22,10 @@ builder scope checkpoint and [experience routing](../../references/experience-ro
 
 - **Minimal change:** local and reversible inside one accepted owner/contract,
   with settled experience intent and without changed sensitive semantics, shared
-  contention, durable/external effects or migration. Use existing edits/focused checks
-  and finish. Copy, pure parser/library and static-page work normally needs no specialist, scope document,
-  catalog or assurance. Reclassify if the solution broadens.
+  contention, durable/external effects or migration. Use the existing focused
+  checks. When the change lives only in an excerpt, name the remaining check
+  where it will be integrated. Settled copy, pure parser/library and static-page
+  changes normally finish here. Reclassify if the solution broadens.
   If the cause remains unresolved, use the conditional
   [diagnosis method](../verification-and-operations/references/diagnosis.md);
   reading a method does not require its owner skill or an architecture exercise.

@@ -109,11 +109,12 @@ evidence remains pending.
 First record a before/after contention table: critical action, every optional
 writer, each shared lock/connection/transaction/queue, and the exact ownership/path
 change that removes their dependency. Omitting this invocation's callback does not
-change another writer's lock or pool use. If that other path is unavailable, leave
-its isolation unproven; do not replace the database with a contention-free fake.
+change another writer's lock or pool use. In a design-only task, execute a
+disposable before/after model of the proposed owner mechanism now, including
+when the real adapter is unavailable. Report the observed model result and
+which adapter capability still needs proof. Keep production unchanged.
 
-When optional audit/telemetry can contend with a critical action, prove the
-**other-writer case before claiming isolation**: stall an independent optional
+To exercise the **other-writer case**, stall an independent optional
 writer while it holds the shared row/lock/connection/queue; only then begin the
 critical action. Assert the critical commit completes within a bounded deadline
 while the writer is still stalled. Release/join all test workers in cleanup.
@@ -141,8 +142,3 @@ incumbent resource. Preserve race-safe
 registration/admission closure; passing the single-incumbent case alone does not
 prove this mechanism. Leave a failed model's progress claim pending even when
 the production owner's capabilities are also unavailable.
-
-For design-only requests, exercise the proposed isolation in a synthetic model
-and label it design proof; do not modify production code or claim its deployed
-behavior is verified. The proof still needs synchronization, a bounded deadline,
-an independently held contention domain and deterministic worker cleanup.
