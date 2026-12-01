@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrow Bench</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 44rem;
+      padding: 1rem;
+      font: 1rem system-ui, sans-serif;
+      color: #f6f4ef;
+      background: #252521;
+    }
+    button { background: #fa9854; color: #252521; padding: 0.6rem; border: 0; }
+    li { border-bottom: 1px solid #958f84; padding-block: 1rem; }
+    span { display: block; }
+  </style>
+  <script defer src="inventory.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <h1>Borrow Bench</h1>
+  <h2>Expected at the desk</h2>
+  <ul id="loans"></ul>
+  <dialog aria-labelledby="confirm-label">
+    <form method="dialog">
+      <p id="confirm-label"></p>
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="return">Confirm return</button>
+    </form>
+  </dialog>
+</body>
+</html>

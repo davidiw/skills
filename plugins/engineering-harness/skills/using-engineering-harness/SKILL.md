@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Route engineering changes, debugging, code review, domain/architecture decisions, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and cross-cutting methodology: evidence, testing and review policy. Adopt repositories, harden friction, and coordinate security/privacy or UX/UI/brand reviews. Keep ordinary fixes minimal."
+description: "Route engineering changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -12,8 +12,9 @@ integration and publication stay within the user's respective authorization.
 Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
-**Design/plan requests always keep production unchanged:** inspect, propose and
-use synthetic proof; implementation checks/reviews remain prospective.
+For requests limited to planning or critique, inspect and propose without
+changing production. To build or redesign a product experience, follow the
+builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
 ## Select the path
 

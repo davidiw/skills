@@ -94,8 +94,9 @@ test selection and execution. Verification and Operations retains evidence
 semantics and operation authority. Their references distinguish prototype
 order eligibility, physical qualification and production acceptance without
 adding a second policy catalog or mandatory review for ordinary local fixes.
-[Experience routing](plugins/engineering-harness/references/experience-routing.md)
-selects one unresolved decision; the existing scope checkpoint governs expansion.
+The implicit router covers creating, evolving, and critiquing product
+flows, interfaces, and identities. [Experience routing](plugins/engineering-harness/references/experience-routing.md)
+selects one owner for the unresolved decision and uses the existing scope checkpoint.
 Brand and Language owns identity/visual intent at the proposal and accepted-contract
 level; Interface Design applies that intent in composition. Project-specific taste
 stays in repository design authority. Normative accessibility/platform facts come

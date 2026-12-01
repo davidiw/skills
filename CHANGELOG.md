@@ -25,6 +25,26 @@ durable-work owner rule. If an accepted profile enabled `durable_work` solely
 from that directory, rerun discovery and review the capability against the
 application source before updating the profile.
 
+For ongoing evaluations, check that the required scenarios actually ran and
+that any benchmark used to qualify the product exercises its effective producer
+and material configuration. Keep the original requested outcome open when a
+downstream fix supplies only part of its evidence. Existing project runners
+continue to own the executable checks. The durable failure matrix covers stale
+readback after an acknowledged write and later supersession.
+
+When a consequential validation method remains unclear, look for a project
+precedent, resolve the specific tool question from primary sources, and try a
+local probe that can detect failure. When a separate tester is warranted, the
+builder supplies the requested outcome and the tester independently identifies
+what would establish or disprove it. Use established focused checks directly
+for ordinary work. Projects can adopt this in their existing assignment and
+proof handoffs.
+
+The experience owners now cover creating a first working slice from a brief
+and evolving it after feedback. The implicit router advertises creation,
+evolution, and review. Reuse explicit design authority and preserve settled
+constraints. These refinements retain the unreleased 0.12.0 version.
+
 ## 0.11.0 - 2026-11-08
 
 Clarifies compact-first placement, milestone stopping conditions and prepared

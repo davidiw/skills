@@ -12,6 +12,7 @@ evidence; it uses named boundaries rather than timing-dependent sleeps.
 | During a bounded unit | Is the prior checkpoint valid and retryable? |
 | After local commit, before external effect | Can the effect resume without duplicating the fact? |
 | After external effect, before acknowledgment | Is replay idempotent or reconciled? |
+| After acknowledgment, before authoritative readback | If a read is stale or empty, can verification observe the same operation within its budget without resending the effect? How does it distinguish still-current, superseded and unconfirmed results? |
 | During cancellation | Which committed facts remain authoritative? |
 | After successor admission | Can the predecessor still commit, acknowledge, or publish? |
 | After authority change | Can stale work affect the newly active account or tenant? |

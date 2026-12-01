@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from profile_repository import check_drift, propose_profile, scan_repository  # noqa: E402
 from render_invariants import OUTPUT, render  # noqa: E402
-from validate_package import validate_eval_receipt  # noqa: E402
+from validate_package import validate_eval_receipt, validate_evals  # noqa: E402
 from validate_profile import validate_profile  # noqa: E402
 
 
@@ -463,6 +464,22 @@ class MarketplaceMetadataTest(unittest.TestCase):
 
 
 class EvaluationCorpusTest(unittest.TestCase):
+    def test_field_work_matrix_rejects_a_stale_case_reference(self) -> None:
+        path = ROOT / "evals" / "field-work-matrix.json"
+        matrix = json.loads(path.read_text(encoding="utf-8"))
+        matrix["case_ids"][0] = "missing-field-case"
+        read_text = Path.read_text
+
+        def read_with_stale_case(candidate, *args, **kwargs):
+            if candidate == path:
+                return json.dumps(matrix)
+            return read_text(candidate, *args, **kwargs)
+
+        errors: list[str] = []
+        with patch.object(Path, "read_text", read_with_stale_case):
+            validate_evals(errors)
+        self.assertIn("field-work matrix: unknown case: missing-field-case", errors)
+
     def test_negative_controls_cover_all_overengineering_failures(self) -> None:
         document = json.loads((ROOT / "evals" / "cases.json").read_text())
         negative = [case for case in document["cases"] if case["control"] == "negative"]

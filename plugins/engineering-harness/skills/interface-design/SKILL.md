@@ -5,8 +5,7 @@ description: Resolve visual hierarchy, composition, density, affordance, respons
 
 # Interface Design
 
-Own how an accepted task and visual intent become a clear, usable interface.
-Valid components are necessary evidence of consistency, not proof of hierarchy.
+Own how a task and visual intent become a clear, usable interface.
 
 1. Identify the surface's job and accepted visual authority. Inspect relevant
    tokens, components, neighboring surfaces, and available current rendering.
@@ -18,11 +17,13 @@ Valid components are necessary evidence of consistency, not proof of hierarchy.
    Distinguish a local craft problem from an unresolved task or identity decision.
    Respect the usage situation: operational, reading, persuasive, or expressive.
    Familiar controls, dense information, and expressive typography each need context.
-3. Choose the smallest authorized correction within accepted intent. Preserve
-   effective components and semantics; avoid automatic redesign or creating tokens
-   for isolated exceptions. Product/IA changes return to product-experience;
-   proposed identity/visual-intent changes belong to brand-and-language and the
-   existing approval gate, not an implicit CSS decision.
+3. For a new surface or authorized redesign, choose and render a composition
+   around the user's first decision and the content needed to make it. Use
+   [composition choices](references/composition-choices.md) to work through
+   density, content, and viewport changes. For a bounded correction, preserve
+   effective components and semantics and change only what the outcome requires.
+   Product/IA decisions return to Product Experience. Brand and Language owns
+   identity decisions under the existing scope gate.
 4. For meaningful visual or interaction claims, read and apply
    [rendered evidence](references/rendered-evidence.md). Check the affected content,
    state and viewport ranges rather than polishing only a convenient screenshot.
