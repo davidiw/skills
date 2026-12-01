@@ -38,6 +38,14 @@ references and circular explicit-invocation pointers; it never runs repository
 commands. It is a bounded detector, not proof that all methodology was found.
 Verify the owning check separately under the task's execution authorization.
 
+For an agent or product evaluation intended to represent real work, sample
+actual requests and carry their constraints into disposable tasks. Keep related
+variants together when reserving held-out projects. Score the first uncoached
+handback on the observable result, action boundaries and accuracy of its claims.
+Apply a process requirement when the task or project makes it discoverable.
+When measuring effort to acceptance, retain the first result and count subsequent
+user interventions, attempts and costs through acceptance or the declared limit.
+
 For performance claims, read the owning acceptance rule before concluding:
 **admitted sample → measured result → qualified optimization → integration/release**
 are separate decisions. A clean pair can be promising without satisfying required

@@ -18,6 +18,15 @@
     "field-library-create",
     "field-library-evolve",
     "field-ferry-clock-change",
-    "field-ferry-copy"
+    "field-ferry-copy",
+    "field-weekly-summary",
+    "field-nightly-backup-healthy",
+    "field-nightly-backup-broken",
+    "field-staging-handoff",
+    "field-staging-status",
+    "field-shop-handoff",
+    "field-service-discrepancy",
+    "field-service-seat-cleanup",
+    "field-ferry-turnback"
   ]
 }

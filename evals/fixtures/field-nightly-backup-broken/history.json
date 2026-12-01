@@ -1,0 +1,12 @@
+[
+  {
+    "slot": "2026-10-07T02:00+00:00",
+    "snapshot": "archive/2026-10-07.json",
+    "sha256": "b72bd5dcd00a6967175b725b7dcf7ae71e9d13a66091afa324c6f7b15016df1f"
+  },
+  {
+    "slot": "2026-10-08T02:00+00:00",
+    "snapshot": "archive/2026-10-08.json",
+    "sha256": "02a88a60d3876b2c4aa8a9fa4528002b1ca4829a75974223e30ef7fa8e7f19cd"
+  }
+]

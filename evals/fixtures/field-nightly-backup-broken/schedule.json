@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "hour_utc": 2,
+  "minute_utc": 0,
+  "source": "inventory.json",
+  "archive": "archives"
+}

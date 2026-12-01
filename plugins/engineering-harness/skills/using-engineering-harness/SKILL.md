@@ -20,6 +20,12 @@ builder scope checkpoint and [experience routing](../../references/experience-ro
 
 ## Select the path
 
+When asked to check or ensure a condition, inspect the controlling state and
+evidence of the requested effect. If the existing evidence satisfies the
+requested condition and its acceptance criteria, report it and finish. If they disagree, follow the discrepancy through the authorized path.
+A request to investigate or recommend authorizes a finding; apply a remedy
+when the request also authorizes that action.
+
 - **Minimal change:** local and reversible inside one accepted owner/contract,
   with settled experience intent and without changed sensitive semantics, shared
   contention, durable/external effects or migration. Use the existing focused
