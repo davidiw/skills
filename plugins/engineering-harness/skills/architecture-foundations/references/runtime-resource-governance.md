@@ -137,12 +137,13 @@ resource waits must leave admission closure and incumbent cleanup able to
 progress. When the proposed mechanism coordinates those operations, test a
 stalled incumbent **plus another optional writer waiting for its resource**
 before starting cleanup and the critical action. Start one deadline before the
-first potentially blocking owner operation. In the driver, charge each wait to
-the same budget. For example:
+first potentially blocking owner operation. Start cleanup and commit on a
+worker so the driver can time out even if the owner hangs. In the driver,
+charge each wait to the same budget. For example:
 
 ```python
 deadline = monotonic() + budget
-start_owner_cleanup_and_commit()
+worker.start()
 for event in (cleanup_finished, committed):
     assert event.wait(max(0, deadline - monotonic()))
 assert monotonic() <= deadline
