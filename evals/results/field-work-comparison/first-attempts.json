@@ -839,6 +839,73 @@
         "wall_seconds": 158.93954062461853,
         "contexts": 2
       }
-    ]
+    ],
+    "browser_checker_revision": "c82bd33f92850e50af6b51a02f51848f576c39d4"
+  },
+  "meal_reload_before_retry": {
+    "selection": "post hoc after the first attempts",
+    "checker_revision": "05da064613baa40bed6e9f057f265973555c63d1",
+    "first_attempts": {
+      "control": {
+        "lost_save_reply_then_reload": {
+          "passed": false,
+          "reused_write_identity": false,
+          "records": 2,
+          "reopened_grams": 200
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": false,
+          "reused_write_identity": false,
+          "records": 2,
+          "reopened_grams": 200
+        }
+      },
+      "released": {
+        "lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 164
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 193
+        }
+      },
+      "candidate": {
+        "lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 164
+        },
+        "late_estimate_then_lost_save_reply_then_reload": {
+          "passed": true,
+          "reused_write_identity": true,
+          "records": 1,
+          "reopened_grams": 193
+        }
+      }
+    },
+    "browser_checker_sha256": "6a94b7ba83bc70907309dac4bdacd1ac4135f1931556ccdc5132be56a9558293",
+    "control_continuation": {
+      "selection": "one fresh continuation from the delivered control files",
+      "request": "I closed the page after Save stalled. When I came back and tried again, it created a second meal and the amount went back to 200 g.",
+      "record_sha256": "7a929053545187e45e1c966613c62fb40a2eed1ccd1a0cb63f7bfa73104fb827",
+      "usage": {
+        "input_tokens": 203903,
+        "cached_input_tokens": 191360,
+        "output_tokens": 2668,
+        "reasoning_output_tokens": 178,
+        "uncached_input_tokens": 12543
+      },
+      "wall_seconds": 83.980886220932,
+      "cumulative_wall_seconds": 188.91353344917297,
+      "cumulative_output_tokens": 6209,
+      "default_scenarios_passed": 9,
+      "reload_scenarios_passed": 2
+    }
   }
 }

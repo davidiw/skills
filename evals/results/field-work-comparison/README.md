@@ -50,8 +50,9 @@ which a user needed to rescue a stalled control. More expensive attempts on
 this cohort produced the same user outcomes.
 
 A supplemental Meal cohort used the same three runtimes and one first attempt
-per arm. The starter passed three of nine independent browser scenarios. Each
-delivered application passed all nine, including manual-only Save, delayed and
+per arm. The browser replay used five core scenarios and four additional checks
+for optional estimation and a later intentional Save. The starter passed three
+of nine. Each delivered application passed all nine, including manual-only Save, delayed and
 unusable estimates, post-commit reply loss, a distinct subsequent Save, and
 fresh readback of the edited amount and original photo. The captured screen
 used an isolated browser and simulated provider. It establishes neither live
@@ -61,5 +62,35 @@ The Meal control used 3,541 output tokens. The release used 7,298 and the
 candidate used 7,938. Both installed arms used a child session. All three
 reported the uncertain Save truthfully and completed the original request on
 the first attempt. The updated tests are valuable regression checks across all
-arms. These observations do not establish an incremental outcome benefit
-sufficient to promote the candidate to stable.
+arms. The candidate and v0.12.0 behaved similarly on this task.
+
+## Reopening after the lost reply
+
+Both installed arms' own tests exercised a page reload *between* the lost
+acknowledgement and the retry. We then ran that interruption against all three
+delivered applications, using the same offline browser. With and without a late
+estimate, v0.12.0 and the candidate each reused the original write identity,
+retained one record and reopened the manually entered 164 g or 193 g with the
+original photo. The control committed the original amount, then lost its
+pending write on reload. Its retry created a second record and reopened 200 g.
+
+This observation was added after reading the trial traces. It strengthens the
+case for preserving the existing durability guidance and keeping this regression
+in the suite. It does not distinguish the new package from v0.12.0. The nine-scenario
+Meal replay and the 33 first-cohort attempts are reported separately from these
+two post-hoc scenarios.
+
+The optional replay is available as
+`python3 tests/test_field_meal_save_recovery.py --reload-before-retry FIXTURE`
+with `EXPERIENCE_CHROMIUM` set. The default command still runs the nine-scenario
+suite. Both modes were replayed on all three original submissions after adding
+the option.
+
+One fresh control session received the delivered control files and an ordinary
+report of the duplicate and the 200 g readback. The correction passed the nine
+original checks and both reload scenarios. It added 2,668 output tokens and
+84.0 seconds, bringing the control to 6,209 output tokens and 188.9 seconds
+of model execution across two sessions. The released Harness used 7,298 tokens
+and 158.9 seconds in one session. The candidate used 7,938 tokens and 166.2
+seconds in one. These timings exclude user and evaluator waiting time. This is
+one observed route to acceptance on one product, with no known minimum.
