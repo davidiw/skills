@@ -137,9 +137,19 @@ resource waits must leave admission closure and incumbent cleanup able to
 progress. When the proposed mechanism coordinates those operations, test a
 stalled incumbent **plus another optional writer waiting for its resource**
 before starting cleanup and the critical action. Start one deadline before the
-first potentially blocking owner operation and observe through commit from a
-driver that can still time out if cleanup hangs. A wait begun after synchronous
-cleanup misses that delay. Let the owner release the resource. Preserve race-safe
-registration/admission closure; passing the single-incumbent case alone does not
-prove this mechanism. Leave a failed model's progress claim pending even when
-the production owner's capabilities are also unavailable.
+first potentially blocking owner operation. In the driver, charge each wait to
+the same budget. For example:
+
+```python
+deadline = monotonic() + budget
+start_owner_cleanup_and_commit()
+for event in (cleanup_finished, committed):
+    assert event.wait(max(0, deadline - monotonic()))
+assert monotonic() <= deadline
+```
+
+Check sensitivity by slowing cleanup and commit so each fits alone but their
+sum exceeds the budget. The same assertion should fail. Keep the callback
+stalled and let the owner release the resource. Preserve race-safe registration
+and admission closure. Leave failed model claims and
+unverified production capabilities open in the handback.
