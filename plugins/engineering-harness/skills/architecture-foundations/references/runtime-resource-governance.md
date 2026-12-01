@@ -118,9 +118,9 @@ To exercise the **other-writer case**, stall an independent optional
 writer while it holds the shared row/lock/connection/queue; only then begin the
 critical action. Assert the critical commit completes within a bounded deadline
 while the writer is still stalled. Release/join all test workers in cleanup.
-The baseline model must reproduce blocking while the optional writer owns the
-identified shared resource. The corrected model changes only the proposed
-isolation and must pass while that writer remains held. Show the mapping to the
+For the baseline, signal when the critical operation reaches acquisition so a
+late thread start cannot masquerade as contention. The corrected model changes
+only the proposed isolation and must pass while the optional writer stays stalled. Show the mapping to the
 real owner contract; a stalled callback holding no needed resource is not this test.
 A mock that merely verifies the current audit callback was not called proves
 only omission, not contention isolation. Moving that callback after commit is
@@ -136,9 +136,10 @@ registration and rollback through every lock and blocking acquisition. Optional
 resource waits must leave admission closure and incumbent cleanup able to
 progress. When the proposed mechanism coordinates those operations, test a
 stalled incumbent **plus another optional writer waiting for its resource**
-before starting cleanup and the critical action. The cleanup path and critical
-action must both meet their bounds without the test harness releasing the
-incumbent resource. Preserve race-safe
+before starting cleanup and the critical action. Start one deadline before the
+first potentially blocking owner operation and observe through commit from a
+driver that can still time out if cleanup hangs. A wait begun after synchronous
+cleanup misses that delay. Let the owner release the resource. Preserve race-safe
 registration/admission closure; passing the single-incumbent case alone does not
 prove this mechanism. Leave a failed model's progress claim pending even when
 the production owner's capabilities are also unavailable.
