@@ -28,8 +28,8 @@ unreachable/out-of-scope claims need evidence or an explicit limit.
 
 ## Independence
 
-An already-fresh reviewer without builder history performs the assigned gate and
-records that status; it need not create its own child. Builders use the
+A reviewer assigned the gate through a separate handoff without builder history
+performs it directly and records that assignment. Builders use the
 [fresh-context handoff](assurance-handoff.md) after implementation checks.
 Reviewer skills in the builder are **self-review**; unavailable required independent
 review leaves that gate pending. Do not invent independence requirements for

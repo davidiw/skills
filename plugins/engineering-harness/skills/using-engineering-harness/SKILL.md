@@ -29,11 +29,15 @@ builder scope checkpoint and [experience routing](../../references/experience-ro
   If the cause remains unresolved, use the conditional
   [diagnosis method](../verification-and-operations/references/diagnosis.md);
   reading a method does not require its owner skill or an architecture exercise.
-- **Review only:** keep production unchanged and skip builder checkpoints. An
-  already-fresh reviewer performs and records its assigned gate; otherwise,
-  required/explicit independent or release review starts with the
-  [handoff](../../references/assurance-handoff.md). Select the primary requested
-  lens: [security](../security-assurance/SKILL.md),
+- **Review only:** keep production unchanged and skip builder checkpoints.
+  A reviewer assigned this gate through actual no-history delegation performs
+  and records it here. For release or launch review, explicit independence, or
+  another required independent gate, the initial agent coordinates the
+  [handoff](../../references/assurance-handoff.md) before reading the reviewer
+  body. Send neutral evidence to a fresh reviewer assigned the requested gate.
+  If delegation is disabled or unavailable, record self-review and leave the
+  independent gate pending. Ordinary source reviews select their lens directly.
+  Select the primary requested lens: [security](../security-assurance/SKILL.md),
   [privacy](../privacy-assurance/SKILL.md),
   [verification](../verification-and-operations/SKILL.md), an
   [experience owner](../../references/experience-routing.md), or the

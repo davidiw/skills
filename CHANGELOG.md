@@ -18,7 +18,11 @@ existing handback. A table can help with multiple outcomes. Preserve reviewer
 coverage limits and route concrete gaps back through correction and focused verification. Existing
 review receipts remain valid for their exact revision and scope. No new
 mandatory adversarial pass, release gate, role inventory, or publication
-authority is introduced.
+authority is introduced. For a launch gate, the coordinator sends the evidence
+to the assigned independent reviewer. An ordinary source review can proceed
+directly when independence is outside its requirements. For a design-only
+contention proposal, the model proof measures from the first blocking owner
+operation through commit and identifies any remaining production proof.
 
 Discovery now excludes GitHub Actions workflow paths from the application
 durable-work owner rule. If an accepted profile enabled `durable_work` solely
