@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.13.0 - unreleased
+## 0.13.0 - 2026-12-01
 
 For requests to ensure a condition, check the controlling state and its
 observed effect before deciding whether a change is needed. On resumption,
