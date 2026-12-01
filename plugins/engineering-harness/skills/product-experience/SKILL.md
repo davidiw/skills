@@ -6,24 +6,32 @@ description: Diagnose or shape user jobs, task flows, information priority, navi
 # Product Experience
 
 Own what people are trying to accomplish and how they understand, complete, and
-recover from that task. Use accepted product decisions; a request to improve a
-screen is not a request to replace its purpose.
+recover from that task. Use the brief and accepted product decisions to set the
+scope of the work.
 
 1. Establish the user, usage situation, job, intended outcome, and accepted
-   surface/owner from repository evidence. Reuse settled facts. Mark material
-   unknowns instead of inventing personas or research.
-2. Inspect the current path and available rendered experience before selecting a
-   correction. Separate observed friction from source inference and untested
-   human-outcome hypotheses. For meaningful experience claims, use the
+   surface/owner from the brief and repository evidence. Reuse settled facts.
+   When the user leaves a decision open, state a reasonable, reversible
+   assumption and proceed within the authorized scope. Use the existing scope
+   decision when an assumption would exceed that authority.
+2. Inspect any current path and available rendering. Separate observed friction
+   from source inference and untested hypotheses about user behavior. For
+   meaningful experience claims, use the
    [rendered-evidence contract](../interface-design/references/rendered-evidence.md).
 3. Decide whether friction concerns product/IA, flow/state, visual treatment,
    language, or implementation. Rank blocked tasks, misleading consequences and
    inaccessible recovery ahead of polish. For navigation or multi-state flows,
    read [tasks and recovery](references/tasks-and-recovery.md).
-4. Propose the smallest correction. An added card or destination may worsen the
-   existing job; integration into an accepted surface may be better. That judgment
-   does not approve an IA or product-contract change. Use the router's existing
-   scope decision before implementation; pending boundaries remain untouched.
+4. Choose the shape of the work under the router's existing scope decision.
+   - **Create:** turn the brief into a primary journey and the smallest
+     representative slice that reaches a useful result. Decide where it begins,
+     what users need at each step, and how they resume or recover if interrupted.
+   - **Evolve:** use the requested outcome and feedback to decide which earlier
+     choices still serve the job and which to revisit. Carry the change through
+     affected entry points, states, and vocabulary.
+   - **Preserve:** for a bounded correction, make the least disruptive change
+     sufficient to complete the existing job. Check existing destinations before
+     adding one.
 5. Implement authorized work and verify the relevant sequence and states. Specify
    observable success without claiming measured comprehension or engagement from
    expert inspection. Preserve useful behavior even when presentation changes.
@@ -36,8 +44,7 @@ authorization remains with its existing owner. Consult exact relevant
 [invariants](../../references/invariants.json) only for unresolved engineering
 obligations, and [precedence](../../references/precedence-and-exceptions.md) for conflicts.
 
-Done means the in-scope friction has a bounded correction or concrete approval
-handback, relevant experience evidence, and explicit limits. Ordinary successful
-work needs a short result, not a scorecard or repeated scope table. Critique stays
-read-only unless edits are requested; required independent review uses the existing
-fresh-review handoff, not a skill loaded into the builder.
+Done means an in-scope result with relevant experience evidence and explicit
+limits, or a concrete approval handback. Ordinary successful work needs a short
+result. Keep proposal-only design and critique read-only. Use the existing
+fresh-review handoff when independent review is required.

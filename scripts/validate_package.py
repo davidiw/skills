@@ -309,6 +309,41 @@ def validate_evals(errors: list[str]) -> None:
     validate_execution_matrix(execution_matrix, case_by_id, errors)
     hardware_matrix = json.loads((ROOT / "evals" / "hardware-matrix.json").read_text())
     validate_hardware_matrix(hardware_matrix, case_by_id, errors)
+    field_work_matrix = json.loads((ROOT / "evals" / "field-work-matrix.json").read_text(encoding="utf-8"))
+    validate_field_work_matrix(field_work_matrix, case_by_id, errors)
+
+
+def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "field-work matrix: "
+    if not isinstance(matrix, dict):
+        errors.append(prefix + "manifest must be an object")
+        return
+    require(type(matrix.get("schema_version")) is int and matrix["schema_version"] == 1,
+            prefix + "invalid schema", errors)
+    require(matrix.get("prompt_mode") == "natural", prefix + "natural prompts required", errors)
+    require(matrix.get("conditions") == ["control", "harness"], prefix + "both arms required", errors)
+    require(matrix.get("command_boundary") == "offline-browser" and not matrix.get("sandbox_network_access"),
+            prefix + "protected command boundary required", errors)
+    for key in ("trials", "timeout_seconds"):
+        value = matrix.get(key)
+        require(type(value) is int and value > 0, prefix + f"positive {key} required", errors)
+    for key in ("model", "reasoning_effort"):
+        value = matrix.get(key)
+        require(isinstance(value, str) and bool(value.strip()), prefix + f"{key} required", errors)
+    ids = matrix.get("case_ids")
+    if not isinstance(ids, list) or not ids or not all(isinstance(case_id, str) for case_id in ids):
+        errors.append(prefix + "case_ids must be a nonempty list of strings")
+        return
+    require(len(ids) == len(set(ids)), prefix + "duplicate case", errors)
+    for case_id in ids:
+        case = cases.get(case_id)
+        if case is None:
+            errors.append(prefix + f"unknown case: {case_id}")
+            continue
+        require(bool(case.get("fixture")), prefix + f"fixture required: {case_id}", errors)
+        prompt = case.get("request", "")
+        require(isinstance(prompt, str) and bool(prompt.strip()) and not any(name in prompt for name in SKILL_NAMES),
+                prefix + f"natural prompt required: {case_id}", errors)
 
 
 def validate_hardware_matrix(matrix: dict, cases: dict, errors: list[str]) -> None:

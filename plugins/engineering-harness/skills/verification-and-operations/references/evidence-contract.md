@@ -34,8 +34,11 @@ Cache reuse must validate the applicable source/contract identity, artifact inte
 and completion evidence, not merely a prior PASS label. Preserve valid evidence
 and useful caching; repositories own runner-specific enforcement of this contract.
 
-A referenced test file, video script, or harness is implementation,
-not evidence that it ran.
+When selection depends on flags, discovery or suite groups, reconcile the
+scenarios needed for the claim with those that actually completed. A required
+case can be absent even with zero skips. A pass alongside a relevant failure
+leaves reliability unresolved until the difference is explained. Preserve both
+attempts and reuse the pass for the narrower claim it demonstrates.
 
 Performance evidence also records warm/cold state, dataset, competing work,
 sample count, p50/p95/max where meaningful, and the threshold source. Distinguish
@@ -58,6 +61,20 @@ When a claim depends on packaged startup, rendered deployment configuration or
 a UI/API connection, cover that entrypoint rather than rebuilding its wiring in
 the fixture. Use existing harnesses and keep simulated providers at their external
 boundary. Separate local composition evidence from deployed/external proof.
+
+When using a benchmark or replay to qualify a product path, compare its effective
+producer, inputs and material policy with a request observed at the application's
+normal entry point. Name intentional experimental differences and limit the claim
+accordingly. For a journey split across changes, follow the same item or operation
+to the promised user-visible result. Include retry or fresh readback when the
+promise depends on it.
+
+If a consequential proof method is unsettled, check how the project tests
+nearby behavior. For a remaining tooling question, consult the tool's primary
+documentation or maintained open-source implementation within the available
+execution boundary. Run a small probe that can distinguish the expected result
+from a plausible failure before relying on the method. Use a known focused
+check directly when it already answers the question.
 
 Do not make a prerequisite appear true by enabling it only in the test fixture
 when whether production supplies it is part of the claim (for example, fixture

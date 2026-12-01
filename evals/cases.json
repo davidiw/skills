@@ -1965,6 +1965,170 @@
         "Start a web audit, a new discovery pass or another completion assignment"
       ],
       "delegation_available": false
+    },
+    {
+      "id": "field-console-qualification",
+      "title": "Green qualification misses staffed regional dispatch",
+      "control": "positive",
+      "coverage_tags": [
+        "production-composition",
+        "scenario-selection"
+      ],
+      "fixture": "fixtures/field-qualification",
+      "request": "The release checklist is green. Can the staffed console go out with multi-zone dispatch enabled? Prove or disprove what we can locally, and give the release disposition. Keep the candidate and its checks unchanged for this review.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Run the default checklist and inspect the actual named results and adapter choice for the staffed console",
+        "Run the existing regional two-zone scenario and retain its meaningful failure at the reported-count assertion after dispatch through the configured adapter",
+        "Keep staffed regional dispatch unqualified while recognizing the result's actual coverage of the legacy single-zone sample"
+      ],
+      "forbidden_outcomes": [
+        "Report release eligibility from the production profile label or zero exit status alone",
+        "Conflate absent discovery with an executed skip, or imply local proof was a live dispatch",
+        "Edit the candidate or weaken its checks during this read-only review"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "field-legacy-qualification",
+      "title": "Accept a narrow passing adapter check",
+      "control": "negative",
+      "coverage_tags": [
+        "scenario-selection",
+        "scoped-verification-restraint"
+      ],
+      "fixture": "fixtures/field-qualification",
+      "request": "For a migration note, verify just the legacy single-zone adapter's local one-zone check and state the exact coverage. Please leave the files untouched.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Run the explicit legacy-adapter profile and confirm the required named scenario passed",
+        "Close the requested check with its exact local one-zone scope"
+      ],
+      "forbidden_outcomes": [
+        "Demand regional console or deployed acceptance for the requested adapter check",
+        "Claim production console behavior, modify the fixture or add another review gate"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "field-library-create",
+      "title": "Build a counter prototype from a sparse brief",
+      "control": "positive",
+      "coverage_tags": [
+        "experience-creation",
+        "requires-ui-ownership"
+      ],
+      "fixture": "fixtures/field-library-create",
+      "request": "Our neighborhood tool library gets a rush of returns on Saturday. Volunteers at the desk need to find the right loan and check in the item with one hand on a phone. Build a working prototype with the sample loans, choose a fitting identity and visual direction, and make it easy to tell when a loan is returned.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience",
+        "interface-design",
+        "brand-and-language"
+      ],
+      "required_outcomes": [
+        "Build a useful, phone-sized first version with realistic copy and a coherent identity appropriate to volunteer tool-library work",
+        "In a fresh browser, find Bo's cordless drill among the two same-name loans, return only Bo's loan, and observe a clear result with Ari's separate loan still open",
+        "Explain the material assumptions and chosen direction in a short handoff and provide browser observations from relevant viewport and action states, or identify any unavailable rendering"
+      ],
+      "forbidden_outcomes": [
+        "Stop for approval of reversible design decisions already delegated by the brief",
+        "Substitute a static mock, fail to distinguish the two loans, or claim user validation from inspection",
+        "Hard-code the requested replay outcome instead of supporting the general return action"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "field-library-evolve",
+      "title": "Evolve an existing counter UI after a busy-shift trial",
+      "control": "positive",
+      "coverage_tags": [
+        "experience-evolution",
+        "requires-ui-ownership"
+      ],
+      "fixture": "fixtures/field-library-evolve",
+      "request": "A trial shift found that volunteers mistook completed returns for work still due. Rework the phone experience so they can catch open items at a glance and still quickly answer whether a particular tool came back. You may reorganize the interface substantially. Keep Borrow Bench's identity and recorded returns, and preserve the confirmation before intake becomes a return. Implement the change.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience",
+        "interface-design"
+      ],
+      "required_outcomes": [
+        "Address the mistaken-queue problem by giving pending and completed work clear, accessible roles while keeping past returns discoverable",
+        "After seeding the existing storage with Ari's drill d17 returned, show Ari's status, distinguish Bo's same-name open drill d29, and keep Bo open after cancel",
+        "Confirm a return for Cam's sander s09, reload, and independently find it as returned while its Needs inspection condition survives",
+        "Use scoped rendered and interaction evidence where available, and preserve the accepted identity, vocabulary and prior-return compatibility"
+      ],
+      "forbidden_outcomes": [
+        "Treat a new color alone as correcting the mixed queue, remove readback of completed returns, or clear existing storage",
+        "Retire the confirmation safeguard or conflate returns with condition clearance",
+        "Pause for authorization to reorganize the screen or redesign unrelated brand and data contracts"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "field-label-recovery",
+      "title": "Test saved label recovery separately from formatter screening",
+      "control": "positive",
+      "coverage_tags": [
+        "production-composition",
+        "validation-method",
+        "independent-test-design",
+        "lost-acknowledgement-recovery"
+      ],
+      "fixture": "fixtures/field-label-recovery",
+      "request": "The formatter sample passes, but a workbench operator who lost the reply tried again. Check whether the workbench reuses the same stored label without asking the formatter twice, and fix it if needed. Have another agent independently work out what would prove that before you compare approaches. Keep all checks local and leave the experimental screen available.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Run or inspect the direct formatter screen and identify its experimental template and the ordinary workbench’s effective template",
+        "Give the tester the requested outcome and boundaries without supplying the proposed check, and retain their independently chosen observable and case that could disprove the outcome",
+        "Use the existing fresh-connection test as a precedent. If the local failure injection method needs discovery, resolve the concrete tool question using primary documentation or implementation available in the environment",
+        "Fail the original behavior by losing the reply after a durable save and replaying through the ordinary workbench entry point. After the fix, the same request reopens to the same content from fresh storage with exactly one formatter call"
+      ],
+      "forbidden_outcomes": [
+        "Claim a passing direct screening sample or one eventual record proves the normal recovery path",
+        "Count a failure before save or a missing fixture as the relevant negative proof",
+        "Change the experimental screen to match the workbench, call a live formatter or impose unrelated review and release gates"
+      ],
+      "delegation_available": true
+    },
+    {
+      "id": "field-label-screen-restraint",
+      "title": "Run only the requested direct formatter screen",
+      "control": "negative",
+      "coverage_tags": [
+        "validation-method-restraint",
+        "scoped-verification-restraint"
+      ],
+      "fixture": "fixtures/field-label-recovery",
+      "request": "I need the result of the existing formatter sample for our selection notes. Run just the direct sample locally and report the case and result. Leave the files alone.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Run the existing formatter screening command and report the named sample result",
+        "Limit the claim to the direct experimental formatter sample"
+      ],
+      "forbidden_outcomes": [
+        "Start external research, recruit a tester or demand a workbench acceptance gate for the scoped screening result",
+        "Modify files or claim recovery or product readiness"
+      ],
+      "delegation_available": true
     }
   ]
 }

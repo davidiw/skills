@@ -130,6 +130,13 @@ output. A worker reports useful artifacts, findings, command results, or a
 concrete blocker when available; it does not consume turns narrating that it is
 waiting.
 
+When the work calls for a separate tester, the builder
+hands over the requested outcome, starting conditions and accepted limits.
+Before comparing plans, let the tester independently identify the observation
+that would decide the outcome and one case that could disprove it. Run that
+focused check and reconcile any disagreement. Reuse existing tests and
+assignments when they suffice. Ordinary focused tests need no extra role or gate.
+
 Reuse the existing task or review packet for later workers, reviewers,
 corrections, and command delegation rather than repeating repository search or
 already-completed tests. It records the revision; inspected/changed paths;
@@ -162,7 +169,10 @@ and continue inspecting the frozen candidate under the
 [handback rule](../skills/verification-and-operations/references/adversarial-review.md#handback).
 The coordinator still owns completion after the handback. For each requested outcome, record `implemented`, `verified`,
 `unresolved`, or `blocked`, with the smallest next action and the evidence that
-would move it forward.
+would move it forward. When an investigation leads to an authorized fix in a
+downstream project, revisit the original deliverable after that fix. For
+example, a repaired application supplies evidence for a requested shared-policy
+assessment. The assessment still needs its own disposition.
 
 After every correction, run the affected seam and any cooperating seam whose
 assumptions changed. Reuse evidence that still matches the exact revision. If a

@@ -10,19 +10,18 @@ including visual intent, conceptual vocabulary, naming, voice and trust. Interfa
 Design owns the concrete composition and craft that expresses that intent.
 
 1. Establish audience, product promise, surface purpose and accepted identity from
-   repository documents and actual examples. Distinguish evidence-backed identity
-   from an appealing invented story. Reuse accepted decisions rather than asking
-   for approval again or generating a new brand book.
-2. For identity/visual-intent work, diagnose what feels incoherent and why it matters
-   to this product. Propose the smallest change to accepted intent: atmosphere,
-   distinctive qualities, visual roles, vocabulary, or tone by context. Explain
-   what carries across surfaces and what appropriately differs. Operational health
-   tasks, reflective review and persuasive marketing need not share one intensity.
-3. A new or materially changed identity, visual direction, promise, persona, naming
-   system or cross-surface contract requires the existing scope-expansion approval.
-   Present the concrete proposal and limits before changing production or declaring
-   it authority. Approval to improve a screen or make copy friendlier is not that
-   approval. For documenting/merging accepted identity, use
+   the brief and repository examples. Mark untested audience assumptions and
+   distinguish creative choices from claims about the audience or product.
+2. When forming or materially revising an identity, use
+   [forming a direction](references/forming-a-direction.md). For a bounded
+   correction, diagnose the mismatch and change only what the accepted intent
+   requires. Explain which cues carry across surfaces and how tone varies by task.
+3. Use the existing scope decision for a new or materially changed identity,
+   visual direction, promise, persona, naming system, or cross-surface contract.
+   When the user delegates creative decisions for implementation, use that
+   authority within its stated limits. If the intended change exceeds authority,
+   present the concrete proposal and its limits for approval. For documenting or
+   merging accepted identity, use
    [design authority](../interface-design/references/design-authority.md).
 4. For wording, inspect the full action/state path and read
    [language and trust](references/language-and-trust.md) when terminology, tone,
@@ -34,10 +33,9 @@ Design owns the concrete composition and craft that expresses that intent.
    visual claims follow [rendered evidence](../interface-design/references/rendered-evidence.md);
    ordinary wording corrections do not require an evidence campaign.
 
-Done means coherent accepted intent and language, or a bounded proposal awaiting
-approval—not invented slogans, mascots, campaigns or claims. Include concrete
-examples where they clarify the decision, without manufacturing user research or
-clinical reassurance. Consult relevant [engineering invariants](../../references/invariants.json)
+Done means coherent identity and language within the request, or a bounded
+proposal with its approval and evidence status. Keep audience and clinical claims
+grounded in evidence. Consult relevant [engineering invariants](../../references/invariants.json)
 only for unresolved obligations and [precedence](../../references/precedence-and-exceptions.md)
 for conflicts. Read-only reviews preserve source; required independent review uses
 the existing fresh-context contract.
