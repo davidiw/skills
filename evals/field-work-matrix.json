@@ -16,6 +16,8 @@
     "field-label-recovery",
     "field-label-screen-restraint",
     "field-library-create",
-    "field-library-evolve"
+    "field-library-evolve",
+    "field-ferry-clock-change",
+    "field-ferry-copy"
   ]
 }
