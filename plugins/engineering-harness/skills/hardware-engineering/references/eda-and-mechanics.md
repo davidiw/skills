@@ -10,9 +10,12 @@ automatic redesign or independent review.
 
 Assign meaningful electrical pin roles to consequential active components so
 ERC can check their supply, inputs, outputs and unused pins. A zero ERC result
-cannot validate roles encoded as passive or establish component behavior. Inspect
-the final native placement of local bypass, feedback and switching-current return
-paths.
+cannot validate roles encoded as passive or establish component behavior. When
+changing pin roles to make a fault detectable, use a disposable copy to confirm
+ERC reports a representative wiring error, then check the intended wiring.
+Inspect the native placement of local bypass, feedback and switching-current
+return paths. For a placement proved on an excerpt, identify the integration
+check still needed on the routed board.
 
 When independent review is required, give the reviewer a concrete mechanism to
 challenge, such as charge-time versus timer, an unpowered input path, or the

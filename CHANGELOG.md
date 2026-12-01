@@ -25,6 +25,10 @@ durable-work owner rule. If an accepted profile enabled `durable_work` solely
 from that directory, rerun discovery and review the capability against the
 application source before updating the profile.
 
+For electrical-review handoffs, verify that a corrected pin-role check detects
+a representative wiring error. When a placement was checked on a board
+excerpt, identify the remaining full-board check.
+
 For ongoing evaluations, check that the required scenarios actually ran and
 that any benchmark used to qualify the product exercises its effective producer
 and material configuration. Keep the original requested outcome open when a
