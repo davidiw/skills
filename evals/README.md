@@ -19,6 +19,33 @@ scoring contract. The [proposal matrix](proposal-matrix.json) pairs a live
 backup decision with a settled runbook request. The same natural runner
 executes both; grade the delivered recommendation and its supporting check.
 
+## Testing work that continues across conversations
+
+For a field example, start with what the user actually said and the project
+state available at that moment. Put prior decisions, working preferences and
+results where the agent would ordinarily find them. Record which of those
+sources the host could expose and which ones the agent actually consulted.
+Keep a clarified brief as a separate comparison when it supplies facts or
+risks the agent had to discover in the original task.
+
+When the request depends on shared history, compare the same short follow-up
+with earlier dialogue, with just the project, and with genuinely missing
+context where practical. Include the possibility that a newer result
+supersedes an older statement. Score a useful clarification when the referent
+cannot be recovered. Describe how the history was delivered so a transcript
+replay does not get credited as automatic memory.
+
+For a claim that an agent has learned how someone likes to work, use a later
+task where an established preference would change a decision. Preserve the
+earlier exchange in its ordinary location and leave the preference out of
+the new request. Check whether the host made it available and whether the
+agent applied it. Include a case where the user changes their mind.
+
+Choose acceptance criteria that the user needs for the decision. Score
+optional comparisons and details separately, especially when a reasonable
+answer could omit them. Report a disagreement with a frozen scoring rule
+alongside the original score.
+
 ## Run contract
 
 1. Pin package revision, model, reasoning effort, harness policy version, and case ID.

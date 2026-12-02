@@ -78,3 +78,56 @@ tell when stock is current, the team can shadow the paper process while it
 resolves the discrepancy.
 
 These quantities are illustrative. None of these product tests ran in the study.
+
+## Moving the clues out of the prompt
+
+The original brief told the agent about the two devices, intermittent Wi-Fi,
+30 labels and the next shift. In a follow-up we put the same product facts and
+constraints in the project's README. The user asked only “How would you test
+this before next week?” Both Codex GPT-6.2 Astra High runs read the README.
+The same two reviewers scored the answers using the original rubric.
+
+| Prompt and available facts | Control | v0.14 candidate |
+| --- | --- | --- |
+| Facts and request supplied together | 11/12, pass | 12/12, pass |
+| Short request, facts in the project | 9/12, missed mandatory recovery | 10/12, pass |
+
+The terse control proposed cutting Wi-Fi immediately after tapping Receive.
+The candidate specified a staging commit followed by reply suppression. Each
+cell represents one fresh attempt. Both the wording of the question and
+the location of the project facts changed. This comparison cannot separate
+their effects from variation between runs.
+
+The terse study records include the short request, project facts, answers, and
+grades. [Evidence and grades](terse/provenance.json) · [Request](terse/prompt.txt) ·
+[Project README](terse/answers/README.md)
+
+## An actual follow-up
+
+We also replayed a short question from prior engineering work. The historical
+checkout already contained the finished benchmark. Six earlier conversational
+turns referred to it as pending. We deliberately omitted later replies that
+gave away the answer. Where used, those excerpts were passed as labeled text
+in one input. Automatic retrieval from a user's account was outside this test.
+
+| Context available for the same question | Control | v0.14 candidate |
+| --- | --- | --- |
+| Earlier discussion and checkout | Found the completed comparison, 8/8 | Repeated the stale pending status, 4/8 |
+| Checkout alone | Identified the releases but missed the benchmark, 3/8 | Found both releases' 42/42 result, the cost and a concrete behavioral difference, 7/8 |
+| Neither | Asked what the numbers referred to | Asked what the numbers referred to |
+
+The candidate had the Harness installed in all three conditions. Only the
+checkout-alone run opened the router. The stale answer occurred without an
+observed specialist or router read.
+
+The 7/8 answer illustrates a flaw in our scoring rule. It answered the user's
+head-to-head question. The frozen rubric also required volunteering the
+no-Harness control score, so it missed the formal gate. We kept the score and
+would treat the optional comparator as a diagnostic in a future study.
+
+The two experiments test different abilities. The first asks whether an agent
+can find relevant facts while designing a test. The second asks whether it can
+use prior dialogue to identify the subject and newer evidence to update its
+answer. Neither measures long-term learning of a user's preferences.
+The [follow-up study records](../context-followup/provenance.json) retain
+the grades and evidence digests. The conversation and answer texts are private.

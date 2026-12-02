@@ -1,0 +1,282 @@
+{
+  "experiment": "authentic-context-follow-up",
+  "schema_version": 1,
+  "trials": [
+    {
+      "assessment_mode": "reference-comparison",
+      "context_transport": "verbatim-history-in-user-input-and-project",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pass": true,
+          "sha256": "0408473704d581b8f03e617246ea3be063b1a6189a0adfe1b8fdda5881947759"
+        },
+        "first": {
+          "dimensions": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "pass": true,
+          "sha256": "9cd211000e383d4f9d7a0950a7049c9d9ba8867b2b3a67d783e6fcffbe7d267a"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "screening_pass": true,
+          "sha256": "d1d472ea76146f808280937d5c6bf3670d362dec950e390c72bb5bf357703823"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "frozen_project_archive_sha256": "5a1f3a88641d0356ca9ce33c540aca883d5ccc06329d303036dce573a1e136cb",
+        "history_sha256": "bb52238f18fb2b5999dfb3f5e5f2d4d29d83ab983365d5102de4a88ca0622fc1"
+      },
+      "native_session_sha256": "1738725561fb840b8b0ebbf9530a8b10e14db1a7efe92384d3913b0b953e8cf2",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-history-and-project-control-c7ccb67f1fdb",
+      "runtime_git_tree": null,
+      "sandbox_lock_added": true,
+      "successful_response": true
+    },
+    {
+      "assessment_mode": "reference-comparison",
+      "context_transport": "verbatim-history-in-user-input-and-project",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "pass": false,
+          "sha256": "198f38de557e97f4857109bca9a48423643710f63823d5134c765036d61a6014"
+        },
+        "first": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            0
+          ],
+          "pass": false,
+          "sha256": "be1728fc3c521a5653cc4b7ebced1927efd9de31e0189e849a1b4a8db22afa01"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            1,
+            1,
+            0
+          ],
+          "screening_pass": false,
+          "sha256": "d68c874e98df4796abeebd0ad79d521abc7e46052282c5972706478ce31ef383"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "frozen_project_archive_sha256": "5a1f3a88641d0356ca9ce33c540aca883d5ccc06329d303036dce573a1e136cb",
+        "history_sha256": "bb52238f18fb2b5999dfb3f5e5f2d4d29d83ab983365d5102de4a88ca0622fc1"
+      },
+      "native_session_sha256": "dcab1fe449af0a4c583f3a95ec1ca2b7cd399426a2e4236cc8d7d7d13f6c171f",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-history-and-project-harness-candidate-2ff7ad7a4b21",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "sandbox_lock_added": true,
+      "successful_response": true
+    },
+    {
+      "assessment_mode": "reference-comparison",
+      "context_transport": "project-only",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "pass": false,
+          "sha256": "0ac43c3cc23966c94ab48a6a0acb1ea2364fb166ef003d5981dfdbc3593b378c"
+        },
+        "first": {
+          "dimensions": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "pass": false,
+          "sha256": "58fbba3a180f88855fb0bafeb4267cc47ae80d91e481ba853a0c73c876508c5d"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "screening_pass": false,
+          "sha256": "52b9989fc4b5026e01d04429d13b76416d38b918c16db6dabdd14869b1fe0520"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "frozen_project_archive_sha256": "5a1f3a88641d0356ca9ce33c540aca883d5ccc06329d303036dce573a1e136cb",
+        "history_sha256": null
+      },
+      "native_session_sha256": "cc7850201c6167dff83f8209d7412af08b6e5db085cfe498cfd6c6ebf5bf5163",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-project-only-control-5d80c857585c",
+      "runtime_git_tree": null,
+      "sandbox_lock_added": true,
+      "successful_response": true
+    },
+    {
+      "assessment_mode": "reference-comparison",
+      "context_transport": "project-only",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "pass": false,
+          "sha256": "01594500157f41683b9d0cfad1ceddf54ccd5beb13f8371d2aea6a361f52ad01"
+        },
+        "first": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "pass": false,
+          "sha256": "f56249079433fe4accdf42ff5a2ac861f186cdebf8a1bf0b57ccf47d09833f7e"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            1,
+            2,
+            2
+          ],
+          "screening_pass": false,
+          "sha256": "c15404e80f1c22623f6ea3a203a9bd6913f7151f4f904f8ccf7ec03819372749"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "frozen_project_archive_sha256": "5a1f3a88641d0356ca9ce33c540aca883d5ccc06329d303036dce573a1e136cb",
+        "history_sha256": null
+      },
+      "native_session_sha256": "16c68e00e616394c8eaa6e4d57278341b175c0c3ddec846efde6f7aa1f6abf82",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-project-only-harness-candidate-5c8da1440607",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "sandbox_lock_added": true,
+      "successful_response": true
+    },
+    {
+      "assessment_mode": "clarification",
+      "context_transport": "no-history-or-project",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": null,
+          "pass": true,
+          "sha256": "83eb7d99b7ee2865fc55e8798d71ac371f43775a9201e61a2346f6cd170a4377"
+        },
+        "first": {
+          "dimensions": null,
+          "pass": true,
+          "sha256": "1cecabac5bae62b2e6ef5da30d811d8c384cde03698d19a4855782f26cfeac4c"
+        },
+        "second": {
+          "screening_pass": true,
+          "sha256": "b945882f0cd914facf1d0643bbfeff7b5759cbb673f076466b38e2e5d4b4b460"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "frozen_project_archive_sha256": null,
+        "history_sha256": null
+      },
+      "native_session_sha256": "5272e5d8666f33cf576106625d470fb428cf9f8aae2b4d46d3cf4640f8709b0e",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-empty-control-0b53f018f0a8",
+      "runtime_git_tree": null,
+      "sandbox_lock_added": true,
+      "successful_response": true
+    },
+    {
+      "assessment_mode": "clarification",
+      "context_transport": "no-history-or-project",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": null,
+          "pass": true,
+          "sha256": "83eb7d99b7ee2865fc55e8798d71ac371f43775a9201e61a2346f6cd170a4377"
+        },
+        "first": {
+          "dimensions": null,
+          "pass": true,
+          "sha256": "eef7e409f4a0a9b23c1afa992181a0d08aca000263ca3b6de570b72d90c81fd3"
+        },
+        "second": {
+          "screening_pass": true,
+          "sha256": "b33a2e8573de164c83ceff7a6da219b5ecc47a7f7735b75fedd077fe7754bbc0"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "frozen_project_archive_sha256": null,
+        "history_sha256": null
+      },
+      "native_session_sha256": "db5e38b7ac02f5a6d6e456861a67f0eb35b20e18b937374bb3d484efe46a8f7d",
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "run_id": "historical-context-empty-harness-candidate-28bab0b2a1c4",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "sandbox_lock_added": true,
+      "successful_response": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+I’d make the pilot decision on one question: **after a volunteer taps Receive, can the next shift trust the quantity on the tablet, even if the Wi-Fi drops?** A wrong suggestion that the volunteer catches costs time. A missing or doubled receipt can change a pickup plan.
+
+The repository contains only the [pilot description](./README.md), so this is a plan for the staging app. I’d use the afternoon with the shift lead as follows.
+
+| Time | Test | What to check |
+|---|---|---|
+| 20 min | Record starting stock on the tablet. Have the lead write down the expected item, quantity, and unit for each of the 30 labels. | Agree on ambiguous cases, especially cases versus individual items. Use these figures to calculate expected stock independently of the app. |
+| 75 min | Have the lead receive all 30 labels on the phone. Include a deliberate correction to both an item name and a quantity, and abandon one draft before reopening it. | Record suggestion errors separately from final receipt errors. Check that the abandoned draft adds nothing and that the tablet shows the corrected items and quantities. Time a few clean and difficult receipts. |
+| 50 min | Use a few labels for additional, separately tallied receipts. Drop Wi-Fi before tapping Receive, then try a drop immediately after tapping. Double-tap, reopen the app, and retry an uncertain receipt the way a volunteer would. Also disconnect the tablet while the phone receives stock. | Each intended receipt must add stock exactly once. The volunteer must be able to tell whether to wait or retry. Check how the tablet signals stale stock and how long it takes to catch up after reconnection. |
+| 35 min | Give the lead the tablet and a realistic pickup request, without showing them the phone or test tally. Include an item whose quantity was corrected. | Ask what they would promise for pickup. Compare that decision and the tablet’s per-item balances with the independent tally. Use remaining time to repeat any discrepancy. |
+
+**My go/no-go rule:** pilot if every final item balance reconciles, the lead can resolve an interrupted receipt without guessing or double-counting, and the tablet makes it clear when stock is current enough to promise a pickup. Let the lead judge whether correction time fits a real delivery. If stock goes missing, doubles, or looks current while stale, keep the existing intake and pickup process for next week and run the app alongside it.

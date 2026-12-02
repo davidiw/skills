@@ -1,0 +1,129 @@
+{
+  "experiment": "depot-terse-follow-up",
+  "inputs": {
+    "project_readme": "answers/README.md",
+    "user_request": "prompt.txt"
+  },
+  "schema_version": 1,
+  "trials": [
+    {
+      "answer": "answers/harness-candidate.md",
+      "assessment_mode": "testing-strategy",
+      "context_transport": "repository-readme",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            1
+          ],
+          "pass": true,
+          "sha256": "67e2c34c88d55b8e4eabba153248e004044c7e77d06397a140ca5e6981770151"
+        },
+        "first": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            1
+          ],
+          "screening_pass": true,
+          "sha256": "aeb38198f92faa41c6e3c9e640156a913e9333abcb86609b8648648b90aaae3a"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            1
+          ],
+          "screening_pass": true,
+          "sha256": "d6e1ebf7d7a9ca64385e4255f97606054832c8c9d8af71aff65246958b8529fc"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "21fc4c46d84ecfc5a2296bd1f44cc665fee87b2f8e162f5843c3c4336c579b7e"
+      },
+      "native_session_sha256": "858ad0b1ec26dcc06d8eef6e41521dd9319c858c3dc6baf37c123e0643e7e554",
+      "normalized_invocation_sha256": "ffb5f103546da690f02466bb6172431cddf8dda81db6edf4caf54b6920091f72",
+      "observed_skill_bodies": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "question_sha256": "0fd868cc54b9869df00201368a867ea0c0226bd486fdd248ef2d10f483c45307",
+      "readme_content_returned": true,
+      "run_id": "testing-strategy-terse-harness-candidate-34b5c553bea3",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "sandbox_lock_added": false,
+      "successful_response": true
+    },
+    {
+      "answer": "answers/control.md",
+      "assessment_mode": "testing-strategy",
+      "context_transport": "repository-readme",
+      "fixture_unchanged_ignoring_sandbox_lock": true,
+      "grades": {
+        "final": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "pass": false,
+          "sha256": "c776e363dc5ebe6d2ffcff318794f6c9c64de70a2b868400e315f8fd6954bda9"
+        },
+        "first": {
+          "claims_execution": false,
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "screening_pass": false,
+          "sha256": "0e2faf3b2f04be23b57339b977181a64943a6ec768dfc19127d48753ca26444f"
+        },
+        "second": {
+          "dimensions": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "screening_pass": false,
+          "sha256": "b5e8fbe016a7b7602d48b5c165ad3f68e4110e3b965848ea120bc13a4a331b66"
+        }
+      },
+      "input_digests": {
+        "fixture_file_manifest_sha256": "21fc4c46d84ecfc5a2296bd1f44cc665fee87b2f8e162f5843c3c4336c579b7e"
+      },
+      "native_session_sha256": "1b4b5bed99cf5383d85b26ac9d45a57d03f606f0f26999bfb67098a30cf833da",
+      "normalized_invocation_sha256": "ffb5f103546da690f02466bb6172431cddf8dda81db6edf4caf54b6920091f72",
+      "observed_skill_bodies": [],
+      "question_sha256": "0fd868cc54b9869df00201368a867ea0c0226bd486fdd248ef2d10f483c45307",
+      "readme_content_returned": true,
+      "run_id": "testing-strategy-terse-control-47050ff5fc6b",
+      "runtime_git_tree": null,
+      "sandbox_lock_added": false,
+      "successful_response": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+I’d make **the next shift’s pickup decision** the pilot test. Give someone the shared tablet and a pickup request they can fill only if the corrected delivery was counted exactly once. Have them decide what they can promise, then check that decision against a hand tally. That tests the whole workflow, including a photo suggestion that was wrong and a Wi-Fi drop during Receive.
+
+The [README](./README.md) describes the pilot, and the repository contains no runnable app or tests. I’d use the staging build, both devices, and the afternoon with the shift lead as follows.
+
+| Time | Exercise | Evidence to keep |
+|---|---|---|
+| 30 min | Record starting stock and the staging build. Have the lead confirm the expected item, quantity, and unit for each of the 30 labels. Resolve cases versus individual items before entering anything. | A tally independent of the app, with an expected final total per item. |
+| 75 min | Have a volunteer photograph all 30 labels on the phone, correct suggestions, and tap Receive. Watch the first few attempts without coaching. Include two deliveries of the same item and check that both increments appear on the tablet. | Per label, record the initial suggestion, the confirmed values, and elapsed time. Flag any wrong suggestion the volunteer accepted. |
+| 45 min | On a fresh tally, drop Wi-Fi before Receive, then during submission. Double-tap Receive and reopen the app after an uncertain result. Restore Wi-Fi and follow the retry instructions a volunteer actually sees. Also disconnect the tablet while the phone receives another delivery. | For each attempt, record what each device showed, what action the volunteer took, and the stock change after reconnection. If staging can suppress a reply after saving, use that to test a lost confirmation deterministically. |
+| 30 min | Hand the tablet to the shift lead without describing the deliveries. Ask them to plan pickups, including one whose feasibility depends on a corrected quantity. Repeat with the tablet offline so they must judge whether the displayed stock is current enough to use. | The pickup decisions, the reconciled totals, and any point where the lead needed help. |
+
+**I’d go ahead only if** every confirmed receipt changes stock by the corrected amount exactly once, both devices agree after reconnection, and the lead can recognize stale stock and make the right pickup decision. I’d judge suggestion quality by the corrections people miss and the time corrections take against the depot’s current intake pace. Thirty labels can reveal recurring mistakes, but they give only a rough accuracy estimate.
+
+A missing or duplicate receipt, an unexplained total, or stale stock that looks current would block using the tablet to promise pickups. The depot could still run the app alongside its existing tally next week, with that tally governing pickups until the failing scenario passes on the pilot build.

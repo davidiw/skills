@@ -124,3 +124,28 @@ plugin tree was `2fa373584c0df5a8121dd694bbc4e97824a8998a` and the
 evaluation tree was `792568f26d77041b53bd316a04fbbbedc1ce7c66`. The
 independently graded rollup has SHA-256
 `815c98053a84bfcdcc114b032a129c4db3033858637187bf3bc7d130f7a97050`.
+
+## v0.14.0 candidate
+
+On the frozen 19-case engineering benchmark, 18 of 42 scheduled first
+attempts produced a complete result. All 18 passed independent grading
+(252/252 points). The other 24 reached the 420-second limit. Of those, 21
+recorded no model response or tool action and three recorded incomplete work.
+The available traces do not establish the cause of the timeouts.
+
+One recovery launch failed during fixture setup before model dispatch. After
+correcting the setup, six bounded retries reached the model phase and preserved
+the original results. One recovered a passing
+critical-audit trial. Four timed out without a model response and one timed
+out after partial work. In total, 19 of 42 distinct slots have a passing
+result, covering 14 of 19 case families. The remaining 23 are unresolved.
+The candidate has yet to qualify for release.
+
+The [per-trial comparison](engineering-benchmark.json) includes historical
+control, v0.12.0 and v0.13.0 receipts, all candidate first attempts, and each
+retry linked to its original receipt. The 42 historical control inputs were
+matched to the candidate inputs. No controls ran concurrently, so this
+comparison cannot isolate changes in service reliability. The controls passed 25/42 and both stable
+releases passed 42/42. Incomplete trials carry a null quality score. Their
+elapsed time and reported tokens remain in the totals. Unequal completion
+rates rule out a useful cost-per-campaign comparison here.
