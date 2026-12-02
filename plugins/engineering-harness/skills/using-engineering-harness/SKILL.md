@@ -13,13 +13,15 @@ Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
 For requests limited to planning or critique, inspect and propose without
-changing production. When a proposal hinges on an unfamiliar capability or a
-missing technical fact, investigate it before choosing a build path or handing
-the question to the user. Start with the project’s evidence. Where it falls
-short, inspect an available primary source, maintained implementation or
-representative example. Say what it establishes, what you would reuse or build,
-and what observation would validate that choice. A settled approach with
-adequate evidence can proceed directly.
+changing production. When a new product depends on a specialized capability,
+compare the proposed approach with how an existing tool or published method
+handles a representative input. Use project evidence when it settles the
+choice. Otherwise inspect a primary source or maintained implementation before
+recommending custom work, even when a small prototype can use a stand-in.
+Explain what you would reuse, build or defer, how it fits the product, and
+what result would change that recommendation. Investigate checkable facts
+before asking the user for a product decision. Settled changes can proceed
+directly.
 
 If implementing a proposal would change a protected
 boundary, name the independent review it would trigger and why. To build or
