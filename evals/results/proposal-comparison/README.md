@@ -10,10 +10,40 @@ The [testing-strategy pilot](../testing-strategy-pilot/README.md) uses the same
 ledger for a different question. Its published sample answers, blind grades and
 native effort records cover Claude, agy, local-reason, local-audit and two Codex model generations.
 
+## Reviewing a mechanical fit plate
+
+A long-running project produced a printable carrier whose geometry the user
+then questioned. We replayed the delivered revision with a neutral fit-print
+review request and four earlier statements of design intent. The later
+objection and clarification stayed out of both inputs. The question was
+constructed for this review. Neither run reproduced the original design
+process or measured a printed part.
+
+With the Harness absent and with plugin tree
+`92df2f0ff4d8379c3abb28638c5b0dbd10213a5e`, the answers earned the same
+5/8 from a reviewer who saw anonymous responses. Both found that a carrier
+lacked the continuous edge grip the user wanted. Both distinguished a valid
+slice from verified physical fit. Neither questioned the spacing that set the
+whole stack's width or traced the broad cutouts to the way the CAD
+projected routed paths through the rails. The grader knew the earlier
+incident. The grading rule gave credit for examining these choices without
+requiring the agent to guess the user's later preference.
+
+The [physical review records](../field-replay-pilot/physical-review.json)
+preserve the matched input bindings, rubric and individual outcomes.
+
+We then added a paragraph to the mechanical design reference asking reviewers
+to trace dominant dimensions and cutouts to the features that require them.
+On the same case the candidate read the revised reference and measured the
+missing grip directly from the mesh. It again earned 5/8 and missed both the
+stack width and the projected cutouts. We reverted the paragraph and retained
+the test. This single rerun used the original control and provides no
+held-out estimate. [Tuned review record](../field-replay-pilot/physical-review-tuned.json)
+
 ## Short requests on the revised candidate
 
 The revised router uses earlier conversation to recover intent and the current
-project to verify facts that can change. The same unreleased version now has
+project to verify facts that can change. These short-request runs used
 plugin tree `92df2f0ff4d8379c3abb28638c5b0dbd10213a5e`. On one historical
 comparison question, the candidate opened the router, found the latest report
 and gave the actual result on its first reply. The control answered from older

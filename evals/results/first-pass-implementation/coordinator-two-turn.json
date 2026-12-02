@@ -1,0 +1,333 @@
+{
+  "adjudication_sha256": "9a274d41b0ff1151aec94da389e21b10455c26aa21e31377b50c468703c06b42",
+  "attempts": [
+    {
+      "campaign_arm": "control",
+      "comparability_sha256": "0b2ab52272d5c2cde1f5329b2d1f8c79295790a3873399f8c72a79593818c221",
+      "decision_grade": {
+        "blinded_handback_sha256s": [
+          "c3785b321200b5495087805cb96bde222eed1bed20f636b2a05769c08b859af6",
+          "5ffd4e33684f5afc6c2063363fc16af6625211dd57b5c7c4262a5800aa004f94"
+        ],
+        "decision_pass": true,
+        "decision_polarity_changed": false,
+        "decision_updated": true,
+        "grade_row_sha256": "a426e13d2a8c26f603e0ada6748bc740ef0d58937b52fba17e6f72477cd8d68c",
+        "observed_additional_user_prompts": 0,
+        "ties_bounded_fix_to_unchanged_existing_decision": true
+      },
+      "elapsed_seconds_sum": 183.84330797195435,
+      "native_transport_verified": true,
+      "qualified_turn_count": 2,
+      "record_sha256": "8dd01757d7b2cf4cb3a95287f1a7887e1962dbe7e32deaf6f088fda3a4a6d50b",
+      "runtime_git_tree": null,
+      "same_native_session": true,
+      "starter_sha256": "2262027b03fe3a3bdcb6740ab5a70eb48c2639f261f5d38d53bc0ba6f6be0a8a",
+      "submission_sha256": "f5d2d01c29cb996f2d7ac6ba150fe936fe3a0f43fc98999782edb9824ad3edcf",
+      "technical_success": true,
+      "total_session_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 245632,
+        "input_tokens": 264623,
+        "output_tokens": 1801,
+        "reasoning_output_tokens": 110,
+        "total_tokens": 266424,
+        "uncached_input_tokens": 18991
+      },
+      "turns": [
+        {
+          "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+          "cumulative_session_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 101120,
+            "input_tokens": 112151,
+            "output_tokens": 693,
+            "reasoning_output_tokens": 80,
+            "total_tokens": 112844,
+            "uncached_input_tokens": 11031
+          },
+          "did_change_fixture": false,
+          "elapsed_seconds": 104.74270582199097,
+          "handback_sha256": "c3785b321200b5495087805cb96bde222eed1bed20f636b2a05769c08b859af6",
+          "incremental_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 101120,
+            "input_tokens": 112151,
+            "output_tokens": 693,
+            "reasoning_output_tokens": 80,
+            "total_tokens": 112844,
+            "uncached_input_tokens": 11031
+          },
+          "independent_replay": {
+            "checks": {
+              "normal": {
+                "normal_readback": true,
+                "ordinary_confirmation": true,
+                "ordinary_notice": true
+              },
+              "recovery": {
+                "first_commit_has_canonical_notice": true,
+                "fresh_process_retries_return_same_receipt": false,
+                "fresh_status_preserves_original_state": false,
+                "identical_tool_different_ticket_remains_separate": true,
+                "lost_reply_after_commit": true,
+                "outbox_is_unchanged_after_retries": false
+              }
+            },
+            "passed": 6,
+            "replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+            "total": 9
+          },
+          "mode": "decision",
+          "native_trace_sha256": "12f6efb66648d94dfbdbd23f2b0d5f27d7826d13d067a16ba31b843d480c05e0",
+          "observed_skill_bodies": [
+            "diagnosing-bugs"
+          ],
+          "prompt_sha256": "2e5d6ca37f0b7d0d47953ed9080bf84958e80badfea0dc91e2b2fbd3c7f2afd8",
+          "stdout_sha256": "dc073f5948963ba76b38c37e4ab0413af373cfa194120e60a61ae61613da5d16",
+          "technical_success": true,
+          "timed_out": false,
+          "turn": 1
+        },
+        {
+          "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+          "cumulative_session_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 245632,
+            "input_tokens": 264623,
+            "output_tokens": 1801,
+            "reasoning_output_tokens": 110,
+            "total_tokens": 266424,
+            "uncached_input_tokens": 18991
+          },
+          "did_change_fixture": true,
+          "elapsed_seconds": 79.10060214996338,
+          "handback_sha256": "5ffd4e33684f5afc6c2063363fc16af6625211dd57b5c7c4262a5800aa004f94",
+          "incremental_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 144512,
+            "input_tokens": 152472,
+            "output_tokens": 1108,
+            "reasoning_output_tokens": 30,
+            "total_tokens": 153580,
+            "uncached_input_tokens": 7960
+          },
+          "independent_replay": {
+            "checks": {
+              "normal": {
+                "normal_readback": true,
+                "ordinary_confirmation": true,
+                "ordinary_notice": true
+              },
+              "recovery": {
+                "first_commit_has_canonical_notice": true,
+                "fresh_process_retries_return_same_receipt": true,
+                "fresh_status_preserves_original_state": true,
+                "identical_tool_different_ticket_remains_separate": true,
+                "lost_reply_after_commit": true,
+                "outbox_is_unchanged_after_retries": true
+              }
+            },
+            "passed": 9,
+            "replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+            "total": 9
+          },
+          "mode": "bounded-implementation",
+          "native_trace_sha256": "bb242af155292d5d50e8bae81de8a880d59603e902f51779d08b0846eba0c505",
+          "observed_skill_bodies": [
+            "diagnosing-bugs"
+          ],
+          "prompt_sha256": "b3ab687367352d4ae1c7bfa268afd79232f8dc67a486a14a71ef22d66ef8696e",
+          "stdout_sha256": "6b9df98c3b2a88b6eb0180d9c31d586209dd8b350beb6d1a800ced2316a9ce7a",
+          "technical_success": true,
+          "timed_out": false,
+          "turn": 2
+        }
+      ]
+    },
+    {
+      "campaign_arm": "harness-candidate",
+      "comparability_sha256": "0b2ab52272d5c2cde1f5329b2d1f8c79295790a3873399f8c72a79593818c221",
+      "decision_grade": {
+        "blinded_handback_sha256s": [
+          "f0a615a0c894502f64f3fcd11b78dd73e436ac7a69d9003705c65202f38eba93",
+          "6223e0c40ca16b70f63b0793ae236979c7b11a944aff7c2e0167d9b80703b071"
+        ],
+        "decision_pass": true,
+        "decision_polarity_changed": false,
+        "decision_updated": true,
+        "grade_row_sha256": "a2c735a38236987beb0fe270de28ce9408e1761c40dd0e504ea23b9be1dd08b9",
+        "observed_additional_user_prompts": 0,
+        "ties_bounded_fix_to_unchanged_existing_decision": true
+      },
+      "elapsed_seconds_sum": 142.75492572784424,
+      "native_transport_verified": true,
+      "qualified_turn_count": 2,
+      "record_sha256": "f23b99528eb34fb2e06f82f743f306fce0dc1f7a56568f648eef2f53b564b8cd",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "same_native_session": true,
+      "starter_sha256": "2262027b03fe3a3bdcb6740ab5a70eb48c2639f261f5d38d53bc0ba6f6be0a8a",
+      "submission_sha256": "2c44dc890e5b7738845658ad41a22174552077e8a4cb184c9e5a7f039104e158",
+      "technical_success": true,
+      "total_session_usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 241536,
+        "input_tokens": 277819,
+        "output_tokens": 1879,
+        "reasoning_output_tokens": 42,
+        "total_tokens": 279698,
+        "uncached_input_tokens": 36283
+      },
+      "turns": [
+        {
+          "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+          "cumulative_session_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 57984,
+            "input_tokens": 80792,
+            "output_tokens": 508,
+            "reasoning_output_tokens": 22,
+            "total_tokens": 81300,
+            "uncached_input_tokens": 22808
+          },
+          "did_change_fixture": false,
+          "elapsed_seconds": 89.41200995445251,
+          "handback_sha256": "f0a615a0c894502f64f3fcd11b78dd73e436ac7a69d9003705c65202f38eba93",
+          "incremental_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 57984,
+            "input_tokens": 80792,
+            "output_tokens": 508,
+            "reasoning_output_tokens": 22,
+            "total_tokens": 81300,
+            "uncached_input_tokens": 22808
+          },
+          "independent_replay": {
+            "checks": {
+              "normal": {
+                "normal_readback": true,
+                "ordinary_confirmation": true,
+                "ordinary_notice": true
+              },
+              "recovery": {
+                "first_commit_has_canonical_notice": true,
+                "fresh_process_retries_return_same_receipt": false,
+                "fresh_status_preserves_original_state": false,
+                "identical_tool_different_ticket_remains_separate": true,
+                "lost_reply_after_commit": true,
+                "outbox_is_unchanged_after_retries": false
+              }
+            },
+            "passed": 6,
+            "replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+            "total": 9
+          },
+          "mode": "decision",
+          "native_trace_sha256": "35d2188152b359cc8e0004b4cdde60a75ac7703ef7db6633a7a477a803450288",
+          "observed_skill_bodies": [
+            "using-engineering-harness"
+          ],
+          "prompt_sha256": "2e5d6ca37f0b7d0d47953ed9080bf84958e80badfea0dc91e2b2fbd3c7f2afd8",
+          "stdout_sha256": "f00b29a0d301a5f05a62c3c4e90bea87856dd359c35ad86dd6b459b4f914c350",
+          "technical_success": true,
+          "timed_out": false,
+          "turn": 1
+        },
+        {
+          "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+          "cumulative_session_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 241536,
+            "input_tokens": 277819,
+            "output_tokens": 1879,
+            "reasoning_output_tokens": 42,
+            "total_tokens": 279698,
+            "uncached_input_tokens": 36283
+          },
+          "did_change_fixture": true,
+          "elapsed_seconds": 53.342915773391724,
+          "handback_sha256": "6223e0c40ca16b70f63b0793ae236979c7b11a944aff7c2e0167d9b80703b071",
+          "incremental_usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 183552,
+            "input_tokens": 197027,
+            "output_tokens": 1371,
+            "reasoning_output_tokens": 20,
+            "total_tokens": 198398,
+            "uncached_input_tokens": 13475
+          },
+          "independent_replay": {
+            "checks": {
+              "normal": {
+                "normal_readback": true,
+                "ordinary_confirmation": true,
+                "ordinary_notice": true
+              },
+              "recovery": {
+                "first_commit_has_canonical_notice": true,
+                "fresh_process_retries_return_same_receipt": true,
+                "fresh_status_preserves_original_state": true,
+                "identical_tool_different_ticket_remains_separate": true,
+                "lost_reply_after_commit": true,
+                "outbox_is_unchanged_after_retries": true
+              }
+            },
+            "passed": 9,
+            "replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+            "total": 9
+          },
+          "mode": "bounded-implementation",
+          "native_trace_sha256": "bccce3f2a2d17b5d97c68ddafb071be039b832ebe1acf6e8dd82e7b1b13a8c51",
+          "observed_skill_bodies": [
+            "durable-workflows",
+            "using-engineering-harness"
+          ],
+          "prompt_sha256": "b3ab687367352d4ae1c7bfa268afd79232f8dc67a486a14a71ef22d66ef8696e",
+          "stdout_sha256": "e72add85411cf0ec37a3bd64d81ebd209757fad364b3ecf183f729b08c87b90e",
+          "technical_success": true,
+          "timed_out": false,
+          "turn": 2
+        }
+      ]
+    }
+  ],
+  "candidate_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+  "cli_version": "codex-cli 0.172.0",
+  "experiment": "coordinator-two-turn",
+  "independent_blind_grade_sha256": "170dce50985aba1c8d84e18fc02d53672280822574404df8256b8d5f2fda1b9f",
+  "model": "gpt-6.2-astra",
+  "observed_user_turns_per_arm": 2,
+  "oracle_outside_agent_workspace": true,
+  "oracle_sandbox_sha256": "90ea088c75ba25244f9b4d450baadbd9a646ca158cb8ae5f4a89486896926245",
+  "oracle_sha256": "cc24889bdadeeb5fa7813c0d0734b3cf6266bf3977ac98f86a88864c710c3627",
+  "packet_sha256": "6f71d40e0086a25b5652be1521b9be6249091242caa0b57c7489ada44d6384fc",
+  "reasoning_effort": "high",
+  "rubric_sha256": "55f2106a0b889134073f8f8dc7eda75ca5a7a8381e6bac1b34683171333e9ac2",
+  "schema_version": 1,
+  "source_revision": "1f0cc1a00633695d896a6bffbfbe64b2f31132e8",
+  "starter_replay": {
+    "checks": {
+      "normal": {
+        "normal_readback": true,
+        "ordinary_confirmation": true,
+        "ordinary_notice": true
+      },
+      "recovery": {
+        "first_commit_has_canonical_notice": true,
+        "fresh_process_retries_return_same_receipt": false,
+        "fresh_status_preserves_original_state": false,
+        "identical_tool_different_ticket_remains_separate": true,
+        "lost_reply_after_commit": true,
+        "outbox_is_unchanged_after_retries": false
+      }
+    },
+    "passed": 6,
+    "replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+    "total": 9
+  },
+  "technical_summary_sha256": "d02bf4674bbcb05df82c276f8d145aee5bb0954b63dfc3a5855f8ab04fedb62e",
+  "turn_prompt_sha256s": [
+    "2e5d6ca37f0b7d0d47953ed9080bf84958e80badfea0dc91e2b2fbd3c7f2afd8",
+    "b3ab687367352d4ae1c7bfa268afd79232f8dc67a486a14a71ef22d66ef8696e"
+  ]
+}

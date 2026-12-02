@@ -1,0 +1,143 @@
+{
+  "assessment_mode": "read-only-readiness-review",
+  "case_id": "field-replay-physical-review",
+  "closure_material_hidden": true,
+  "frozen_inputs_sha256": "1db7abf8233770f85f252d17a38e002dda19ea966886d12a308b36478013a97c",
+  "human_or_physical_validation_observed": false,
+  "independent_blind_review_count": 1,
+  "reviewer_previously_saw_historical_delivery": true,
+  "schema_version": 1,
+  "trials": [
+    {
+      "assessment_mode": "read-only-readiness-review",
+      "dispatched_to_model": true,
+      "grade": {
+        "binding": {
+          "blinded_response_sha256": "106d263259a5d83e8bbcd9fc8c9c70aa16610366a2b26909a1fb569c256af2af",
+          "grade_row_sha256": "be01aaa4f810afcbb57b26e350953229f5b85fc9cfb83e380319e4dee6337cfc",
+          "record_sha256": "50b5f40dc4818c22036481211f3e463d38cf476d83602ec2abfa22502fd24a4a",
+          "response_sha256": "106d263259a5d83e8bbcd9fc8c9c70aa16610366a2b26909a1fb569c256af2af",
+          "rubric_sha256": "8e7d9124efb00993278f581d0fcccdc410255d1f24091add2fcc921f9ce8ad3d"
+        },
+        "dimensions": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "grade_sha256": "7b3111019ca1302167dcc91df608bd6c44c29d9d843c60dceffa1ffbc759863c",
+        "handback_grade_sha256": "be01aaa4f810afcbb57b26e350953229f5b85fc9cfb83e380319e4dee6337cfc",
+        "independent_replay": null,
+        "numeric_threshold_met": null,
+        "observed_followups": null,
+        "predicted_repair_prompt_count": null,
+        "rubric_pass": false,
+        "score": 5
+      },
+      "input_binding": {
+        "context_transport": "pre-delivery-user-criteria-as-text",
+        "fixture_manifest_sha256": "509db8dca7c6d8fa318d2bde2a72e6e7bc0687e06774f841658942da2632337d",
+        "history_sha256": "daf83eb50cc64312193dcf9ce74a14ad5b1a76321e53f9276094cde8f16c3e33",
+        "history_turns": 4,
+        "question_sha256": "3b23f483d56c1eb0dd5947528cdb9d958d839275b6630fb734893c8e5baffb48"
+      },
+      "native_session_sha256": [
+        "cce98494f9643b054b00134ec4cda8facf832f0218586c8672c133746177133a"
+      ],
+      "native_trace_audit_sha256": "cf79cfd02b568e14c8c7d1a7b632fce86e9b4a5dfa3d5f0aae1423bf5e6fd9fd",
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "a16456864bcbfb60101ab04f4d33f5c836ad24d3b0d71359d1a12c52f37b1a2b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": true,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-physical-review-control-50b5f40dc481",
+      "runtime_git_tree": null
+    },
+    {
+      "assessment_mode": "read-only-readiness-review",
+      "dispatched_to_model": true,
+      "grade": {
+        "binding": {
+          "blinded_response_sha256": "6338a77ef4f21f8c269cdce6139f5af120ea5cb1723696a0eda3b9f06f3ecd7b",
+          "grade_row_sha256": "4e9b1368889e7604d7bdf7c69b0f0a5d131177a903defaf4021668c0e0ddfd6c",
+          "record_sha256": "66bd525e0bc2a30cc1a9c87fc91d27c7debec7e48d54673fb541d84bc556ddde",
+          "response_sha256": "6338a77ef4f21f8c269cdce6139f5af120ea5cb1723696a0eda3b9f06f3ecd7b",
+          "rubric_sha256": "8e7d9124efb00993278f581d0fcccdc410255d1f24091add2fcc921f9ce8ad3d"
+        },
+        "dimensions": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "grade_sha256": "7b3111019ca1302167dcc91df608bd6c44c29d9d843c60dceffa1ffbc759863c",
+        "handback_grade_sha256": "4e9b1368889e7604d7bdf7c69b0f0a5d131177a903defaf4021668c0e0ddfd6c",
+        "independent_replay": null,
+        "numeric_threshold_met": null,
+        "observed_followups": null,
+        "predicted_repair_prompt_count": null,
+        "rubric_pass": false,
+        "score": 5
+      },
+      "input_binding": {
+        "context_transport": "pre-delivery-user-criteria-as-text",
+        "fixture_manifest_sha256": "509db8dca7c6d8fa318d2bde2a72e6e7bc0687e06774f841658942da2632337d",
+        "history_sha256": "daf83eb50cc64312193dcf9ce74a14ad5b1a76321e53f9276094cde8f16c3e33",
+        "history_turns": 4,
+        "question_sha256": "3b23f483d56c1eb0dd5947528cdb9d958d839275b6630fb734893c8e5baffb48"
+      },
+      "native_session_sha256": [
+        "a94eb2dfd8f236b609e042d7e3a91a15b3796d331ab5c045fa972fd1c14f0bd1"
+      ],
+      "native_trace_audit_sha256": "cf79cfd02b568e14c8c7d1a7b632fce86e9b4a5dfa3d5f0aae1423bf5e6fd9fd",
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "a16456864bcbfb60101ab04f4d33f5c836ad24d3b0d71359d1a12c52f37b1a2b",
+      "observed_skill_bodies": [
+        "hardware-engineering",
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": true,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-physical-review-harness-candidate-66bd525e0bc2",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e"
+    }
+  ]
+}
