@@ -13,7 +13,9 @@ against an independent source and check that a known omission is detected.
 Migration from 0.13.0: use existing project evidence for settled choices and
 consult a relevant source for the open decision. On follow-ups, use earlier
 conversation to recover intent and verify time-sensitive facts at their owner.
-Reuse the existing source inventory and acceptance checks where available.
+After reviewing these changes, update `harness_policy_version` to `0.14.0`
+and rerun the repository's profile drift check. Reuse the existing source
+inventory and acceptance checks where available.
 Existing owner assignments, project constraints and implementation approvals
 continue to apply.
 

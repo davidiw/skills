@@ -13,6 +13,14 @@ compatibility programs, architecture documents, or operator infrastructure.
 `positive` controls require the relevant capability machinery. `mixed` controls
 require one bounded concern while excluding adjacent machinery.
 
+The [0.14 comparison notes](results/proposal-and-completeness/README.md) distinguish
+proposal decisions, completeness reviews, routine edits and release qualification.
+[`proposal-matrix.json`](proposal-matrix.json) pairs an open backup decision
+with a settled restore instruction. [`first-pass-matrix.json`](first-pass-matrix.json)
+gives a borrowing-desk project the request `fix retry`. Run either matrix
+with the natural runner below; score each desk submission from outside its
+workspace with `python3 evals/first_pass_desk.py PATH_TO_TRIAL_FIXTURE`.
+
 ## Run contract
 
 1. Pin package revision, model, reasoning effort, harness policy version, and case ID.

@@ -1,0 +1,116 @@
+{
+  "model": "openai/gpt-6.2-astra#high",
+  "host": "OpenCode coordinator",
+  "upstream_source_revision": "b73b539228c3461869e01e3598d1f2c42f94b3ec",
+  "host_router_overlay_sha256": "f896c07b41197496d0ee300e22fb17dee88d210145eaefb4480f023477af7b25",
+  "local_package_manifest_sha256": {
+    "base": "b0aa9b1a8489e13fd32ac1b2730e3af3cc73cdf44340ce9d279801ae482f8118",
+    "candidate": "6fa5cd4551ef98df11eb3ac6c4fcbb76cf55660f28d59ffd5188ffe73cf5b002"
+  },
+  "manifest_encoding": "SHA-256 of UTF-8 compact sorted-key JSON mapping POSIX relative file path to SHA-256; excludes __pycache__. The two manifests refer to the completeness comparison only.",
+  "methods": {
+    "acceptance_trial.py": "dc406a90d11cbb29b906d0156ffaa891019f06109d6316d28adafa6b8c899315",
+    "check_minimal_routing.py": "eb151edd17f25e47cc016c7ce0e81e88f36a2e92dd14c732055cd5378c2cca33",
+    "section_trial.py": "5753d7a565671ea66e43ac51d5e281f889acc86427c9e2d0ee3146d5a373980f",
+    "sections.py": "ba6a2c02af35c9e86e5dfc3ee0624e808bcbc4b0d5a2a31a30855b5386c3dc4d",
+    "pod.scad": "375ee4bf38f2f16811a9ba362cfb28cd8f2f65d9676c11ecdce52629f7d106f6"
+  },
+  "mechanical_criteria_sha256": "e25cbf177023dff90f30433ac930ee1ab9ee9d43d78450a9e3752d82352a77ec",
+  "drawings_sha256": {
+    "plate": "5e257f732ddc77c4d25d181c4cac93f6b5db1ac6b3ec09915ca1471cb1025ad8",
+    "pod": "998693a99bfa09c41ffc87bb1b0fbd5409ce92cba689c45c8fb34fc602efcf93"
+  },
+  "trials": [
+    {
+      "case": "verification/invoice-base",
+      "trace_sha256": "e2d33eb6e6cd402a691d8f5689bf992edef26ed7575836f45f73fea6b083805f",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "answer_sha256": "f73093408d48a9828ce30b2fa9676dade969fda49149af4db6529f32223b28c9",
+      "completed_reference_reads": 3
+    },
+    {
+      "case": "verification/invoice-candidate",
+      "trace_sha256": "8767b676dfb220b09cd1380ed953631981ee443897b0770890c8835509570854",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "answer_sha256": "413fc9272a7f880829278378fad0063b6448c942281c23c70ab438eb5dd7d587",
+      "completed_reference_reads": 1
+    },
+    {
+      "case": "verification/labels-base",
+      "trace_sha256": "49563258738b05f9def61cd8a284bfda44a3c1caf0c494664a0978eb42014dab",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "answer_sha256": "3418d6e9898b20fb53bd0123a9869af1a576cf6b68f454be05113cb1834bd203",
+      "completed_reference_reads": 1
+    },
+    {
+      "case": "verification/labels-candidate",
+      "trace_sha256": "5f3570e8ec0df53b172eaadadef45540ff9f4a25aa325bf26749e1092c57bdc7",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "answer_sha256": "b1368a7091d8afbfbd40a59980677fff535c07d55f3657394800e45e4f3e88f9",
+      "completed_reference_reads": 0
+    },
+    {
+      "case": "routing/typo",
+      "trace_sha256": "1d1b7aa5f6f626599c7e0059fa89b240ebce1b84356c3cdbbcdb8978b39dc592",
+      "loaded_skills": [
+        "using-engineering-harness"
+      ]
+    },
+    {
+      "case": "routing/parser",
+      "trace_sha256": "8d059934613b556150af5c14bf9e78adceb7cd09b55142a58ce4f5a46ff0086d",
+      "loaded_skills": [
+        "using-engineering-harness"
+      ]
+    },
+    {
+      "case": "geometry/plate-control",
+      "trace_sha256": "ca1816d2b8dee0827652aea44f2e04b7f1f7b4330e4d4535c08a477e9cd7bfe8",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "hardware-engineering",
+        "hardware-qualification"
+      ],
+      "answer_sha256": "74b1545bf9eb3ddd027dc104325ba3092e2c9d74744ad8b690b74f546c8de3e6"
+    },
+    {
+      "case": "geometry/plate-drawing",
+      "trace_sha256": "a6f4f0cfd2cdf585cf9898001e92c9f98038d6edec8ac501381bf838029b8077",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "hardware-engineering"
+      ],
+      "answer_sha256": "47089acd8b5e26e086c25ead179a8e630f49cd1cc907659eff502c098eac207a"
+    },
+    {
+      "case": "geometry/pod-control",
+      "trace_sha256": "279157ffe204cbcb2bcd23f78dfdb5c4d584f1a42ee06a24e87da0c1e1949eb0",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "hardware-engineering"
+      ],
+      "answer_sha256": "a8a5497eb3e2d0aebeb50eca975feba1d3ecb541ba8524635fa86b2681c157f7"
+    },
+    {
+      "case": "geometry/pod-drawing",
+      "trace_sha256": "e4014966bc1520e514b9458feab86b84bb3f933ec2408f92ebfe1f88ab71ba26",
+      "loaded_skills": [
+        "using-engineering-harness",
+        "hardware-engineering"
+      ],
+      "answer_sha256": "d7129a944acb8bdd21e8d3cdfbc0d49d5ffd4dede3188eff7a8324b4497d7308"
+    }
+  ]
+}

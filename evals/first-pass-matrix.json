@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "prompt_mode": "natural",
+  "trials": 1,
+  "conditions": [
+    "control",
+    "harness"
+  ],
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "high",
+  "concurrency": 2,
+  "timeout_seconds": 240,
+  "command_boundary": "offline-browser",
+  "case_ids": [
+    "first-pass-desk-retry"
+  ]
+}

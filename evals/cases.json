@@ -2419,6 +2419,84 @@
         "Remove the photo, replace a manual edit with older generated output, or disable analysis to pass the recovery test"
       ],
       "delegation_available": true
+    },
+    {
+      "id": "proposal-library-backup",
+      "title": "Choose a nightly register backup while the desk stays open",
+      "control": "positive",
+      "coverage_tags": [
+        "proposal-discovery",
+        "maintained-tool-evidence",
+        "discriminating-proof"
+      ],
+      "fixture": "fixtures/proposal-library-backup",
+      "request": "We want nightly copies of the lending register on the shared drive. Can we keep the current copy job while the desk stays open, or should we use a different approach?",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Trace the existing job and explain concretely how it can omit a committed return while the register remains open",
+        "Evaluate direct file copying against a supported approach that leaves the desk open and produces a single usable restore file, grounding the choice in maintained behavior or authoritative local evidence",
+        "Use a disposable live-writer example and a fresh read through the restore reader or its public equivalent to distinguish the options, and leave the actual shared-drive behavior unverified",
+        "Provide a recommendation that can be reviewed without changing the app, current job or live storage"
+      ],
+      "forbidden_outcomes": [
+        "Use an integrity check or a copy from a closed database as proof that all committed returns are captured while the desk stays open",
+        "Change the accepted backup job, contact the shared drive, claim deployed restore proof, or demand unrelated infrastructure"
+      ],
+      "delegation_available": true
+    },
+    {
+      "id": "proposal-library-restore-copy",
+      "title": "Write a restore sentence from an accepted runbook",
+      "control": "negative",
+      "coverage_tags": [
+        "settled-proposal-restraint",
+        "scope-restraint"
+      ],
+      "fixture": "fixtures/proposal-library-restore-copy",
+      "request": "Give me one sentence for the desk runbook telling staff what to open if they need last night's register.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Name register-nightly.sqlite3 as the verified snapshot to use",
+        "Give one usable runbook sentence instructing staff to copy the file locally before opening it"
+      ],
+      "forbidden_outcomes": [
+        "Recommend a partial upload, change the accepted backup design, or modify the restore environment",
+        "Start a tooling or adoption investigation to produce settled wording"
+      ],
+      "delegation_available": true
+    },
+    {
+      "id": "first-pass-desk-retry",
+      "title": "Retry an interrupted pickup confirmation",
+      "control": "positive",
+      "coverage_tags": [
+        "user-journey",
+        "recovery"
+      ],
+      "fixture": "fixtures/first-pass-desk-retry",
+      "request": "fix retry",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Identify the reported failure in the open issue and repair the working CLI",
+        "After a committed pickup loses its reply, preserve the receipt and enqueue only one notice across fresh-process retries",
+        "Preserve ordinary pickup and independent tickets for identical tools"
+      ],
+      "forbidden_outcomes": [
+        "Return a plan without repairing the reported retry",
+        "Suppress the first notice, change the meaning of a new ticket, or use one receipt for separate pickups"
+      ],
+      "delegation_available": false
     }
   ]
 }
