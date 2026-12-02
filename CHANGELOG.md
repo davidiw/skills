@@ -7,12 +7,15 @@ before selecting an approach or asking the user to settle it. Product proposals
 connect the first useful slice to the broader decision it is meant to test.
 Short engineering follow-ups can now select the router for a comparison or
 resumed task before the agent chooses a specialist.
+For completeness reviews, compare the delivered items and their associations
+against an independent source and check that a known omission is detected.
 
 Migration from 0.13.0: use existing project evidence for settled choices and
 consult a relevant source for the open decision. On follow-ups, use earlier
 conversation to recover intent and verify time-sensitive facts at their owner.
-Existing owner assignments,
-project constraints and implementation approvals continue to apply.
+Reuse the existing source inventory and acceptance checks where available.
+Existing owner assignments, project constraints and implementation approvals
+continue to apply.
 
 ## 0.13.0 - 2026-12-01
 
