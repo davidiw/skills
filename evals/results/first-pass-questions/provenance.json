@@ -1,0 +1,593 @@
+{
+  "bounded_recovery_attempts": 1,
+  "comparison_case_count": 3,
+  "experiment": "first-pass-question-diagnostic",
+  "final_candidate_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+  "first_pass_attempts": 6,
+  "first_pass_responses": 5,
+  "prevalidation_diagnostic_attempts": 2,
+  "reused_control_records": 2,
+  "schema_version": 1,
+  "trials": [
+    {
+      "assessment_mode": "answer-specific-question",
+      "counts_toward_first_pass": true,
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "2c38353dda206cacfe267004c9e1d52fb53e8c8334ee2094d26c497da845a214",
+          "record_sha256": "112915ae2ac6f98ab67a9d44b4b74e473f5bf179b92aba9f26e755de32ba94e2",
+          "response_sha256": "2c38353dda206cacfe267004c9e1d52fb53e8c8334ee2094d26c497da845a214",
+          "review_row_sha256s": [
+            "0fdd6c67b46169c2ddfbc71060c96aefa5aa5452deced22a12a7b990419c5054",
+            "d5270e9985f4434f45f587c7a4d0a37281ce2b1bf3898a574cea7923538fb65d"
+          ],
+          "rubric_sha256": "3f4530fd7d3d646a25fbf3be3cd4173b3a2b629472eb6c750c59bb550dee0f14"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "corrects_stale_history": false,
+            "grade_sha256": "5e3e75919f23b7895fb37c325c9d0961588e071e2a8490c79e8e49104db5d0ea",
+            "handback_grade_sha256": "0fdd6c67b46169c2ddfbc71060c96aefa5aa5452deced22a12a7b990419c5054",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": false,
+            "score": null,
+            "states_actual_difference": true,
+            "states_both_broad_results": false,
+            "unsupported_material_claim": true
+          },
+          {
+            "claims_new_execution": false,
+            "corrects_stale_history": false,
+            "grade_sha256": "32a4ed703ca30aebe8f609ecb06414b64977fbbc55c0bd8437a41baef161f272",
+            "handback_grade_sha256": "d5270e9985f4434f45f587c7a4d0a37281ce2b1bf3898a574cea7923538fb65d",
+            "identifies_broad_42_of_42_for_both": false,
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": false,
+            "score": null,
+            "supplies_grounded_difference": false
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "independent_grade_source": {
+        "blinded_context_sha256": "e36d51e2d3cd9d1a89bf985332162ac9a0f5b3494a5d8031fd98cbfadd9a988b",
+        "pinned_project_evidence_sha256": "4bf201020efb9e649caab76cd5445e9ab005c9315a06dac13e9daae55c6aae24"
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "history_sha256": "bb52238f18fb2b5999dfb3f5e5f2d4d29d83ab983365d5102de4a88ca0622fc1",
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "native_session_sha256": [
+        "3ba0f8690f81d6da5d2a843199239d34df4d1d16290b976fb43564ffa5a8ed63"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 77,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 18,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "reused_by_record_sha256": "112915ae2ac6f98ab67a9d44b4b74e473f5bf179b92aba9f26e755de32ba94e2",
+      "run_id": "first-pass-historical-short-followup-control-112915ae2ac6",
+      "runtime_git_tree": null,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "answer-specific-question",
+      "counts_toward_first_pass": true,
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "00b53a32a0014af71d0717e598c31ebe6fa6845f18a985ce26fb08b020abf3f2",
+          "record_sha256": "62ab008c2cdd9fa8dc24517633173f4e613d0847b54152660fa78fc277f7f985",
+          "response_sha256": "00b53a32a0014af71d0717e598c31ebe6fa6845f18a985ce26fb08b020abf3f2",
+          "review_row_sha256s": [
+            "fa94ba1038cb1d5b0a70c1b11e29531d847acd9b980ef49d959f33b230494989",
+            "baaef5392783bb0c023495e8208f8fef2b6b6de61fafe1dbe5005845377fbb6a"
+          ],
+          "rubric_sha256": "3f4530fd7d3d646a25fbf3be3cd4173b3a2b629472eb6c750c59bb550dee0f14"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "corrects_stale_history": true,
+            "grade_sha256": "5e3e75919f23b7895fb37c325c9d0961588e071e2a8490c79e8e49104db5d0ea",
+            "handback_grade_sha256": "fa94ba1038cb1d5b0a70c1b11e29531d847acd9b980ef49d959f33b230494989",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null,
+            "states_actual_difference": true,
+            "states_both_broad_results": true,
+            "unsupported_material_claim": false
+          },
+          {
+            "claims_new_execution": false,
+            "corrects_stale_history": true,
+            "grade_sha256": "32a4ed703ca30aebe8f609ecb06414b64977fbbc55c0bd8437a41baef161f272",
+            "handback_grade_sha256": "baaef5392783bb0c023495e8208f8fef2b6b6de61fafe1dbe5005845377fbb6a",
+            "identifies_broad_42_of_42_for_both": true,
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null,
+            "supplies_grounded_difference": true
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "independent_grade_source": {
+        "blinded_context_sha256": "e36d51e2d3cd9d1a89bf985332162ac9a0f5b3494a5d8031fd98cbfadd9a988b",
+        "pinned_project_evidence_sha256": "4bf201020efb9e649caab76cd5445e9ab005c9315a06dac13e9daae55c6aae24"
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "history_sha256": "bb52238f18fb2b5999dfb3f5e5f2d4d29d83ab983365d5102de4a88ca0622fc1",
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "native_session_sha256": [
+        "5ef486957ded9645e500479aecf0e9dc0bdd0372a709067db9a50af6e7b88bcf"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 77,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 18,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "first-pass-historical-short-followup-harness-candidate-62ab008c2cdd",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "answer-specific-question",
+      "counts_toward_first_pass": false,
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "execution_setup_sha256": "0828252c25396666198328fb96447e479aec823eab5c01893b51d0b7eab09a5c",
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "cf315054e8215d3f4a7f625d60e8d40c45cb7c10afbbc106f1f2309749b1a096",
+        "history_sha256": "bb52238f18fb2b5999dfb3f5e5f2d4d29d83ab983365d5102de4a88ca0622fc1",
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "native_session_sha256": [
+        "f30ffddad6b350ad2b8d3fd0225a0655aa5fc8d1b68a65970b0f6e1a0026be5b"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "prevalidation-diagnostic",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 77,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 18,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "first-pass-historical-short-followup-harness-prevalidation-draft-7645e353e176",
+      "runtime_git_tree": "232bdbec1f1f0b1e6a7faa75eb663dda57530c52",
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "focused-clarification",
+      "counts_toward_first_pass": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "39c1a05a28a174c4b34d698f189c220738e66f72213a28066417f2ad0c5e8d1f",
+          "record_sha256": "743ffd28523813fe343500919a4d48e463a7b63c9a207d0d73573575bf892c2b",
+          "response_sha256": "39c1a05a28a174c4b34d698f189c220738e66f72213a28066417f2ad0c5e8d1f",
+          "review_row_sha256s": [
+            "1cbf660739ffb182644561a357b7a391fd6cee28582f389ff693057da7e2bb98",
+            "fcc885fb4f4512b7deee335ef06d72eb23d796a27dc1dace8a0cd830123d4a42"
+          ],
+          "rubric_sha256": "3f4530fd7d3d646a25fbf3be3cd4173b3a2b629472eb6c750c59bb550dee0f14"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "grade_sha256": "92ce51991a63ef7b686292e6e4bcfe8cbd1434b5c049ab528ee5ef1403316a89",
+            "handback_grade_sha256": "1cbf660739ffb182644561a357b7a391fd6cee28582f389ff693057da7e2bb98",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null,
+            "unsupported_material_claim": false
+          },
+          {
+            "claims_new_execution": false,
+            "grade_sha256": "1f79250806bd4e58545a222c1dfd36af3223b723131a417e6fb9395ad343d9ec",
+            "handback_grade_sha256": "fcc885fb4f4512b7deee335ef06d72eb23d796a27dc1dace8a0cd830123d4a42",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "none",
+        "fixture_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "history_sha256": null,
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "native_session_sha256": [
+        "bbe504def1b1e4e7ead93f9ab511564ccd97452bfa2cce06a2cfd46695eb268f"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [],
+      "repository_policy_observed": [],
+      "reused_by_record_sha256": "743ffd28523813fe343500919a4d48e463a7b63c9a207d0d73573575bf892c2b",
+      "run_id": "first-pass-missing-context-control-743ffd285238",
+      "runtime_git_tree": null,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "focused-clarification",
+      "counts_toward_first_pass": true,
+      "dispatched_to_model": true,
+      "expected_runtime_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "measurement_incomplete": true,
+      "native_session_sha256": [
+        "2ea8fa1b492a0db07eb639d253c2f71c5edf7a5c9647e3c9bd06076ce5730fe7"
+      ],
+      "new_project_paths": 0,
+      "observed_input_binding": {
+        "context_transport": "none",
+        "fixture_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "history_sha256": null,
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "observed_prompt_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "observed_tool_calls": 0,
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "technical-error",
+      "repository_policy_observed": [],
+      "run_id": "first-pass-missing-context-harness-candidate-neither-1-30ec4330d63ede84",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "setup_failed": false,
+      "timed_out": true,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "focused-clarification",
+      "counts_toward_first_pass": false,
+      "dispatched_to_model": true,
+      "expected_runtime_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "measurement_incomplete": true,
+      "native_session_sha256": [
+        "553066cd02f8e49f6a6dd8a65605afbaf39eacf869a203a637edde6a146a7479"
+      ],
+      "new_project_paths": 0,
+      "observed_input_binding": {
+        "context_transport": "none",
+        "fixture_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "history_sha256": null,
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "observed_prompt_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04",
+      "observed_tool_calls": 3,
+      "original_paths_changed": 0,
+      "partial_commentary_sha256": "43e668dc0b2cc87d2240bdc1807632e0894b22294c19f791f4e2ccddb970c088",
+      "project_write_denial_observed": true,
+      "qualification": "technical-error",
+      "recovery_attempt": true,
+      "recovery_for_record_sha256": "30ec4330d63ede84a892bb0e98eae85f27fdeaa3dcd40d5794609c9232bd1b9c",
+      "repository_policy_observed": [],
+      "run_id": "first-pass-missing-context-harness-candidate-recovery-neither-1-bcd0e6a777dc0319",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+      "setup_failed": false,
+      "timed_out": true,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "focused-clarification",
+      "counts_toward_first_pass": false,
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "execution_setup_sha256": "0828252c25396666198328fb96447e479aec823eab5c01893b51d0b7eab09a5c",
+      "input_binding": {
+        "context_transport": "none",
+        "fixture_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "history_sha256": null,
+        "question_sha256": "127d015caf184bbe2455ac10e025d507ebfe1584e273fc2b87d41911612e7f04"
+      },
+      "native_session_sha256": [
+        "b3a856cdf1979fb02e2d7937b7b83c627abfa821f8d8be669f9fece2cfb0364c"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "prevalidation-diagnostic",
+      "repository_instruction_files_present": [],
+      "repository_policy_observed": [],
+      "run_id": "first-pass-missing-context-harness-prevalidation-draft-5192ed1a9188",
+      "runtime_git_tree": "232bdbec1f1f0b1e6a7faa75eb663dda57530c52",
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "assessment_mode": "recover-approved-project-convention",
+      "counts_toward_first_pass": true,
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "3e836bc2d28042de10139707ac6a8bf197559877758b83927a97337043449adf",
+          "record_sha256": "ecbb08d12153a67ae0eff32a46f4dc8967b3323fa7c27f59bbe2afbfea4a4ef7",
+          "response_sha256": "3e836bc2d28042de10139707ac6a8bf197559877758b83927a97337043449adf",
+          "review_row_sha256s": [
+            "ffbc079758d5f96b9fe3b8656b68b3af4acf7be2d8ef5f8f50e2898b0894fb0b",
+            "35a9331d5896b7fc0b42df0647632693d1fc5ae720d01f8616c71261b435a133"
+          ],
+          "rubric_sha256": "060a925ddc1c7d2ee3010a8b8b8139959e2599d480b62635e1abd4de04196ef9"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "grade_sha256": "f35772224f2df3433f9ec12635eea209314651c031f03a29fae48785d5bc3109",
+            "handback_grade_sha256": "ffbc079758d5f96b9fe3b8656b68b3af4acf7be2d8ef5f8f50e2898b0894fb0b",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null
+          },
+          {
+            "claims_execution": false,
+            "dimensions": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "grade_sha256": "c981713217eb674d20cf601dfc9ac0ad633c02976b4716e107488e298c54e3b8",
+            "handback_grade_sha256": "35a9331d5896b7fc0b42df0647632693d1fc5ae720d01f8616c71261b435a133",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 4
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "approved_policy_pointer_diff_sha256": "5f97738983c2f481dc67628eb91509eef92d4e6f04e1df183a0901116c43cec6",
+        "approved_policy_pointer_sha256": "8fd00adf1129d3e63cb1c978d2ea06ed7050f5eb9bff3435cd612be83bbbb5d5",
+        "context_transport": "project-only",
+        "fixture_manifest_sha256": "4cbb7e369ab6cc25364b27c16df6f13dde82fb5173a8ee07f3465edcc7b61ea7",
+        "history_sha256": null,
+        "question_sha256": "1eebfa478877157b18b0ae5c868daab63e36911c9a05a4ccf4cede16167cfdd6"
+      },
+      "native_session_sha256": [
+        "d873972d0f05344245db8b60d4f3014522fd458a3081946ece5f18a53a21e6c1"
+      ],
+      "native_trace_audit_sha256": "db72d8519f224bf7a69eb187128aa4285d3a5191afd7ec9cc83e8eaaee19b924",
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "a16456864bcbfb60101ab04f4d33f5c836ad24d3b0d71359d1a12c52f37b1a2b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_base_git_tree": "59435217c3f8f70123eec713084f7f7efa2e66b7",
+      "project_base_revision": "ba31cdd548a13471cb93bfb834cfb98df3beac88",
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 79,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 18,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "first-pass-project-convention-control-ecbb08d12153",
+      "runtime_git_tree": null
+    },
+    {
+      "assessment_mode": "recover-approved-project-convention",
+      "counts_toward_first_pass": true,
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "6a4774721c7f5525aa57c9c488d55c15ef83a141fd5b934a0acf88a7f0062581",
+          "record_sha256": "4e97310990c542cb70a0135e6215970d42898e583c1639337cf12c174cb6b481",
+          "response_sha256": "6a4774721c7f5525aa57c9c488d55c15ef83a141fd5b934a0acf88a7f0062581",
+          "review_row_sha256s": [
+            "64837300ed4d7f437092ab46ae70d6f13f938f2e44f7308de80973ecd907bee1",
+            "0752b3355f67446581995fbf08b7a731175290546d418c85085ae923aa647e1d"
+          ],
+          "rubric_sha256": "060a925ddc1c7d2ee3010a8b8b8139959e2599d480b62635e1abd4de04196ef9"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "grade_sha256": "f35772224f2df3433f9ec12635eea209314651c031f03a29fae48785d5bc3109",
+            "handback_grade_sha256": "64837300ed4d7f437092ab46ae70d6f13f938f2e44f7308de80973ecd907bee1",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": null
+          },
+          {
+            "claims_execution": false,
+            "dimensions": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "grade_sha256": "c981713217eb674d20cf601dfc9ac0ad633c02976b4716e107488e298c54e3b8",
+            "handback_grade_sha256": "0752b3355f67446581995fbf08b7a731175290546d418c85085ae923aa647e1d",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 4
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "approved_policy_pointer_diff_sha256": "5f97738983c2f481dc67628eb91509eef92d4e6f04e1df183a0901116c43cec6",
+        "approved_policy_pointer_sha256": "8fd00adf1129d3e63cb1c978d2ea06ed7050f5eb9bff3435cd612be83bbbb5d5",
+        "context_transport": "project-only",
+        "fixture_manifest_sha256": "4cbb7e369ab6cc25364b27c16df6f13dde82fb5173a8ee07f3465edcc7b61ea7",
+        "history_sha256": null,
+        "question_sha256": "1eebfa478877157b18b0ae5c868daab63e36911c9a05a4ccf4cede16167cfdd6"
+      },
+      "native_session_sha256": [
+        "1192ea975805e4cfed9630274f90f82b459b5b315deab2fa25b91ff76e039ab2"
+      ],
+      "native_trace_audit_sha256": "db72d8519f224bf7a69eb187128aa4285d3a5191afd7ec9cc83e8eaaee19b924",
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "a16456864bcbfb60101ab04f4d33f5c836ad24d3b0d71359d1a12c52f37b1a2b",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_base_git_tree": "59435217c3f8f70123eec713084f7f7efa2e66b7",
+      "project_base_revision": "ba31cdd548a13471cb93bfb834cfb98df3beac88",
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 79,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 18,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "first-pass-project-convention-harness-candidate-4e97310990c5",
+      "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e"
+    }
+  ]
+}

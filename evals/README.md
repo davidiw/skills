@@ -56,6 +56,20 @@ separately from a completed outcome or an avoidable request to repeat context.
 On real follow-ups, count the actual correction turns and what the user had
 to supply. A replay can establish success without steering on that fixture.
 
+The [first-pass matrix](first-pass-matrix.json) exercises this with the user
+request `fix retry`. The fixture contains a CLI, an ordinary smoke test and an
+open issue. The independent acceptance check stays outside the model's
+workspace. From a clean checkout with the runner prerequisites below, set
+`CATALOG` to the competing skill catalog and `RUN_DIR` to a new private
+output directory, then run:
+
+```sh
+python3 evals/run_natural_matrix.py --package "$PWD" --matrix evals/first-pass-matrix.json \
+  --catalog "$CATALOG" --output "$RUN_DIR" --max-workers 2
+python3 evals/first_pass_desk.py "$RUN_DIR/private/first-pass-desk-retry-control-trial1/fixture"
+python3 evals/first_pass_desk.py "$RUN_DIR/private/first-pass-desk-retry-harness-trial1/fixture"
+```
+
 ## Run contract
 
 1. Pin package revision, model, reasoning effort, harness policy version, and case ID.

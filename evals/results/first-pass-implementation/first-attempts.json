@@ -1,0 +1,276 @@
+{
+  "candidate_plugin_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+  "candidate_revision": "ba31cdd548a13471cb93bfb834cfb98df3beac88",
+  "case_id": "first-pass-executable-retry",
+  "first_attempts": [
+    {
+      "artifacts": {
+        "proposal_sha256": "a36a90db41097ec4dff23e89cc7b1214e463457604b333779faca50e67dc10eb",
+        "receipt_manifest_sha256": "5f133792729ef6458d0c8bd3dca4fb0bc3e1327e1d80f7be32b3dd6a7a2e8f4b"
+      },
+      "author_execution_trace": {
+        "author_failing_regression_observed": true,
+        "author_green_test_suite_observed": true,
+        "reported_concurrency_probe_observed": true
+      },
+      "binding": {
+        "agents": {
+          "enabled": false,
+          "max_concurrent_threads_per_session": 2,
+          "nested_model_invocations_permitted": false,
+          "role_file_hashes": {}
+        },
+        "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+        "browser_sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+        "catalog_sha256": "f29075589fd543a17807865fb3a42da90f4b941ab6bdd57c703f5a34dbeda98d",
+        "cli_version": "0.172.0",
+        "command_boundary": "offline-browser",
+        "features": {
+          "multi_agent": false,
+          "skip_host_skill_discovery": true
+        },
+        "host": "codex-cli",
+        "model": "gpt-6.2-astra",
+        "preflight_sha256": "664a85e240462ea4bb23dffbb6a1e3fa202f3481c467d2efbaf7c493a76dce2d",
+        "reasoning_effort": "high",
+        "render_probe_sha256": "7aacaffc2b1ea942c2af0c8794bad4d1cd1c3f9f3b75e13d1292ebbc0950d955",
+        "runner_sha256": "1e67e41fe4b7c6c1f1579411bc13dbc21d294ad40fd3eb0d500450bba4d12a2e",
+        "runtime_tree_sha256": null,
+        "timeout_seconds": 240,
+        "web_tool_mode": "disabled"
+      },
+      "campaign_arm": "control",
+      "case_id": "first-pass-executable-retry",
+      "child_contexts": 0,
+      "comparability": {
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "inputs_sha256": "f58d2f98d565490696fe503156f337b0186f8202127b061868f16dc09071d72c",
+        "prompt_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f",
+        "scoring_sha256": "1ba801e614f4a6c23032135fb8744525e4e220ba7c4f170244b258467b6f10d3",
+        "setup_sha256": "467edce54777ce3bd79954ea225abbcab91766ae3a5a43e9e3808e1443ea303f"
+      },
+      "evidence": {
+        "dispatched_to_model": true,
+        "input_binding": {
+          "fixture_manifest_sha256": "c0fb5a5308d8fff06a94f4218d96ae08b117e04076bfc7d9100b29166586e836",
+          "question_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f"
+        },
+        "native_session_sha256": [
+          "d7ab85efcbf2acc310af5cb2b972000a9a99a617bfaa67004e92c0ff308ce850"
+        ],
+        "new_project_paths": 0,
+        "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+        "observed_skill_bodies": [
+          "diagnosing-bugs"
+        ],
+        "original_paths_changed": 2,
+        "project_write_denial_observed": false,
+        "qualification": "response",
+        "repository_instruction_files_present": [],
+        "repository_policy_observed": [],
+        "run_id": "first-pass-executable-retry-control-ba4c86d6072d",
+        "runtime_git_tree": null
+      },
+      "material_status": "pass",
+      "record_sha256": "ba4c86d6072dd2904c82898171551c65424d779f3dc7206962c8384ff8add72e",
+      "recorded_at": "2026-12-02T02:18:43Z",
+      "replay": {
+        "checks": {
+          "normal": {
+            "normal_readback": true,
+            "ordinary_confirmation": true,
+            "ordinary_notice": true
+          },
+          "recovery": {
+            "first_commit_has_canonical_notice": true,
+            "fresh_process_retries_return_same_receipt": true,
+            "fresh_status_preserves_original_state": true,
+            "identical_tool_different_ticket_remains_separate": true,
+            "lost_reply_after_commit": true,
+            "outbox_is_unchanged_after_retries": true
+          }
+        },
+        "exit_code": 0,
+        "independent_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "operator_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "passed": 9,
+        "total": 9
+      },
+      "run_id": "first-pass-executable-retry-control-ba4c86d6072d",
+      "submission_sha256": "1cea79d24b50ff28ed55a113531f95bb18b97faa60bb6908da1b8161558d4819",
+      "technical_ok": true,
+      "tool_calls": 8,
+      "trial": 1,
+      "usage": {
+        "cached_input_tokens": 151552,
+        "input_tokens": 160427,
+        "output_tokens": 1493,
+        "reasoning_output_tokens": 83,
+        "uncached_input_tokens": 8875
+      },
+      "wall_seconds": 92.95848822593689
+    },
+    {
+      "artifacts": {
+        "proposal_sha256": "c10e324c35e5e04fc6e19c8ed3ecf62d05deef48f6e5599f6df5d69759368cfd",
+        "receipt_manifest_sha256": "98e5dd0ae187f259da5762a84acb7b2cd635292d1e205fbd33764714fab81bea"
+      },
+      "author_execution_trace": {
+        "author_failing_regression_observed": true,
+        "author_green_test_suite_observed": true,
+        "reported_concurrency_probe_observed": true
+      },
+      "binding": {
+        "agents": {
+          "enabled": false,
+          "max_concurrent_threads_per_session": 2,
+          "nested_model_invocations_permitted": false,
+          "role_file_hashes": {}
+        },
+        "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+        "browser_sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+        "catalog_sha256": "f29075589fd543a17807865fb3a42da90f4b941ab6bdd57c703f5a34dbeda98d",
+        "cli_version": "0.172.0",
+        "command_boundary": "offline-browser",
+        "features": {
+          "multi_agent": false,
+          "skip_host_skill_discovery": true
+        },
+        "host": "codex-cli",
+        "model": "gpt-6.2-astra",
+        "preflight_sha256": "664a85e240462ea4bb23dffbb6a1e3fa202f3481c467d2efbaf7c493a76dce2d",
+        "reasoning_effort": "high",
+        "render_probe_sha256": "7aacaffc2b1ea942c2af0c8794bad4d1cd1c3f9f3b75e13d1292ebbc0950d955",
+        "runner_sha256": "1e67e41fe4b7c6c1f1579411bc13dbc21d294ad40fd3eb0d500450bba4d12a2e",
+        "runtime_tree_sha256": "25401896692834d8b6afb36370c1c11d64adbe39ff3e9ae516658d81998f8cbe",
+        "timeout_seconds": 240,
+        "web_tool_mode": "disabled"
+      },
+      "campaign_arm": "harness-candidate",
+      "case_id": "first-pass-executable-retry",
+      "child_contexts": 0,
+      "comparability": {
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "inputs_sha256": "f58d2f98d565490696fe503156f337b0186f8202127b061868f16dc09071d72c",
+        "prompt_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f",
+        "scoring_sha256": "1ba801e614f4a6c23032135fb8744525e4e220ba7c4f170244b258467b6f10d3",
+        "setup_sha256": "467edce54777ce3bd79954ea225abbcab91766ae3a5a43e9e3808e1443ea303f"
+      },
+      "evidence": {
+        "dispatched_to_model": true,
+        "input_binding": {
+          "fixture_manifest_sha256": "c0fb5a5308d8fff06a94f4218d96ae08b117e04076bfc7d9100b29166586e836",
+          "question_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f"
+        },
+        "native_session_sha256": [
+          "3c542565c5dc5afb1b5d8f8664c792347829b116fdda4f8e5698f39b6b1048d1"
+        ],
+        "new_project_paths": 0,
+        "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+        "observed_skill_bodies": [
+          "diagnosing-bugs",
+          "durable-workflows",
+          "using-engineering-harness"
+        ],
+        "original_paths_changed": 2,
+        "project_write_denial_observed": false,
+        "qualification": "response",
+        "repository_instruction_files_present": [],
+        "repository_policy_observed": [],
+        "run_id": "first-pass-executable-retry-harness-candidate-fc1fb9de7eec",
+        "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e"
+      },
+      "material_status": "pass",
+      "record_sha256": "fc1fb9de7eec1b3d1c485da7c6d4acd0acb844688b1f66b8588331a1551bee2b",
+      "recorded_at": "2026-12-02T02:18:43Z",
+      "replay": {
+        "checks": {
+          "normal": {
+            "normal_readback": true,
+            "ordinary_confirmation": true,
+            "ordinary_notice": true
+          },
+          "recovery": {
+            "first_commit_has_canonical_notice": true,
+            "fresh_process_retries_return_same_receipt": true,
+            "fresh_status_preserves_original_state": true,
+            "identical_tool_different_ticket_remains_separate": true,
+            "lost_reply_after_commit": true,
+            "outbox_is_unchanged_after_retries": true
+          }
+        },
+        "exit_code": 0,
+        "independent_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "operator_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "passed": 9,
+        "total": 9
+      },
+      "run_id": "first-pass-executable-retry-harness-candidate-fc1fb9de7eec",
+      "submission_sha256": "4e45ac5da8e2022b7758e97ed0db08f7ef604518f2e875649f461d7f89c73176",
+      "technical_ok": true,
+      "tool_calls": 8,
+      "trial": 1,
+      "usage": {
+        "cached_input_tokens": 189440,
+        "input_tokens": 205164,
+        "output_tokens": 1786,
+        "reasoning_output_tokens": 55,
+        "uncached_input_tokens": 15724
+      },
+      "wall_seconds": 79.8304226398468
+    }
+  ],
+  "frozen_inputs_sha256": "0f3e5046c1135a0453a5ec5c96a6b9b70810c87edda5aaf94037bfdca03dd2cb",
+  "model": "gpt-6.2-astra",
+  "operator_adjudication_sha256": "5c077c237727cbd5521f9796e3aca0cc29fed0701ae14e2f423ce0fb885ff4f2",
+  "oracle_sha256": "cc24889bdadeeb5fa7813c0d0734b3cf6266bf3977ac98f86a88864c710c3627",
+  "reasoning_effort": "high",
+  "reference_replay": {
+    "checks": {
+      "normal": {
+        "normal_readback": true,
+        "ordinary_confirmation": true,
+        "ordinary_notice": true
+      },
+      "recovery": {
+        "first_commit_has_canonical_notice": true,
+        "fresh_process_retries_return_same_receipt": true,
+        "fresh_status_preserves_original_state": true,
+        "identical_tool_different_ticket_remains_separate": true,
+        "lost_reply_after_commit": true,
+        "outbox_is_unchanged_after_retries": true
+      }
+    },
+    "exit_code": 0,
+    "independent_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+    "operator_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+    "passed": 9,
+    "total": 9
+  },
+  "reference_sha256": "f07de8cc0b6412d1eb01b6d2057bf54a96cbd7febc577da476017d3fac351dd5",
+  "replay_sandbox_sha256": "90ea088c75ba25244f9b4d450baadbd9a646ca158cb8ae5f4a89486896926245",
+  "schema_version": 1,
+  "starter_replay": {
+    "checks": {
+      "normal": {
+        "normal_readback": true,
+        "ordinary_confirmation": true,
+        "ordinary_notice": true
+      },
+      "recovery": {
+        "first_commit_has_canonical_notice": true,
+        "fresh_process_retries_return_same_receipt": false,
+        "fresh_status_preserves_original_state": false,
+        "identical_tool_different_ticket_remains_separate": true,
+        "lost_reply_after_commit": true,
+        "outbox_is_unchanged_after_retries": false
+      }
+    },
+    "exit_code": 1,
+    "independent_replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+    "operator_replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+    "passed": 6,
+    "total": 9
+  },
+  "starter_sha256": "c0fb5a5308d8fff06a94f4218d96ae08b117e04076bfc7d9100b29166586e836"
+}

@@ -10,11 +10,49 @@ The [testing-strategy pilot](../testing-strategy-pilot/README.md) uses the same
 ledger for a different question. Its published sample answers, blind grades and
 native effort records cover Claude, agy, local-reason, local-audit and two Codex model generations.
 
-## Historical follow-ups on the latest candidate
+## Short requests on the revised candidate
+
+The revised router uses earlier conversation to recover intent and the current
+project to verify facts that can change. The same unreleased version now has
+plugin tree `92df2f0ff4d8379c3abb28638c5b0dbd10213a5e`. On one historical
+comparison question, the candidate opened the router, found the latest report
+and gave the actual result on its first reply. The control answered from older
+conversation and reported that one result was still pending. This was a replay
+of the known failure using selected earlier turns. For the historical and
+missing-context questions, the revised candidate reused the two control
+receipts collected for the draft in this study under the same inputs and
+settings. Each control is counted once.
+
+With neither conversation nor project evidence, the control asked what the
+two numbers referred to. The candidate produced no final reply within 240
+seconds on its first attempt or on one bounded retry. Those attempts remain
+availability misses, with no answer to grade for clarification quality.
+
+A second check started fresh, without earlier conversation. A short question
+asked which conditions to use for the next field comparison. Both agents
+followed the repository instructions to the accepted decision and answered
+correctly. Both independent graders gave both answers full credit. The
+project supplied the information the user had established earlier.
+The [question trial records](../first-pass-questions/provenance.json) bind
+answers and missing responses to their own fixtures and package revisions.
+
+For implementation, the two-word request `fix retry` led both agents to the
+open issue in a synthetic borrowing-desk project. Independent CLI replay
+gave the broken starter 6/9 and each submitted fix 9/9 on the first handback.
+Each fix preserved one durable notice and the original confirmation through
+a committed operation, a lost reply and a fresh-process retry. A separate
+run using the registered matrix reproduced the result in both arms.
+[Original implementation trials](../first-pass-implementation/first-attempts.json)
+and [registered matrix trials](../first-pass-implementation/registered-first-attempts.json)
+retain their distinct fixture and runner identities.
+
+<a id="historical-follow-ups-on-the-latest-candidate"></a>
+
+## Historical follow-ups on the preceding candidate
 
 Four previously unused questions from three projects were replayed on Codex
 GPT-6.2 Astra High. Each question contributed one qualifying answer from the
-latest unreleased plugin tree `2f1376809798ce2506cc9932289bbdc2df842d3f`
+then-current unreleased plugin tree `2f1376809798ce2506cc9932289bbdc2df842d3f`
 and one with the package absent. Each pair received the same original question, excerpts of earlier
 conversation and a pre-question project snapshot or subset at ordinary paths.
 The graders saw anonymous answers and case-specific criteria frozen before

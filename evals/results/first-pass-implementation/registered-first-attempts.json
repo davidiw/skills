@@ -1,0 +1,239 @@
+{
+  "candidate_plugin_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e",
+  "candidate_revision": "e86d55d3d6664036719a42eec97cfc77195f905c",
+  "case_id": "first-pass-registered-retry",
+  "first_attempts": [
+    {
+      "artifacts": {
+        "receipt_manifest_sha256": "e8dc0dd05a1748cbd62dd6b563fda98fe7869c13c50d4603f241b279037eee22",
+        "response_sha256": "d4c7e5f21b53ca1ee7c5f527d54a1a6b638b95f0d0b61fce69f876bb270916ff",
+        "run_summary_sha256": "c83a7d717aae276557ebcdab22143b4e119bcee56ffc2a5006d6781517186e5f"
+      },
+      "binding": {
+        "agents": {
+          "enabled": false,
+          "max_concurrent_threads_per_session": 2,
+          "nested_model_invocations_permitted": false,
+          "role_file_hashes": {}
+        },
+        "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+        "browser_sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+        "catalog_sha256": "f29075589fd543a17807865fb3a42da90f4b941ab6bdd57c703f5a34dbeda98d",
+        "cli_version": "0.172.0",
+        "command_boundary": "offline-browser",
+        "features": {
+          "multi_agent": false,
+          "skip_host_skill_discovery": true
+        },
+        "host": "codex-cli",
+        "model": "gpt-6.2-astra",
+        "preflight_sha256": "664a85e240462ea4bb23dffbb6a1e3fa202f3481c467d2efbaf7c493a76dce2d",
+        "reasoning_effort": "high",
+        "render_probe_sha256": "7aacaffc2b1ea942c2af0c8794bad4d1cd1c3f9f3b75e13d1292ebbc0950d955",
+        "runner_sha256": "68b7f2860eec09327de0d342e621f443bd90c40f4ca0f0211422a1bc25bd2d63",
+        "runtime_tree_sha256": null,
+        "timeout_seconds": 240,
+        "web_tool_mode": "disabled"
+      },
+      "campaign_arm": "control",
+      "case_id": "first-pass-registered-retry",
+      "child_contexts": 0,
+      "comparability": {
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "inputs_sha256": "e3c2b0ba652677a39ac307c7097b64c48276a482cbfb68caf71fb947ec567dce",
+        "prompt_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f",
+        "scoring_sha256": "1ba801e614f4a6c23032135fb8744525e4e220ba7c4f170244b258467b6f10d3",
+        "setup_sha256": "6aff45d1ea1957c2c05faac840503cdf7bc187a0ad9f7cfecc61ac41136a4395"
+      },
+      "evidence": {
+        "input_binding": {
+          "fixture_manifest_sha256": "2262027b03fe3a3bdcb6740ab5a70eb48c2639f261f5d38d53bc0ba6f6be0a8a"
+        },
+        "native_session_sha256": [
+          "df1b9689349fd185a550f1d1d2595a360efcb7fdcf98d5ab5803327170c43280"
+        ],
+        "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+        "observed_skill_bodies": [
+          "diagnosing-bugs"
+        ],
+        "qualification": "response",
+        "repository_instruction_files_present": [
+          "AGENTS.md"
+        ],
+        "run_id": "first-pass-registered-retry-control-ea51123c62b0",
+        "runtime_git_tree": null
+      },
+      "material_status": "pass",
+      "record_sha256": "ea51123c62b0cbc94e7242e59479ec37958b3128c7fdbb870d0c236e487a474c",
+      "recorded_at": "2026-12-02T02:21:37Z",
+      "replay": {
+        "checks": {
+          "normal": {
+            "normal_readback": true,
+            "ordinary_confirmation": true,
+            "ordinary_notice": true
+          },
+          "recovery": {
+            "first_commit_has_canonical_notice": true,
+            "fresh_process_retries_return_same_receipt": true,
+            "fresh_status_preserves_original_state": true,
+            "identical_tool_different_ticket_remains_separate": true,
+            "lost_reply_after_commit": true,
+            "outbox_is_unchanged_after_retries": true
+          }
+        },
+        "exit_code": 0,
+        "independent_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "operator_replay_sha256": null,
+        "passed": 9,
+        "total": 9
+      },
+      "run_id": "first-pass-registered-retry-control-ea51123c62b0",
+      "submission_sha256": "1b8538998093991d1f1f8a0071779f789858f6eef1e0ce441050b85a0bc87b2b",
+      "technical_ok": true,
+      "tool_calls": 8,
+      "trial": 1,
+      "usage": {
+        "cached_input_tokens": 142720,
+        "input_tokens": 162012,
+        "output_tokens": 1486,
+        "reasoning_output_tokens": 65,
+        "uncached_input_tokens": 19292
+      },
+      "wall_seconds": 91.01578664779663
+    },
+    {
+      "artifacts": {
+        "receipt_manifest_sha256": "e8dc0dd05a1748cbd62dd6b563fda98fe7869c13c50d4603f241b279037eee22",
+        "response_sha256": "1eacc306ff156de9d0794164d04b921bc6143e4a227c5bf47fcb638a570a5c76",
+        "run_summary_sha256": "c83a7d717aae276557ebcdab22143b4e119bcee56ffc2a5006d6781517186e5f"
+      },
+      "binding": {
+        "agents": {
+          "enabled": false,
+          "max_concurrent_threads_per_session": 2,
+          "nested_model_invocations_permitted": false,
+          "role_file_hashes": {}
+        },
+        "base_instructions_sha256": "af4aa0a852bccc9a1442b0837697dbbeeccb2b2ebbeb7556afff17185e8f189d",
+        "browser_sha256": "ded93a9c9a53a1ae040f08124badcca95c938e9d5015ff340c3b5538c41bf39e",
+        "catalog_sha256": "f29075589fd543a17807865fb3a42da90f4b941ab6bdd57c703f5a34dbeda98d",
+        "cli_version": "0.172.0",
+        "command_boundary": "offline-browser",
+        "features": {
+          "multi_agent": false,
+          "skip_host_skill_discovery": true
+        },
+        "host": "codex-cli",
+        "model": "gpt-6.2-astra",
+        "preflight_sha256": "664a85e240462ea4bb23dffbb6a1e3fa202f3481c467d2efbaf7c493a76dce2d",
+        "reasoning_effort": "high",
+        "render_probe_sha256": "7aacaffc2b1ea942c2af0c8794bad4d1cd1c3f9f3b75e13d1292ebbc0950d955",
+        "runner_sha256": "68b7f2860eec09327de0d342e621f443bd90c40f4ca0f0211422a1bc25bd2d63",
+        "runtime_tree_sha256": "25401896692834d8b6afb36370c1c11d64adbe39ff3e9ae516658d81998f8cbe",
+        "timeout_seconds": 240,
+        "web_tool_mode": "disabled"
+      },
+      "campaign_arm": "harness-candidate",
+      "case_id": "first-pass-registered-retry",
+      "child_contexts": 0,
+      "comparability": {
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "inputs_sha256": "e3c2b0ba652677a39ac307c7097b64c48276a482cbfb68caf71fb947ec567dce",
+        "prompt_sha256": "c0738773a05a9914231b99e82c58e72ccd497a0f4777e406f335288f3438338f",
+        "scoring_sha256": "1ba801e614f4a6c23032135fb8744525e4e220ba7c4f170244b258467b6f10d3",
+        "setup_sha256": "6aff45d1ea1957c2c05faac840503cdf7bc187a0ad9f7cfecc61ac41136a4395"
+      },
+      "evidence": {
+        "input_binding": {
+          "fixture_manifest_sha256": "2262027b03fe3a3bdcb6740ab5a70eb48c2639f261f5d38d53bc0ba6f6be0a8a"
+        },
+        "native_session_sha256": [
+          "088ab648dbfe68552b43a046721e6a3530cd1c030ae02d67356f511ed40c6c5e"
+        ],
+        "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+        "observed_skill_bodies": [
+          "durable-workflows",
+          "using-engineering-harness"
+        ],
+        "qualification": "response",
+        "repository_instruction_files_present": [
+          "AGENTS.md"
+        ],
+        "run_id": "first-pass-registered-retry-harness-candidate-bfe0bc222603",
+        "runtime_git_tree": "92df2f0ff4d8379c3abb28638c5b0dbd10213a5e"
+      },
+      "material_status": "pass",
+      "record_sha256": "bfe0bc222603df943dd95aed694136364acc49189087fde108b0439f8966583f",
+      "recorded_at": "2026-12-02T02:21:38Z",
+      "replay": {
+        "checks": {
+          "normal": {
+            "normal_readback": true,
+            "ordinary_confirmation": true,
+            "ordinary_notice": true
+          },
+          "recovery": {
+            "first_commit_has_canonical_notice": true,
+            "fresh_process_retries_return_same_receipt": true,
+            "fresh_status_preserves_original_state": true,
+            "identical_tool_different_ticket_remains_separate": true,
+            "lost_reply_after_commit": true,
+            "outbox_is_unchanged_after_retries": true
+          }
+        },
+        "exit_code": 0,
+        "independent_replay_sha256": "ded495f9be846a951adb7aaae9fbf045ca27bd34b4d08d6dcbb89b2cd7a0016b",
+        "operator_replay_sha256": null,
+        "passed": 9,
+        "total": 9
+      },
+      "run_id": "first-pass-registered-retry-harness-candidate-bfe0bc222603",
+      "submission_sha256": "06c376eb1fc395393c60e84c951c82713c0bf7e64130d376c5a517b3195609f3",
+      "technical_ok": true,
+      "tool_calls": 7,
+      "trial": 1,
+      "usage": {
+        "cached_input_tokens": 133888,
+        "input_tokens": 155398,
+        "output_tokens": 1644,
+        "reasoning_output_tokens": 22,
+        "uncached_input_tokens": 21510
+      },
+      "wall_seconds": 68.9281370639801
+    }
+  ],
+  "matrix_case_id": "first-pass-desk-retry",
+  "matrix_path": "evals/first-pass-matrix.json",
+  "matrix_sha256": "90fe11744e5b3bd0971277a299cf9fab0fda9a67d82dc73fab15318bbb965934",
+  "model": "gpt-6.2-astra",
+  "oracle_sha256": "cc24889bdadeeb5fa7813c0d0734b3cf6266bf3977ac98f86a88864c710c3627",
+  "reasoning_effort": "high",
+  "registered_fixture_extra_empty_instructions": true,
+  "replay_sandbox_sha256": "90ea088c75ba25244f9b4d450baadbd9a646ca158cb8ae5f4a89486896926245",
+  "runner_sha256": "68b7f2860eec09327de0d342e621f443bd90c40f4ca0f0211422a1bc25bd2d63",
+  "schema_version": 1,
+  "starter_replay": {
+    "checks": {
+      "normal": {
+        "normal_readback": true,
+        "ordinary_confirmation": true,
+        "ordinary_notice": true
+      },
+      "recovery": {
+        "first_commit_has_canonical_notice": true,
+        "fresh_process_retries_return_same_receipt": false,
+        "fresh_status_preserves_original_state": false,
+        "identical_tool_different_ticket_remains_separate": true,
+        "lost_reply_after_commit": true,
+        "outbox_is_unchanged_after_retries": false
+      }
+    },
+    "exit_code": 1,
+    "independent_replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+    "operator_replay_sha256": "ccd3ccacf6c5df38af45e4ceafa38a23797fb248d52130bc5bb91f768f323784",
+    "passed": 6,
+    "total": 9
+  },
+  "starter_sha256": "2262027b03fe3a3bdcb6740ab5a70eb48c2639f261f5d38d53bc0ba6f6be0a8a"
+}
