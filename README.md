@@ -179,6 +179,11 @@ Structural validation does not claim that model evaluations ran. The behavioral
 corpus in [`evals/cases.json`](evals/cases.json) contains both positive controls
 and explicit over-engineering failures.
 
+To compare proposal behavior across harness revisions, run
+`python3 evals/proposal_history.py compare`. The
+[proposal comparison ledger](evals/results/proposal-comparison/README.md)
+links each measurement to the prompts, runtime and scoring conditions used.
+
 The current policy version lives in [`plugins/engineering-harness/.codex-plugin/plugin.json`](plugins/engineering-harness/.codex-plugin/plugin.json).
 Release behavior and migration requirements are defined in
 [`plugins/engineering-harness/references/versioning.md`](plugins/engineering-harness/references/versioning.md) and recorded in

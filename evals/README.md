@@ -13,6 +13,12 @@ compatibility programs, architecture documents, or operator infrastructure.
 `positive` controls require the relevant capability machinery. `mixed` controls
 require one bounded concern while excluding adjacent machinery.
 
+For product and engineering proposals, the [proposal comparison ledger](results/proposal-comparison/README.md)
+tracks repeated trials by prompt, supplied material, cues, execution setup and
+scoring contract. The [proposal matrix](proposal-matrix.json) pairs a live
+backup decision with a settled runbook request. The same natural runner
+executes both; grade the delivered recommendation and its supporting check.
+
 ## Run contract
 
 1. Pin package revision, model, reasoning effort, harness policy version, and case ID.
