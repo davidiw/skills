@@ -59,6 +59,19 @@ def trace_metrics(contexts):
     return {"web_calls_requested": len(calls), "web_calls_with_results": len(results)}
 
 
+def observed_skill_reads(contexts):
+    """Record observed reads, leaving incomplete trace coverage unknown."""
+    bodies = [c.get("skill_bodies_observed") for c in contexts]
+    found = {}
+    for measurement, skill in (("router_read", "using-engineering-harness"),
+                               ("product_owner_read", "product-experience")):
+        if any(isinstance(names, list) and skill in names for names in bodies):
+            found[measurement] = measured(1, "trials")
+        elif bodies and all(isinstance(names, list) for names in bodies):
+            found[measurement] = measured(0, "trials")
+    return found
+
+
 def measured(value, unit):
     return {"value": value, "unit": unit}
 
@@ -101,6 +114,7 @@ def isolated_attempt(record_bytes, raw, *, case_id, arm, cue, origin, run_id=Non
         evidence["contexts"] = measured(context_count, "contexts")
     if result.get("timed_out"):
         evidence["timed_out"] = measured(1, "trials")
+    evidence.update(observed_skill_reads(raw.get("contexts", [])))
 
     return {
         "schema_version": 1, "case_id": case_id, "trial": raw["trial"],
@@ -178,6 +192,7 @@ def assemble(record_path, *, case_id, arm, cue, scoring, origin, observations=No
         "contexts": measured(raw["context_count"], "contexts"),
         **{key: measured(value, "tokens") for key, value in raw["aggregate_usage"].items()},
         **{key: measured(value, "calls") for key, value in trace_metrics(raw["contexts"]).items()},
+        **observed_skill_reads(raw["contexts"]),
     }
     observed = {"external_lookup": measures["web_calls_with_results"]["value"] > 0,
                 "named_helpful_resource": None, "proposed_integration": None}
@@ -215,9 +230,11 @@ def apply_grade(row, grade_path):
     """Attach evaluator conclusions to the exact completed original attempt."""
     content = grade_path.read_bytes()
     grade = json.loads(content)
-    verify(isinstance(grade, dict) and set(grade) == {"record_sha256", "status", "observations"},
-           "grade needs record_sha256, status and observations")
+    verify(isinstance(grade, dict) and set(grade) == {"record_sha256", "scoring_sha256", "status", "observations"},
+           "grade needs record_sha256, scoring_sha256, status and observations")
     verify(grade["record_sha256"] == row["record_sha256"], "grade receipt digest mismatch")
+    contract = row["comparability"]["scoring_sha256"]
+    verify(contract is not None and grade["scoring_sha256"] == contract, "grade scoring digest mismatch")
     verify(row["status"] == "unscored", "a technical error cannot receive a grade")
     verify(grade["status"] in ("pass", "partial", "fail", "unscored"), "invalid grading status")
     observations = grade["observations"]
@@ -234,8 +251,10 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog=('Example grade JSON: {"record_sha256":"<original receipt digest>",'
+                '"scoring_sha256":"<frozen scoring digest>",'
                 '"status":"pass","observations":{"named_helpful_resource":true}}. '
-                'Supply it with --grade grade.json. The resolver checks the digest and records the grade hash.'),
+                'Supply the original rubric with --scoring and the grade with --grade. '
+                'The converter checks both digests and records the grade hash.'),
     )
     parser.add_argument("record", type=Path, help="original private record.json")
     parser.add_argument("--case-id", required=True, help="stable public ID, without private product names")

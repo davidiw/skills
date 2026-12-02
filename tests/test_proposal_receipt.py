@@ -11,7 +11,7 @@ import unittest
 EVALS = Path(__file__).resolve().parents[1] / "evals"
 sys.path.insert(0, str(EVALS))
 from proposal_history import parse_ledger
-from proposal_receipt import apply_grade, assemble
+from proposal_receipt import apply_grade, assemble, observed_skill_reads
 
 
 class ProposalReceiptTest(unittest.TestCase):
@@ -89,6 +89,17 @@ class ProposalReceiptTest(unittest.TestCase):
         self.assertEqual([first, second], parse_ledger(
             "\n".join(json.dumps(r) for r in (first, second)), "synthetic receipts"))
 
+    def test_skill_exposure_is_trace_based_and_unknown_is_preserved(self):
+        self.assertNotIn("router_read", self.convert()["measurements"])
+        self.raw["contexts"][0]["skill_bodies_observed"] = ["using-engineering-harness"]
+        self.write_raw()
+        row = self.convert()
+        self.assertEqual(row["measurements"]["router_read"], {"value": 1, "unit": "trials"})
+        self.assertEqual(row["measurements"]["product_owner_read"], {"value": 0, "unit": "trials"})
+        partial = observed_skill_reads([{"skill_bodies_observed": ["product-experience"]}, {}])
+        self.assertNotIn("router_read", partial)
+        self.assertEqual(partial["product_owner_read"], {"value": 1, "unit": "trials"})
+
     def test_manifest_disagreement_refuses_unqualified_binding(self):
         self.raw["prompt"] = "A different task"
         self.write_raw()
@@ -111,7 +122,8 @@ class ProposalReceiptTest(unittest.TestCase):
     def test_grade_binds_receipt_and_preserves_lookup_evidence(self):
         row = self.convert()
         grade_path = self.root / "blinded-grade.json"
-        grade = {"record_sha256": row["record_sha256"], "status": "pass",
+        grade = {"record_sha256": row["record_sha256"],
+                 "scoring_sha256": row["comparability"]["scoring_sha256"], "status": "pass",
                  "observations": {"external_lookup": False, "named_helpful_resource": True}}
         grade_path.write_text(json.dumps(grade))
         cmd = [
@@ -131,6 +143,12 @@ class ProposalReceiptTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "grade receipt digest mismatch"):
             apply_grade(row, grade_path)
         grade["record_sha256"] = row["record_sha256"]
+        original_score = grade["scoring_sha256"]
+        self.scoring.write_text("A different scoring contract")
+        grade_path.write_text(json.dumps(grade))
+        with self.assertRaisesRegex(ValueError, "grade scoring digest mismatch"):
+            apply_grade(self.convert(), grade_path)
+        self.assertEqual(row["comparability"]["scoring_sha256"], original_score)
         grade["observations"]["external_lookup"] = True
         grade_path.write_text(json.dumps(grade))
         with self.assertRaisesRegex(ValueError, "disagrees with captured trace"):
