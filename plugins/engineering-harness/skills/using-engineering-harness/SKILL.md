@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Shape product and engineering proposals. Route changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
+description: "Resume engineering work, compare results from earlier work, and shape product and engineering proposals. Route changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -29,6 +29,13 @@ redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
 ## Select the path
+
+For a short follow-up, use the conversation to identify the intended outcome
+and settled choices. Check the current project source for facts that may have
+changed since the discussion. Use a reversible assumption for an ordinary
+detail. Ask one focused question if a missing decision would materially
+change the result. Carry an authorized fix through the user action that shows
+it worked.
 
 When asked to check or ensure a condition, inspect the controlling state and
 evidence of the requested effect. If the existing evidence satisfies the
