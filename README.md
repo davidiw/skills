@@ -45,10 +45,10 @@ codex plugin add engineering-harness@davidiw-skills
 
 ## Four workflows
 
-Ordinary natural requests enter `change` through the public router
-automatically. Invoke `$using-engineering-harness` when explicitly asking to
-bootstrap, adopt, harden, or diagnose routing. The router loads specialist
-guidance internally; users do not select specialist skills.
+`using-engineering-harness` is the single automatically discoverable skill.
+The router selects a specialist when needed; routine fixes normally need none.
+Invoke `$using-engineering-harness` when explicitly asking to bootstrap,
+adopt, harden, or diagnose routing.
 
 ### Bootstrap
 

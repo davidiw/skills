@@ -7,7 +7,12 @@ description: Diagnose or shape user jobs, task flows, information priority, navi
 
 Own what people are trying to accomplish and how they understand, complete, and
 recover from that task. Use the brief and accepted product decisions to set the
-scope of the work.
+scope of the work. In a product proposal, connect the intended end-to-end
+experience to the first slice: what decision can someone make with it, and what
+important part of the product still needs proof? If a sparse brief supports
+materially different user goals, illustrate the difference with a concrete user
+action, recommend a direction and identify what would change it. Reuse a goal
+the user has already settled.
 
 1. Establish the user, usage situation, job, intended outcome, and accepted
    surface/owner from the brief and repository evidence. Reuse settled facts.

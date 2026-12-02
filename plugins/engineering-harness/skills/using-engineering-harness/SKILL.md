@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Route engineering changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
+description: "Resume engineering work, compare results from earlier work, and shape product and engineering proposals. Route changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -13,12 +13,24 @@ Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
 For requests limited to planning or critique, inspect and propose without
-changing production. If implementing a proposal would change a protected
+changing production. When a proposal leaves a build-or-reuse choice open,
+use project evidence first. If it doesn't settle the choice, check how a
+maintained tool or published method handles a representative input. Explain
+what to reuse, build or defer and what would change that recommendation.
+
+If implementing a proposal would change a protected
 boundary, name the independent review it would trigger and why. To build or
 redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
 ## Select the path
+
+When a follow-up relies on earlier work, recover the intended outcome and
+settled choices from available conversation and project records. Verify facts
+that may have changed against the current result, receipt or actual target.
+Use a reversible assumption for an ordinary detail. If the subject or a
+choice that changes the outcome is still unclear, ask one focused question.
+Carry an authorized fix through the user action that shows it worked.
 
 When asked to check or ensure a condition, inspect the controlling state and
 evidence of the requested effect. If the existing evidence satisfies the
