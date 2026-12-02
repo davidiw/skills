@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.14.0 - unreleased
+## 0.14.0 - 2026-12-02
 
 Product proposals connect the first usable slice to the user decision it
 supports and identify what still needs proof. Completeness reviews compare
