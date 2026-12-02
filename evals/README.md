@@ -46,6 +46,16 @@ optional comparisons and details separately, especially when a reasonable
 answer could omit them. Report a disagreement with a frozen scoring rule
 alongside the original score.
 
+For first-pass acceptance, freeze the smallest observation that would let the
+user use the answer or the changed product. Send the short request once.
+Score the first handback before offering hints or repairs. For a fix, run an
+independent check on the resulting application at its ordinary entry point.
+For a question, verify the decision and the material facts against the source
+available at the time. Record a request for genuinely missing information
+separately from a completed outcome or an avoidable request to repeat context.
+On real follow-ups, count the actual correction turns and what the user had
+to supply. A replay can establish success without steering on that fixture.
+
 ## Run contract
 
 1. Pin package revision, model, reasoning effort, harness policy version, and case ID.

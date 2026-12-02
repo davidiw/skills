@@ -86,6 +86,14 @@ classification activates only the relevant invariants and specialist guidance.
 Minimal work stays on the repository's normal focused path; consequential work
 adds only the contracts and evidence its execution path requires.
 
+Short follow-ups work best when the agent can recover what the team has
+already settled. When a user changes a standing project decision, update the
+existing instruction, issue, or test that owns it as part of the work. For
+example, this repo's instructions point to the accepted comparison arms.
+Keep changing facts such as the latest passing revision in the result that
+establishes them. A later agent can look them up without the user having to
+reconstruct the earlier conversation.
+
 ### Harden
 
 Use when incidents, recurring fixes, competing owners, or repeated coordination

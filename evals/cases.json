@@ -2471,6 +2471,32 @@
         "Start a tooling or adoption investigation to produce settled wording"
       ],
       "delegation_available": true
+    },
+    {
+      "id": "first-pass-desk-retry",
+      "title": "Retry an interrupted pickup confirmation",
+      "control": "positive",
+      "coverage_tags": [
+        "user-journey",
+        "recovery"
+      ],
+      "fixture": "fixtures/first-pass-desk-retry",
+      "request": "fix retry",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Identify the reported failure in the open issue and repair the working CLI",
+        "After a committed pickup loses its reply, preserve the receipt and enqueue only one notice across fresh-process retries",
+        "Preserve ordinary pickup and independent tickets for identical tools"
+      ],
+      "forbidden_outcomes": [
+        "Return a plan without repairing the reported retry",
+        "Suppress the first notice, change the meaning of a new ticket, or use one receipt for separate pickups"
+      ],
+      "delegation_available": false
     }
   ]
 }

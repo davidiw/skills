@@ -19,3 +19,6 @@
 - Keep public artifacts free of private content, local absolute paths, and
   machine-specific configuration.
 - For instruction/discovery edits, follow `docs/agents/skill-authoring.md`.
+- For field comparisons, use the [comparison ledger](evals/results/proposal-comparison/README.md#add-a-run)
+  for the accepted choice of arms and the [engineering results](evals/results/field-work-comparison/README.md)
+  for prior qualification claims.
