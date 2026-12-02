@@ -10,6 +10,59 @@ The [testing-strategy pilot](../testing-strategy-pilot/README.md) uses the same
 ledger for a different question. Its published sample answers, blind grades and
 native effort records cover Claude, agy, local-reason, local-audit and two Codex model generations.
 
+## Historical follow-ups on the latest candidate
+
+Four previously unused questions from three projects were replayed on Codex
+GPT-6.2 Astra High. Each question contributed one qualifying answer from the
+latest unreleased plugin tree `2f1376809798ce2506cc9932289bbdc2df842d3f`
+and one with the package absent. Each pair received the same original question, excerpts of earlier
+conversation and a pre-question project snapshot or subset at ordinary paths.
+The graders saw anonymous answers and case-specific criteria frozen before
+dispatch. The transcripts, project files and full handbacks remain private.
+
+The cases test four distinct decisions. In the regression case, both answers
+proposed checking pin selection through a disconnect and reconnect. The candidate
+also carried the geometry check into an existing merge sweep. On the test
+inventory, both distinguished evidence for one workflow from evidence for
+changing providers across the product. One grader found that the candidate's
+name for a weekly workflow blurred the distinction between running tests and
+a planned evaluation. On the physical design choice, the candidate proposed
+a smaller first coupon that tested the interference directly. The control
+explained more of the retention and removal mechanism. On the reuse question,
+both answers compared a local calibration method with an existing option
+the user named, using the same input and a proposed decision criterion. Both
+missed checking sensor orientation and Bayer channel order when converting
+calibration data between formats. The offline fixture and explicit cue limit
+what this example says about discovering alternatives independently. These
+were proposals. No product tests, physical fit checks or calibration
+measurements ran.
+
+| Question | Control, two blind grades | Candidate, two blind grades |
+| --- | --- | --- |
+| Regression test for pin selection | All five present (first), four present and one partial (second) | All five present from both reviewers |
+| Existing AI test coverage | 7/8, 8/8 | 7/8, 7/8 |
+| Retaining a wired board stack | 9/10, 9/10 | 10/10, 9/10 |
+| Comparing calibration methods | 7/8, 7/8 | 7/8, 7/8 |
+
+The candidate used 7,682 output tokens across the four qualifying runs and
+the control used 6,523. Uncached input totaled 163,707 and 126,319 tokens
+respectively. The candidate opened its router in three cases.
+Both arms also received the projects' existing instructions on the inventory
+and physical design cases. In the regression case both could use a separately
+installed debugging skill. The comparison is between having the package
+installed and absent in those settings. One pair per question and a
+single host limit generalization. Earlier messages were supplied as text.
+Whether the host would retrieve those messages for the user, or how many
+follow-ups the user would actually need, remains unmeasured.
+
+The [trial records and blind grades](../field-replay-pilot/provenance.json)
+include the eight qualifying executions. Four earlier executions had an
+unverified project write boundary. In one, the agent edited its disposable
+checkout. Two other native arm records stopped during setup before any model
+response. All six are excluded from the table and token comparison. The
+reviewers had seen the anonymous answers from the two unqualified pairs
+before scoring their reruns.
+
 ## First comparison
 
 The study used two naturally phrased briefs from one project, a short product
@@ -105,6 +158,17 @@ observed instruction-body reads, which can help explain differences between
 proposals within a cohort.
 
 ## Add a run
+
+For a new field comparison, run the latest unreleased Harness revision and
+the same agent with the package absent. Record the candidate's exact plugin
+tree even if several edits share one unreleased version number. Earlier
+release results remain available in the ledger. Reuse them for historical
+context when the inputs and scoring rules match.
+
+When a comparison requires a read-only project, try creating a file and
+opening an existing file for writing from inside each arm's command sandbox
+before dispatch. Also check the original project files after execution. A
+clean final diff alone cannot establish which writes were possible.
 
 Freeze the case and rubric before execution. Retain every original private
 `record.json`, its sibling `public/run.json` and `public/manifest.json`, the

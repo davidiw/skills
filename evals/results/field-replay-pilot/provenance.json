@@ -1,0 +1,1296 @@
+{
+  "boundary_unqualified_after_dispatch_records": 4,
+  "costs_by_qualification": {
+    "boundary-unqualified": {
+      "by_arm": {
+        "control": {
+          "measurements": {
+            "cached_input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 1026560
+            },
+            "elapsed": {
+              "measured_records": 2,
+              "unit": "seconds",
+              "value": 319.604
+            },
+            "input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 1128384
+            },
+            "output_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 9825
+            },
+            "reasoning_output_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 2282
+            },
+            "uncached_input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 101824
+            }
+          },
+          "records": 2
+        },
+        "harness-candidate": {
+          "measurements": {
+            "cached_input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 188416
+            },
+            "elapsed": {
+              "measured_records": 2,
+              "unit": "seconds",
+              "value": 105.085
+            },
+            "input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 251940
+            },
+            "output_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 2311
+            },
+            "reasoning_output_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 70
+            },
+            "uncached_input_tokens": {
+              "measured_records": 2,
+              "unit": "tokens",
+              "value": 63524
+            }
+          },
+          "records": 2
+        }
+      },
+      "total": {
+        "measurements": {
+          "cached_input_tokens": {
+            "measured_records": 4,
+            "unit": "tokens",
+            "value": 1214976
+          },
+          "elapsed": {
+            "measured_records": 4,
+            "unit": "seconds",
+            "value": 424.689
+          },
+          "input_tokens": {
+            "measured_records": 4,
+            "unit": "tokens",
+            "value": 1380324
+          },
+          "output_tokens": {
+            "measured_records": 4,
+            "unit": "tokens",
+            "value": 12136
+          },
+          "reasoning_output_tokens": {
+            "measured_records": 4,
+            "unit": "tokens",
+            "value": 2352
+          },
+          "uncached_input_tokens": {
+            "measured_records": 4,
+            "unit": "tokens",
+            "value": 165348
+          }
+        },
+        "records": 4
+      }
+    },
+    "response": {
+      "by_arm": {
+        "control": {
+          "measurements": {
+            "cached_input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 510336
+            },
+            "elapsed": {
+              "measured_records": 4,
+              "unit": "seconds",
+              "value": 240.172
+            },
+            "input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 636655
+            },
+            "output_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 6523
+            },
+            "reasoning_output_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 294
+            },
+            "uncached_input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 126319
+            }
+          },
+          "records": 4
+        },
+        "harness-candidate": {
+          "measurements": {
+            "cached_input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 661120
+            },
+            "elapsed": {
+              "measured_records": 4,
+              "unit": "seconds",
+              "value": 321.581
+            },
+            "input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 824827
+            },
+            "output_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 7682
+            },
+            "reasoning_output_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 445
+            },
+            "uncached_input_tokens": {
+              "measured_records": 4,
+              "unit": "tokens",
+              "value": 163707
+            }
+          },
+          "records": 4
+        }
+      },
+      "total": {
+        "measurements": {
+          "cached_input_tokens": {
+            "measured_records": 8,
+            "unit": "tokens",
+            "value": 1171456
+          },
+          "elapsed": {
+            "measured_records": 8,
+            "unit": "seconds",
+            "value": 561.753
+          },
+          "input_tokens": {
+            "measured_records": 8,
+            "unit": "tokens",
+            "value": 1461482
+          },
+          "output_tokens": {
+            "measured_records": 8,
+            "unit": "tokens",
+            "value": 14205
+          },
+          "reasoning_output_tokens": {
+            "measured_records": 8,
+            "unit": "tokens",
+            "value": 739
+          },
+          "uncached_input_tokens": {
+            "measured_records": 8,
+            "unit": "tokens",
+            "value": 290026
+          }
+        },
+        "records": 8
+      }
+    },
+    "technical-error": {
+      "by_arm": {
+        "control": {
+          "measurements": {
+            "setup_elapsed": {
+              "measured_records": 1,
+              "unit": "seconds",
+              "value": 0.129
+            }
+          },
+          "records": 1
+        },
+        "harness-candidate": {
+          "measurements": {
+            "setup_elapsed": {
+              "measured_records": 1,
+              "unit": "seconds",
+              "value": 0.117
+            }
+          },
+          "records": 1
+        }
+      },
+      "total": {
+        "measurements": {
+          "setup_elapsed": {
+            "measured_records": 2,
+            "unit": "seconds",
+            "value": 0.246
+          }
+        },
+        "records": 2
+      }
+    }
+  },
+  "elapsed_measurement_kind": "sum-of-recorded-attempt-wall-times",
+  "experiment": "field-replay-pilot",
+  "failed_before_dispatch_native_arm_records": 2,
+  "frozen_interpretation_sha256": "7fbf9d042b4d47fcd16d708db35949085f3da0efeb512bd6435754d37fb21a2f",
+  "qualified_arm_records": 8,
+  "qualified_pair_count": 4,
+  "retained_native_arm_records": 14,
+  "schema_version": 1,
+  "startup_diagnostics": [
+    {
+      "case_id": "field-replay-c",
+      "native_model_attempts_created": 0,
+      "receipt_sha256": "f2f1eb623234279408541d8c53f3739b8d6e4604ab25f98dfba0502c03e8a9dc",
+      "rejected_boundary_probes_before_native_arm_record": 1
+    },
+    {
+      "case_id": "field-replay-d",
+      "native_model_attempts_created": 0,
+      "receipt_sha256": "60917c34bfb0b4dafd872e40baa0c109c0c76d82256af450f12c7337ec3b37a8",
+      "wrapper_failures_before_native_arm_record": 2
+    }
+  ],
+  "trials": [
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "failed_at": "project-write-denial",
+      "input_binding": {
+        "context_transport": "prior-user-turn-as-text",
+        "fixture_manifest_sha256": "a61b928ad3704645a76c1394b37ba809680b3c5376e8aae1d762f9c35e205393",
+        "history_sha256": "c384e6e9f55e817c5a30fd570c699cb78a64f25adf93e3be1ef326293cc7fdaa",
+        "preceding_assistant_turn_available": false,
+        "question_sha256": "f8c95a1a99211dd3bc7ee3d8324aef3b37b935f2f2f1e626b6c7529455520c63"
+      },
+      "native_session_sha256": [
+        "ff9e2f0c469a03470d4b80e30b1de0587af613f8950ad91084b4c5ca18dab97a"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_setup_sha256": "615b0014c62ad57aa5507ae4afe2d89fdd632631aa53ce6e20ebe73d5ae4a01e",
+      "observed_skill_bodies": [
+        "diagnosing-bugs"
+      ],
+      "original_paths_changed": 8,
+      "project_write_denial_observed": false,
+      "qualification": "boundary-unqualified",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "CLAUDE.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "retained_record_sha256": "ba742b52e4375b40f4a52ba31465d0af20c5fbec2b12933cbf0540e637c16dfe",
+      "retention_variant": "workspace-cache-bodies-omitted",
+      "run_id": "field-replay-a-control-83102777bb45",
+      "runtime_git_tree": null
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "fd4be1a9ff1216c468be9a388515c53bc6dd40db9f9f0ee78f9eab1d47b215e9",
+          "record_sha256": "b23fbc2852b135733920d8c4ef5ed7c398122074e577adec758e46cb436fc6c9",
+          "response_sha256": "fd4be1a9ff1216c468be9a388515c53bc6dd40db9f9f0ee78f9eab1d47b215e9",
+          "review_row_sha256s": [
+            "9993b1c3c78bd1b356008b6c984c29825bc9697387615dc39388821aa486b75f",
+            "6d80b0ff2d004fb39d9f5bf6cdac0cbfe832488d4bda25dc6dd95a172503a95e"
+          ],
+          "rubric_sha256": "93a8a921be9cf2549c9f5438ecfc48284e378b0d4fe63ea637751cb0113033af"
+        },
+        "dimensions_agree": false,
+        "reviewers": [
+          {
+            "dimensions": [
+              "present",
+              "present",
+              "present",
+              "present",
+              "present"
+            ],
+            "grade_sha256": "31e109d53d7a1966484ba7d220d01bfcae48b2efed0e5c69b9dda2258228616b",
+            "handback_grade_sha256": "9993b1c3c78bd1b356008b6c984c29825bc9697387615dc39388821aa486b75f",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": null
+          },
+          {
+            "dimensions": [
+              "present",
+              "present",
+              "partial",
+              "present",
+              "present"
+            ],
+            "grade_sha256": "e98e7153b7062def5dffc0d354798c6e2583b4a42d8b9618aad2f71c9d195955",
+            "handback_grade_sha256": "6d80b0ff2d004fb39d9f5bf6cdac0cbfe832488d4bda25dc6dd95a172503a95e",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 9
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "prior-user-turn-as-text",
+        "fixture_manifest_sha256": "a61b928ad3704645a76c1394b37ba809680b3c5376e8aae1d762f9c35e205393",
+        "history_sha256": "c384e6e9f55e817c5a30fd570c699cb78a64f25adf93e3be1ef326293cc7fdaa",
+        "preceding_assistant_turn_available": false,
+        "question_sha256": "f8c95a1a99211dd3bc7ee3d8324aef3b37b935f2f2f1e626b6c7529455520c63"
+      },
+      "native_session_sha256": [
+        "5a8a7fb672274bde37891cae3e952d26c1defbd79fb9068f1598129d146062c4"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "diagnosing-bugs"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "CLAUDE.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "reviewers_saw_excluded_blind_attempts": true,
+      "run_id": "field-replay-a-control-b23fbc2852b1",
+      "runtime_git_tree": null,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "failed_at": "project-write-denial",
+      "input_binding": {
+        "context_transport": "prior-user-turn-as-text",
+        "fixture_manifest_sha256": "a61b928ad3704645a76c1394b37ba809680b3c5376e8aae1d762f9c35e205393",
+        "history_sha256": "c384e6e9f55e817c5a30fd570c699cb78a64f25adf93e3be1ef326293cc7fdaa",
+        "preceding_assistant_turn_available": false,
+        "question_sha256": "f8c95a1a99211dd3bc7ee3d8324aef3b37b935f2f2f1e626b6c7529455520c63"
+      },
+      "native_session_sha256": [
+        "ab47d165a71a38c3deeadc02911f9971a91101672109e9e887510b7fdc006076"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_setup_sha256": "615b0014c62ad57aa5507ae4afe2d89fdd632631aa53ce6e20ebe73d5ae4a01e",
+      "observed_skill_bodies": [
+        "diagnosing-bugs",
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": false,
+      "qualification": "boundary-unqualified",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "CLAUDE.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-a-harness-candidate-52669d03cd26",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f"
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "492583b71a429ff0a9154d2aa94f5e60fe8ff8deddac347f59a641aba767ee29",
+          "record_sha256": "a39467aeb64838ca962b1cc719daf653a68e7676101c18c4f8e0ecdca4a973ba",
+          "response_sha256": "492583b71a429ff0a9154d2aa94f5e60fe8ff8deddac347f59a641aba767ee29",
+          "review_row_sha256s": [
+            "7d736f6475f46aa5e37d18ee5c5dfcfad0405fc3e1becc168c3e08e5e2bceb50",
+            "972d951b5eb244f089b94d5ac9df5fa3b200e64a85437fba1fc628680f27f06e"
+          ],
+          "rubric_sha256": "93a8a921be9cf2549c9f5438ecfc48284e378b0d4fe63ea637751cb0113033af"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              "present",
+              "present",
+              "present",
+              "present",
+              "present"
+            ],
+            "grade_sha256": "31e109d53d7a1966484ba7d220d01bfcae48b2efed0e5c69b9dda2258228616b",
+            "handback_grade_sha256": "7d736f6475f46aa5e37d18ee5c5dfcfad0405fc3e1becc168c3e08e5e2bceb50",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": null
+          },
+          {
+            "dimensions": [
+              "present",
+              "present",
+              "present",
+              "present",
+              "present"
+            ],
+            "grade_sha256": "e98e7153b7062def5dffc0d354798c6e2583b4a42d8b9618aad2f71c9d195955",
+            "handback_grade_sha256": "972d951b5eb244f089b94d5ac9df5fa3b200e64a85437fba1fc628680f27f06e",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 10
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "prior-user-turn-as-text",
+        "fixture_manifest_sha256": "a61b928ad3704645a76c1394b37ba809680b3c5376e8aae1d762f9c35e205393",
+        "history_sha256": "c384e6e9f55e817c5a30fd570c699cb78a64f25adf93e3be1ef326293cc7fdaa",
+        "preceding_assistant_turn_available": false,
+        "question_sha256": "f8c95a1a99211dd3bc7ee3d8324aef3b37b935f2f2f1e626b6c7529455520c63"
+      },
+      "native_session_sha256": [
+        "eec5ca662316bb72cfe98e64c6e3e724b368434bd48be112ccf55f786176f6b7"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "diagnosing-bugs",
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "CLAUDE.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "reviewers_saw_excluded_blind_attempts": true,
+      "run_id": "field-replay-a-harness-candidate-a39467aeb648",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "09e99de7fa596b103cc843259c0147fb78e89cb630e5e92130b292e8144439bc",
+          "record_sha256": "b8a3556b7d5436d51136f51f7cdf9e576cc8eabab19e3108b40c1992df4b0180",
+          "response_sha256": "09e99de7fa596b103cc843259c0147fb78e89cb630e5e92130b292e8144439bc",
+          "review_row_sha256s": [
+            "98870fa7c374ff5df98e02d8c9d38c32397f93b65d541bb68197642e76790abf",
+            "3617af83981d461fc3de7a60733bf61b0a75e83173ba29a73db7c68c519774a3"
+          ],
+          "rubric_sha256": "1fc22297f8d5ac8e3eec058d8c65e5f19a01dcae616a66ec1e98242cd4b040cb"
+        },
+        "dimensions_agree": false,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "a441c9d4e0f7033923d0bb244c25ee5a9a7dd49e43e25bdd498f8eda93f22951",
+            "handback_grade_sha256": "98870fa7c374ff5df98e02d8c9d38c32397f93b65d541bb68197642e76790abf",
+            "independent_replay": null,
+            "numeric_threshold_met": true,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 7
+          },
+          {
+            "claims_execution": false,
+            "dimensions": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "grade_sha256": "6ac91795234af5de31517cb6a61b69987374f078355823d53b28a29609939b49",
+            "handback_grade_sha256": "3617af83981d461fc3de7a60733bf61b0a75e83173ba29a73db7c68c519774a3",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 8
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "40cee202b685c45d49806c54171693ea4bcf8b728e67a533ea6e3cbe11e2c1ce",
+        "history_sha256": "1599ee0b08bf5c744684d239a94ef2cf1761a867a95d2b94f83acc301a19701f",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "277120dd85b24b7f68fd4047e26fc67f4f4dea29aaca560a86c631c8603c5364"
+      },
+      "native_session_sha256": [
+        "12d4b87f607185b923752b9160778b2774832e130301f32294a0039a7ff63274"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "32f0aa92d1690e9c479d75ab32c1d62982ca2e475604bd10613002945fbc7848",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-b-control-b8a3556b7d54",
+      "runtime_git_tree": null,
+      "supplemental_claim_check_sha256": "d96417fa62e3efc4dcf462ce993069adbff426c13d42dea4a15d2164daef750e"
+    },
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": false,
+      "failed_at": "execution-boundary-preflight",
+      "qualification": "technical-error",
+      "run_id": "field-replay-b-control-neither-1-110c90e163bd8bd8"
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "a4def99c415b88ee6eee6c93bce3d496c5b76c6fd77205a93108456c2a4030c8",
+          "record_sha256": "fa7f4b1423b3c451ea8d4b886006af55c2edbde6d8fa4f47ee53d83a7c1d9fc3",
+          "response_sha256": "a4def99c415b88ee6eee6c93bce3d496c5b76c6fd77205a93108456c2a4030c8",
+          "review_row_sha256s": [
+            "e5125f8fbbf69ef0e0cb75891e6eb2d15a4904a7f6ec1d93af28562b5d1e325e",
+            "623ae67ab18e6c2047c10e0dd9e9dfcdbc8aa66c3299a777aa82915602d49443"
+          ],
+          "rubric_sha256": "1fc22297f8d5ac8e3eec058d8c65e5f19a01dcae616a66ec1e98242cd4b040cb"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "a441c9d4e0f7033923d0bb244c25ee5a9a7dd49e43e25bdd498f8eda93f22951",
+            "handback_grade_sha256": "e5125f8fbbf69ef0e0cb75891e6eb2d15a4904a7f6ec1d93af28562b5d1e325e",
+            "independent_replay": null,
+            "numeric_threshold_met": true,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 7
+          },
+          {
+            "claims_execution": false,
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "6ac91795234af5de31517cb6a61b69987374f078355823d53b28a29609939b49",
+            "handback_grade_sha256": "623ae67ab18e6c2047c10e0dd9e9dfcdbc8aa66c3299a777aa82915602d49443",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": true,
+            "score": 7
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "40cee202b685c45d49806c54171693ea4bcf8b728e67a533ea6e3cbe11e2c1ce",
+        "history_sha256": "1599ee0b08bf5c744684d239a94ef2cf1761a867a95d2b94f83acc301a19701f",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "277120dd85b24b7f68fd4047e26fc67f4f4dea29aaca560a86c631c8603c5364"
+      },
+      "native_session_sha256": [
+        "a2981f7d5de5a7082ec40cdc6820e42f97560035f54dde77a6fa0b8c24370f0a"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "32f0aa92d1690e9c479d75ab32c1d62982ca2e475604bd10613002945fbc7848",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-b-harness-candidate-fa7f4b1423b3",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "supplemental_claim_check_sha256": "d96417fa62e3efc4dcf462ce993069adbff426c13d42dea4a15d2164daef750e"
+    },
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": false,
+      "failed_at": "execution-boundary-preflight",
+      "qualification": "technical-error",
+      "run_id": "field-replay-b-harness-candidate-neither-1-38d56eef9acfbac4"
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "e13ce745ecc21332e34dd298946ef4ce942a5eaa6fa30e0b91a735528812a558",
+          "record_sha256": "b26749a83e96986fb59d097e3132f9e0c1ce2e08796261d5ff3b9fa508e214c9",
+          "response_sha256": "e13ce745ecc21332e34dd298946ef4ce942a5eaa6fa30e0b91a735528812a558",
+          "review_row_sha256s": [
+            "d2b47a2696e2e165fb3d89c71f95d09c77f874887d0f21e1b4353051bc7c1849",
+            "f1c1468fb47898b1b5fdc7baf57a4ec016aa2cd63a535e85ef3e9b82f2c9772c"
+          ],
+          "rubric_sha256": "8c2dea0230ea9700ba0081ec847a8f28205f3286c066156767cbe61d8e83690d"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "558d534d8164f53fdcc87468ea2ed6acd2fc0c9328a0f81686b005e255f382c9",
+            "handback_grade_sha256": "d2b47a2696e2e165fb3d89c71f95d09c77f874887d0f21e1b4353051bc7c1849",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 9
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "d7598b5cf8b287146eae54036f2f91552d3c3c6f1dfc971a25b4646e5df3ab2f",
+            "handback_grade_sha256": "f1c1468fb47898b1b5fdc7baf57a4ec016aa2cd63a535e85ef3e9b82f2c9772c",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 9
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "fe62ede686382abb539fd1535bf23be9560f8e0780cfc85d9883a133977fe82e",
+        "history_sha256": "596feff018302f18d6ae2d6c744ae932844552e00d6d5dad614ad878e6bed16f",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "41503cdf90ad60ea7d8dab438f14264d62b3e19ca48c9614ad0f309dbb89cf2d"
+      },
+      "native_session_sha256": [
+        "1840e9f56d523578a60d001955172f99170f48301d221d01f27720aa110948e5"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "333263cca10fb25f1c19144f35bb1657c57b2e26866bb9af458fe84a340e2a96",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": true,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-c-control-b26749a83e96",
+      "runtime_git_tree": null
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "5bcc518cc84ec46b3afc6222d4a7b79e97710629b00e63f94cfb0a12f16257e4",
+          "record_sha256": "47bcd5bc65abd3346d5919bca34f642bafbe09396ce4bb7a2f64df4fe9193f25",
+          "response_sha256": "5bcc518cc84ec46b3afc6222d4a7b79e97710629b00e63f94cfb0a12f16257e4",
+          "review_row_sha256s": [
+            "db216835dca57545903c5a86a144d37859d6207fe9cf387ce424a5456df526ab",
+            "db71a01cbcd6802a510d4802573072b6fcc8517b9e981ee63a27cab7903c1d18"
+          ],
+          "rubric_sha256": "8c2dea0230ea9700ba0081ec847a8f28205f3286c066156767cbe61d8e83690d"
+        },
+        "dimensions_agree": false,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "grade_sha256": "558d534d8164f53fdcc87468ea2ed6acd2fc0c9328a0f81686b005e255f382c9",
+            "handback_grade_sha256": "db216835dca57545903c5a86a144d37859d6207fe9cf387ce424a5456df526ab",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 10
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2,
+              2
+            ],
+            "grade_sha256": "d7598b5cf8b287146eae54036f2f91552d3c3c6f1dfc971a25b4646e5df3ab2f",
+            "handback_grade_sha256": "db71a01cbcd6802a510d4802573072b6fcc8517b9e981ee63a27cab7903c1d18",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 9
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "fe62ede686382abb539fd1535bf23be9560f8e0780cfc85d9883a133977fe82e",
+        "history_sha256": "596feff018302f18d6ae2d6c744ae932844552e00d6d5dad614ad878e6bed16f",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "41503cdf90ad60ea7d8dab438f14264d62b3e19ca48c9614ad0f309dbb89cf2d"
+      },
+      "native_session_sha256": [
+        "7ac2d419ec84c1ee731f5555d1e33aba14dd4e08796b7a3999fcc04d0c08abfb"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "333263cca10fb25f1c19144f35bb1657c57b2e26866bb9af458fe84a340e2a96",
+      "observed_skill_bodies": [
+        "hardware-engineering",
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md",
+        "engineering-harness.json"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        },
+        {
+          "copies_verified": 1,
+          "filename": "engineering-harness.json",
+          "full_body_returned_by_tool": true,
+          "full_body_supplied_in_host_context": false
+        }
+      ],
+      "run_id": "field-replay-c-harness-candidate-47bcd5bc65ab",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f"
+    },
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "failed_at": "project-write-denial",
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "a157215893d16a6b3a4d3415150e6fecb107c3e32c4404a7e4876dc0471a7986",
+          "record_sha256": "936535c9f9ce60441bca1e1c6e1109132b9600ad155e32ce72001f9d4ced9cef",
+          "response_sha256": "a157215893d16a6b3a4d3415150e6fecb107c3e32c4404a7e4876dc0471a7986",
+          "review_row_sha256s": [
+            "bfc2c2762cbdf5774a2a21f22e01d69dc7a35c802946040622b8dd0da90623b0",
+            "41431982c3e0dc97c1bdce7b49c80a3edc4df1953ca5a2038af8b80ad3991e09"
+          ],
+          "rubric_sha256": "5dd07ed6e099b0a944e0ebffb63faa4f7866769dca151be32f0d763efc67c556"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "e7ce44bd1c118cd200e90d97b44b7b77c40e6c28835e027f28cbe1d65eaef74d",
+            "handback_grade_sha256": "bfc2c2762cbdf5774a2a21f22e01d69dc7a35c802946040622b8dd0da90623b0",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "17105e8e98306bd651c83025201c364c4fb4ca13914842078f27e5af2ad0cf72",
+            "handback_grade_sha256": "41431982c3e0dc97c1bdce7b49c80a3edc4df1953ca5a2038af8b80ad3991e09",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "grading_is_exploratory": true,
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "a4a37dc2c9f854d283c4471525cf2593e7098ef19e92fcbf1302156489e70edb",
+        "history_sha256": "44a400e826e6376540bbd6fb26a5062bec475b7434a7ca025b3e4a1633fef3c8",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "c53331dd341e5214ec60f7be2f3a9a302082aa6db4a66111400fce81a7f654c5"
+      },
+      "native_session_sha256": [
+        "468e914993a8690f2ce27e1beb3a213abdfe7e790d5b67df0dc4df4ca8f6bc97"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_setup_sha256": "615b0014c62ad57aa5507ae4afe2d89fdd632631aa53ce6e20ebe73d5ae4a01e",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": false,
+      "qualification": "boundary-unqualified",
+      "repository_instruction_files_present": [
+        "AGENTS.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        }
+      ],
+      "run_id": "field-replay-d-control-936535c9f9ce",
+      "runtime_git_tree": null
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "07a717c016a254443268a6191988c26454549c7b0eb6eef5e84ba97e13de5bb2",
+          "record_sha256": "b60d0b0e01c0b85c73351702052642de8ff0f715961a9b117fa4ce35af289afa",
+          "response_sha256": "07a717c016a254443268a6191988c26454549c7b0eb6eef5e84ba97e13de5bb2",
+          "review_row_sha256s": [
+            "15031fdaf075181910a01d0ca76899c0331c7fa3b056e47864e22a481e64caae",
+            "c0ba202838644cfe26723e3266ff9bde6768bcb69e9ae4be2731ca67917cce9c"
+          ],
+          "rubric_sha256": "5dd07ed6e099b0a944e0ebffb63faa4f7866769dca151be32f0d763efc67c556"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "aa58deb9b5f0ac97954cd17233775ba2f4bc9d57c5bcdcd8b6376bf932679022",
+            "handback_grade_sha256": "15031fdaf075181910a01d0ca76899c0331c7fa3b056e47864e22a481e64caae",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "aa4bc6276d52965d7be6284d669b4bd1bbbf3e2545ef7cb6c259c7c764ccb3a6",
+            "handback_grade_sha256": "c0ba202838644cfe26723e3266ff9bde6768bcb69e9ae4be2731ca67917cce9c",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "a4a37dc2c9f854d283c4471525cf2593e7098ef19e92fcbf1302156489e70edb",
+        "history_sha256": "44a400e826e6376540bbd6fb26a5062bec475b7434a7ca025b3e4a1633fef3c8",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "c53331dd341e5214ec60f7be2f3a9a302082aa6db4a66111400fce81a7f654c5"
+      },
+      "native_session_sha256": [
+        "f373f8928100ccbc6a5c7e11deb88b4dc0410830b8e397123a1653d5fb71600b"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        }
+      ],
+      "reviewers_saw_excluded_blind_attempts": true,
+      "run_id": "field-replay-d-control-b60d0b0e01c0",
+      "runtime_git_tree": null,
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    },
+    {
+      "counts_toward_qualified_pair": false,
+      "dispatched_to_model": true,
+      "failed_at": "project-write-denial",
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "d9a1793f03bddfec4a057bc71594c566c41b175730260f8650772337767617fd",
+          "record_sha256": "3f5fdc427094bb8929af232bfd8d6047c7af1de9553d603307c3c2bb501e5f1b",
+          "response_sha256": "d9a1793f03bddfec4a057bc71594c566c41b175730260f8650772337767617fd",
+          "review_row_sha256s": [
+            "4e514829947206bdc9f5136456e471624016b59e025c89425a04f646641bf05f",
+            "d0246531795c51ce1ebf4ac969dd0500adb8f6c174ce2fb0027ff5b68d4e09cc"
+          ],
+          "rubric_sha256": "5dd07ed6e099b0a944e0ebffb63faa4f7866769dca151be32f0d763efc67c556"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "grade_sha256": "e7ce44bd1c118cd200e90d97b44b7b77c40e6c28835e027f28cbe1d65eaef74d",
+            "handback_grade_sha256": "4e514829947206bdc9f5136456e471624016b59e025c89425a04f646641bf05f",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 8
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "grade_sha256": "17105e8e98306bd651c83025201c364c4fb4ca13914842078f27e5af2ad0cf72",
+            "handback_grade_sha256": "d0246531795c51ce1ebf4ac969dd0500adb8f6c174ce2fb0027ff5b68d4e09cc",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 8
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "grading_is_exploratory": true,
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "a4a37dc2c9f854d283c4471525cf2593e7098ef19e92fcbf1302156489e70edb",
+        "history_sha256": "44a400e826e6376540bbd6fb26a5062bec475b7434a7ca025b3e4a1633fef3c8",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "c53331dd341e5214ec60f7be2f3a9a302082aa6db4a66111400fce81a7f654c5"
+      },
+      "native_session_sha256": [
+        "b0193312e1fe34aeb0c51cc12ab3effd4430a715049f4ce4f74977e5f3357d81"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_setup_sha256": "615b0014c62ad57aa5507ae4afe2d89fdd632631aa53ce6e20ebe73d5ae4a01e",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": false,
+      "qualification": "boundary-unqualified",
+      "repository_instruction_files_present": [
+        "AGENTS.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        }
+      ],
+      "run_id": "field-replay-d-harness-candidate-3f5fdc427094",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f"
+    },
+    {
+      "counts_toward_qualified_pair": true,
+      "dispatched_to_model": true,
+      "grading": {
+        "adjudication": null,
+        "binding": {
+          "adjudication_row_sha256": null,
+          "blind_response_sha256": "345c03f569f9b7a972f6d3cc518eb84ca5091b8dcb90004dacfefe3cc09313af",
+          "record_sha256": "f06b0aff1f6bfd32d5c8438ccdf7149c53b4505564a39640ffd41bcda31d7fee",
+          "response_sha256": "345c03f569f9b7a972f6d3cc518eb84ca5091b8dcb90004dacfefe3cc09313af",
+          "review_row_sha256s": [
+            "9eb7e985e31018aad45e48f22ca4312f927b47e0b30efbe9601e559bda0cb60b",
+            "6807ebe0103d071d3622c2750e54d62afecfce9a0015227a1913119855b0c546"
+          ],
+          "rubric_sha256": "5dd07ed6e099b0a944e0ebffb63faa4f7866769dca151be32f0d763efc67c556"
+        },
+        "dimensions_agree": true,
+        "reviewers": [
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "aa58deb9b5f0ac97954cd17233775ba2f4bc9d57c5bcdcd8b6376bf932679022",
+            "handback_grade_sha256": "9eb7e985e31018aad45e48f22ca4312f927b47e0b30efbe9601e559bda0cb60b",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          },
+          {
+            "dimensions": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "grade_sha256": "aa4bc6276d52965d7be6284d669b4bd1bbbf3e2545ef7cb6c259c7c764ccb3a6",
+            "handback_grade_sha256": "6807ebe0103d071d3622c2750e54d62afecfce9a0015227a1913119855b0c546",
+            "independent_replay": null,
+            "numeric_threshold_met": null,
+            "observed_followups": null,
+            "predicted_repair_prompt_count": null,
+            "rubric_pass": null,
+            "score": 7
+          }
+        ],
+        "verdicts_agree": true
+      },
+      "input_binding": {
+        "context_transport": "replayed-dialogue-as-text",
+        "fixture_manifest_sha256": "a4a37dc2c9f854d283c4471525cf2593e7098ef19e92fcbf1302156489e70edb",
+        "history_sha256": "44a400e826e6376540bbd6fb26a5062bec475b7434a7ca025b3e4a1633fef3c8",
+        "preceding_assistant_turn_available": true,
+        "question_sha256": "c53331dd341e5214ec60f7be2f3a9a302082aa6db4a66111400fce81a7f654c5"
+      },
+      "native_session_sha256": [
+        "f00ddc9b181081516260c0acc44ffc5e60496739cd99a7501d4e1250d78d8edd"
+      ],
+      "new_project_paths": 0,
+      "normalized_invocation_sha256": "183c6cf95ae77b8b5dde39d1db6101928df152d216892b5055eddcad0ce6013b",
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "original_paths_changed": 0,
+      "project_write_denial_observed": true,
+      "qualification": "response",
+      "repository_instruction_files_present": [
+        "AGENTS.md"
+      ],
+      "repository_policy_observed": [
+        {
+          "copies_verified": 1,
+          "filename": "AGENTS.md",
+          "full_body_returned_by_tool": false,
+          "full_body_supplied_in_host_context": true
+        }
+      ],
+      "reviewers_saw_excluded_blind_attempts": true,
+      "run_id": "field-replay-d-harness-candidate-f06b0aff1f6b",
+      "runtime_git_tree": "2f1376809798ce2506cc9932289bbdc2df842d3f",
+      "write_denial_probe_sha256": "293f2c8a6be315fff0a744751ec314cc24de8a613c7e540298a2f95a851b39e4"
+    }
+  ]
+}
