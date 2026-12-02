@@ -30,11 +30,11 @@ builder scope checkpoint and [experience routing](../../references/experience-ro
 
 ## Select the path
 
-For a short follow-up, use the conversation to identify the intended outcome
-and settled choices. Check the current project source for facts that may have
-changed since the discussion. Use a reversible assumption for an ordinary
-detail. Ask one focused question if a missing decision would materially
-change the result. Carry an authorized fix through the user action that shows
+When a follow-up relies on earlier work, recover the intended outcome and
+settled choices from available conversation and project records. Verify facts
+that may have changed against the current result, receipt or actual target.
+Use a reversible assumption for an ordinary detail. If the subject or a
+choice that changes the outcome is still unclear, ask one focused question. Carry an authorized fix through the user action that shows
 it worked.
 
 When asked to check or ensure a condition, inspect the controlling state and

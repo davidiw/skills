@@ -16,8 +16,10 @@ boundaries distinguish own/borrow/transfer, and for reusable evidence distinguis
 immutable evidence identity from mutable labels; reuse accepted
 profile/owner evidence and read exact catalog entries only for unresolved meanings.
 
-When a handoff says an operation was started, inspect the target for its
-observed effect before repeating it or declaring the change complete.
+When resuming work, use the handoff to locate the intended target and prior
+decisions. Reconcile its last claimed effect and next step with the current
+owner on that target. Reuse completed work; follow an accepted command through
+to observed state before repeating it or declaring the change complete.
 
 For a behavioral change, state the observable promise and relevant failure
 conditions before implementation, independently of the proposed mechanism.
