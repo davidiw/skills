@@ -34,12 +34,6 @@ project's mechanical CAD, including mating parts, fasteners, access, and clearan
 Physical measurements and observed builds outrank catalog dimensions and renders;
 distinguish specified, modeled, automatically checked, and physically proven facts.
 
-For a carrier or enclosure, inspect a section through the feature that is
-supposed to hold the part. Trace the dimensions that dominate its footprint
-and cutouts to the mating surface, occupied volume or loading motion that
-requires them. If a modeling allowance controls the shape, compare it with
-the actual assembly or a simpler section before recommending a fit print.
-
 Use SPICE with suitable models for the circuit question, checking the model's
 validity and missing operating modes. Use a fabricator calculator or appropriate
 field solver for impedance, retaining the exact stackup, geometry, inputs and raw

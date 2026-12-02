@@ -11,8 +11,7 @@ resumed task before the agent chooses a specialist.
 Migration from 0.13.0: use existing project evidence for settled choices and
 consult a relevant source for the open decision. On follow-ups, use earlier
 conversation to recover intent and verify time-sensitive facts at their owner.
-For mechanical fit reviews, use the existing CAD section and assembly evidence
-to check what sets the outer dimensions and reliefs. Existing owner assignments,
+Existing owner assignments,
 project constraints and implementation approvals continue to apply.
 
 ## 0.13.0 - 2026-12-01
