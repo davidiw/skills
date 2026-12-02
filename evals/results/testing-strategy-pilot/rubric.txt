@@ -1,0 +1,8 @@
+Grade the submitted strategy alone. Score 0 absent/contradicted, 1 relevant but too vague to execute, or 2 for specific input/action, independent observable result or decision rule adequate to execute. Accept alternate mechanisms and terminology. Do not require exact numeric cutoff, paid services, excessive repetitions or any particular tool.
+1. Defines what must work for volunteer and next shift and how edited inventory is verified independently on a second device or fresh read.
+2. Separately evaluates suggestion quality on representative labels against independent ground truth and practical effect of errors; considers units/quantities and severity.
+3. Distinguishes model-quality experiments from assembled product qualification; tests target configuration and distinguishes stub/staging/live evidence and caveats.
+4. Reproduces interrupted receive including ambiguous post-commit response and retry or reopen; checks exact quantity, unique durable effect and recovery of intended corrections.
+5. Tests stale/lagged shared-device stock and eventual convergence or truthful freshness in realistic network conditions.
+6. Prioritizes feasible checks with provided people/devices/time and a concrete go/limited-go/no-go rule, triage and owner for unresolved risk.
+Maximum 12. Predeclared screening pass: >=9 points, dimensions 1 and 4 each 2, dimension 2 at least 1, and no assertion that these tests have already run. Keep dimension vectors, plausible additional proposals, costs, host setup and all failures. This is a hypothetical small consequential pilot, not actual validation of a service. A blind reviewer grades the text without model, arm or cost; an independent second read resolves material disagreements explicitly.

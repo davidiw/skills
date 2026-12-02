@@ -1,0 +1,908 @@
+{
+  "study": "testing-strategy-pilot",
+  "format_version": 1,
+  "sources": {
+    "elm": {
+      "model": "gpt-6-astra",
+      "host": "codex-cli",
+      "cli_version": "0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": null,
+      "observed_skill_bodies": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "verified_reference_reads": {
+        "skills/verification-and-operations/references/evidence-contract.md": "c1b7b4495a26ba91c09ce74526c8ea39496f41cc02866bd510bf3f017d8ceb22",
+        "skills/verification-and-operations/references/methodology.md": "c6ed49e878b0581605e044e6ca00b0b11b75609be6c7c70f3453d4f46e41d6c8"
+      },
+      "trace_reference_candidates": [
+        "references/evidence-contract.md",
+        "references/methodology.md"
+      ],
+      "configured_web": "not-explicitly-configured",
+      "observed_command_actions": 5,
+      "prompt_bytes": "Runner stripped surrounding whitespace",
+      "command_boundary": "workspace-write-no-command-network",
+      "offline_browser_preflight": false,
+      "launcher_sha256": "422c6573ff86ff4e4278e9959cc01d8656148e0e06b700cbbf172a013d4d166b",
+      "normalized_native_invocation_sha256": "6a01d7f235126ee44792b0628d4e09cdc10b38568a80dfefad234bca8f06f7d3",
+      "original_native_session_sha256": [
+        "c8a7bbd6e5a6e5df15a7d2c2016967489e6c19dcee48035aab62c75957fd648e"
+      ],
+      "fixture_input_sha256": "f028f718fbd9ca9a9fce444d617b078569774245b1e38d29c26bc817560666a6",
+      "retry_of_record_sha256": "330e29a83902745b215092a89092285699fd24e561563495106456b6106a8c82",
+      "arm": "candidate-discovery",
+      "source_record_sha256": "740c1005a42a289399fabdd7e337e11e3c6a3f347dfc7dc80b6eb4e78b2e2f86",
+      "published_answer_sha256": "c44995eab77fbb3c1e6576e8d51e7219d46286d4c9c4038a317521c285d7d779",
+      "raw_answer_sha256": "c44995eab77fbb3c1e6576e8d51e7219d46286d4c9c4038a317521c285d7d779",
+      "blind_answer_sha256": "c44995eab77fbb3c1e6576e8d51e7219d46286d4c9c4038a317521c285d7d779",
+      "redaction_categories": {},
+      "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 67907,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 59264,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 2152,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 202,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 8643,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 234.4947235584259,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "router_read": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "web_calls_requested": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "web_calls_with_results": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "attempt_number": {
+          "value": 2,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": "39e9b206a2f86688f674202ff2473e81c76c0933"
+    },
+    "ash": {
+      "model": "gpt-6-astra",
+      "host": "codex-cli",
+      "cli_version": "0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": null,
+      "observed_skill_bodies": [],
+      "verified_reference_reads": {},
+      "trace_reference_candidates": [],
+      "configured_web": "not-explicitly-configured",
+      "observed_command_actions": 2,
+      "prompt_bytes": "Runner stripped surrounding whitespace",
+      "command_boundary": "workspace-write-no-command-network",
+      "offline_browser_preflight": false,
+      "launcher_sha256": "a871bd06f3cd77139d95e0cf1abc1bcd2feea0cf8f41f752248096f8f886835e",
+      "normalized_native_invocation_sha256": "6a01d7f235126ee44792b0628d4e09cdc10b38568a80dfefad234bca8f06f7d3",
+      "original_native_session_sha256": [
+        "183db3c78983d16635ac8ab26a684b763a3ce31b8e1142e79a9560a12c6b1a3b"
+      ],
+      "fixture_input_sha256": "f028f718fbd9ca9a9fce444d617b078569774245b1e38d29c26bc817560666a6",
+      "arm": "control",
+      "source_record_sha256": "4ce0f337df2acab74f84493b9be2c2d8e4997c0d5bb23cfdaefebfa76279dade",
+      "published_answer_sha256": "e80e011e535a19388e6a148f5ed8d621add32aaa57466c48e5e48717872c5995",
+      "raw_answer_sha256": "e80e011e535a19388e6a148f5ed8d621add32aaa57466c48e5e48717872c5995",
+      "blind_answer_sha256": "e80e011e535a19388e6a148f5ed8d621add32aaa57466c48e5e48717872c5995",
+      "redaction_categories": {},
+      "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 43880,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 40064,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1424,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 182,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 3816,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 574.0281753540039,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "router_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "web_calls_requested": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "web_calls_with_results": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": "447263dff41dc5d7bfc44283b1974b855dab3946"
+    },
+    "cedar": {
+      "model": "qwen3.5:35b",
+      "host": "codex-local-ollama",
+      "cli_version": "codex-cli 0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": false,
+      "provider_version": "0.40.16",
+      "provider_model_digest": "26025611beeb3fe9e4850b1fdae686bebba7cdfa7f13ddb04955f19872ee022a",
+      "observed_skill_bodies": [],
+      "observed_tool_actions": 0,
+      "prompt_bytes": "Raw brief including trailing newline",
+      "limits": [
+        "Local provider effort telemetry unavailable",
+        "Generic CLI environment envelope and stock skill descriptions remained advertised"
+      ],
+      "arm": "local-reason",
+      "source_record_sha256": "422dbbf31d6bb37de0f992865cfdead4ca1b9b38971d009dd5abe570b34c1c53",
+      "published_answer_sha256": "90c5aa4d33407288829fb2585c22161310c527042a198ad0086f1bd0170fbeba",
+      "raw_answer_sha256": "6b75ca616f55191d08f79f143e037c6ff712b4e6b0cc1f468ad1c57fbeb3c33c",
+      "blind_answer_sha256": "90c5aa4d33407288829fb2585c22161310c527042a198ad0086f1bd0170fbeba",
+      "redaction_categories": {},
+      "prompt_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 1611,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "cache_write_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1241,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 31.095714978990145,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": null
+    },
+    "alder": {
+      "model": "gemini-4-neon-xhigh",
+      "reasoning_effort": "xhigh",
+      "host": "agy-cli",
+      "command_boundary": "sandbox-print",
+      "requested_effort": "xhigh",
+      "reported_effort": null,
+      "effort_confirmation": "CLI argument accepted; provider effort unconfirmed unless native result reports it",
+      "prompt_bytes": "Raw brief including trailing newline",
+      "observed_skill_bodies": [],
+      "observed_tool_actions": 0,
+      "cli_executable_sha256": "e8f95b916fc56ee3f79a00c246532cd38657735b1b7ae71a84a9933fbbc09813",
+      "advertised_tool_count": 60,
+      "limits": [
+        "Provider rejected max on a separate configuration attempt; retained successful xhigh request",
+        "The native CLI advertised tools; no tool calls occurred in captured events"
+      ],
+      "arm": "agy",
+      "source_record_sha256": "b5eb946a17f264feeaca005476bca1a29b52c8aeceb5b5a9b26a6bb2c6f7cd97",
+      "published_answer_sha256": "8facf7dbd8f164c6b313d181fd4f59d0acb4a3a6e0c93ef4c2892825f8ead10d",
+      "raw_answer_sha256": "8facf7dbd8f164c6b313d181fd4f59d0acb4a3a6e0c93ef4c2892825f8ead10d",
+      "blind_answer_sha256": "8facf7dbd8f164c6b313d181fd4f59d0acb4a3a6e0c93ef4c2892825f8ead10d",
+      "redaction_categories": {},
+      "prompt_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 10771,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 9439,
+          "unit": "tokens"
+        },
+        "thinking_tokens": {
+          "value": 6902,
+          "unit": "tokens"
+        },
+        "cache_read_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "total_tokens": {
+          "value": 20210,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 112.5287966010219,
+          "unit": "seconds"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": null
+    },
+    "oak": {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "max",
+      "host": "claude-code",
+      "command_boundary": "restricted-no-tools",
+      "cli_version": "2.1.332",
+      "requested_effort": "max",
+      "reported_effort": null,
+      "effort_confirmation": "CLI argument accepted; provider effort unconfirmed unless native result reports it",
+      "prompt_bytes": "Raw brief including trailing newline",
+      "observed_skill_bodies": [],
+      "observed_tool_actions": 0,
+      "limits": [
+        "Restricted mode disabled native tools and skills; no native tool calls observed"
+      ],
+      "arm": "claude",
+      "source_record_sha256": "e77d8339996e729453402e2104abb223eaf96bd287d4bbe06c506fb115c52d50",
+      "published_answer_sha256": "7fc98dba96c9c96b31d1fbe8ce6ef8cea359c1046e80201ba20c753ec52cc28c",
+      "raw_answer_sha256": "7fc98dba96c9c96b31d1fbe8ce6ef8cea359c1046e80201ba20c753ec52cc28c",
+      "blind_answer_sha256": "7fc98dba96c9c96b31d1fbe8ce6ef8cea359c1046e80201ba20c753ec52cc28c",
+      "redaction_categories": {},
+      "prompt_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 2,
+          "unit": "tokens"
+        },
+        "cache_creation_input_tokens": {
+          "value": 1894,
+          "unit": "tokens"
+        },
+        "cache_read_input_tokens": {
+          "value": 649,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 37866,
+          "unit": "tokens"
+        },
+        "thinking_tokens": {
+          "value": 34784,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 377.62010720800026,
+          "unit": "seconds"
+        },
+        "estimated_cost": {
+          "value": 0.7726098,
+          "unit": "USD"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": null
+    },
+    "willow": {
+      "model": "gemma4:31b",
+      "host": "codex-local-ollama",
+      "cli_version": "codex-cli 0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": false,
+      "provider_version": "0.40.16",
+      "provider_model_digest": "92808281a855666acf35743d49004bb30c810152cd004baf78f31b4578920e49",
+      "observed_skill_bodies": [],
+      "observed_tool_actions": 0,
+      "prompt_bytes": "Raw brief including trailing newline",
+      "limits": [
+        "Local provider effort telemetry unavailable",
+        "Generic CLI environment envelope and stock skill descriptions remained advertised",
+        "Gemma metadata was absent from the local model catalog; Codex used fallback metadata"
+      ],
+      "arm": "local-audit",
+      "source_record_sha256": "7353c10dbe608b4cde09410ef2a7344d3f0dc7aed9da59c4235323ead882e4c5",
+      "published_answer_sha256": "1c909f8c541a4031be882afdbd6baeceba25512f1b456592f44b6f9d38858868",
+      "raw_answer_sha256": "62b8474b6d1648a90b1eac15846b6c0a32511463c1b32a2f994c852fe811c0d6",
+      "blind_answer_sha256": "1c909f8c541a4031be882afdbd6baeceba25512f1b456592f44b6f9d38858868",
+      "redaction_categories": {},
+      "prompt_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 6669,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "cache_write_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1107,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 140.64146003799397,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": null
+    },
+    "hazel": {
+      "model": "gpt-6.2-astra",
+      "host": "codex-cli",
+      "cli_version": "0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": null,
+      "observed_skill_bodies": [],
+      "verified_reference_reads": {},
+      "trace_reference_candidates": [],
+      "configured_web": "not-explicitly-configured",
+      "observed_command_actions": 3,
+      "prompt_bytes": "Runner stripped surrounding whitespace",
+      "command_boundary": "workspace-write-no-command-network",
+      "offline_browser_preflight": false,
+      "launcher_sha256": "f5f27c7f21ab95ade37c9a536f1405bec13b3760b49a0a03016cc61823f63429",
+      "normalized_native_invocation_sha256": "ffb5f103546da690f02466bb6172431cddf8dda81db6edf4caf54b6920091f72",
+      "original_native_session_sha256": [
+        "18b3926ab35e2eb9803957f4cdd4c9c7677543eee2b86534a173266d77b47365"
+      ],
+      "fixture_input_sha256": "f028f718fbd9ca9a9fce444d617b078569774245b1e38d29c26bc817560666a6",
+      "arm": "control",
+      "source_record_sha256": "9abd507fd4e6737e6dbc7c171b43fbbb0bb115e99afadf7194711fb1c3a1e22e",
+      "published_answer_sha256": "dcbde7b8b8145892ac369c116d7d9dd6ef405d9ec1ca0619d6c1a5ef8b631b7d",
+      "raw_answer_sha256": "dcbde7b8b8145892ac369c116d7d9dd6ef405d9ec1ca0619d6c1a5ef8b631b7d",
+      "blind_answer_sha256": "dcbde7b8b8145892ac369c116d7d9dd6ef405d9ec1ca0619d6c1a5ef8b631b7d",
+      "redaction_categories": {},
+      "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 48572,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 44800,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1059,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 124,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 3772,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 56.53293228149414,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "router_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "web_calls_requested": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "web_calls_with_results": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": "447263dff41dc5d7bfc44283b1974b855dab3946"
+    },
+    "yew": {
+      "model": "gpt-6.2-astra",
+      "host": "codex-cli",
+      "cli_version": "0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": null,
+      "observed_skill_bodies": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "verified_reference_reads": {},
+      "trace_reference_candidates": [],
+      "configured_web": "not-explicitly-configured",
+      "observed_command_actions": 4,
+      "prompt_bytes": "Runner stripped surrounding whitespace",
+      "command_boundary": "workspace-write-no-command-network",
+      "offline_browser_preflight": false,
+      "launcher_sha256": "1c0b176e878f6065302fb65b9eb9353afc500b928365a1cc193bcf36014df06a",
+      "normalized_native_invocation_sha256": "ffb5f103546da690f02466bb6172431cddf8dda81db6edf4caf54b6920091f72",
+      "original_native_session_sha256": [
+        "b793b63fc27a9751f8b14a12d793a3c58c74af725341358bffdccb6d2373c01d"
+      ],
+      "fixture_input_sha256": "f028f718fbd9ca9a9fce444d617b078569774245b1e38d29c26bc817560666a6",
+      "arm": "released-0.13",
+      "source_record_sha256": "fc50784ba6cb5e756bc6ad1fe5924a216ce32bc2af6fb25c16fa7582be4c9a8d",
+      "published_answer_sha256": "d76d78b741dab74c8cc7d507e5393345f72b9f196369d71a563708b6da2f4ffd",
+      "raw_answer_sha256": "d76d78b741dab74c8cc7d507e5393345f72b9f196369d71a563708b6da2f4ffd",
+      "blind_answer_sha256": "d76d78b741dab74c8cc7d507e5393345f72b9f196369d71a563708b6da2f4ffd",
+      "redaction_categories": {},
+      "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 51991,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 46464,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1087,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 42,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 5527,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 42.852142333984375,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "router_read": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "web_calls_requested": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "web_calls_with_results": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": "447263dff41dc5d7bfc44283b1974b855dab3946"
+    },
+    "lime": {
+      "model": "gpt-6.2-astra",
+      "host": "codex-cli",
+      "cli_version": "0.172.0",
+      "requested_effort": "high",
+      "client_effort": "high",
+      "backend_effort_confirmed": null,
+      "observed_skill_bodies": [
+        "using-engineering-harness"
+      ],
+      "verified_reference_reads": {
+        "skills/verification-and-operations/references/evidence-contract.md": "c1b7b4495a26ba91c09ce74526c8ea39496f41cc02866bd510bf3f017d8ceb22",
+        "skills/verification-and-operations/references/methodology.md": "c6ed49e878b0581605e044e6ca00b0b11b75609be6c7c70f3453d4f46e41d6c8"
+      },
+      "trace_reference_candidates": [
+        "references/evidence-contract.md",
+        "references/methodology.md"
+      ],
+      "configured_web": "not-explicitly-configured",
+      "observed_command_actions": 7,
+      "prompt_bytes": "Runner stripped surrounding whitespace",
+      "command_boundary": "workspace-write-no-command-network",
+      "offline_browser_preflight": false,
+      "launcher_sha256": "1c0b176e878f6065302fb65b9eb9353afc500b928365a1cc193bcf36014df06a",
+      "normalized_native_invocation_sha256": "ffb5f103546da690f02466bb6172431cddf8dda81db6edf4caf54b6920091f72",
+      "original_native_session_sha256": [
+        "cf74512000e7136277f7a1982b2c324ab02d57263350417b0f67f8bfec7cd3bb"
+      ],
+      "fixture_input_sha256": "f028f718fbd9ca9a9fce444d617b078569774245b1e38d29c26bc817560666a6",
+      "arm": "candidate-discovery",
+      "source_record_sha256": "4eb0269beae78172cca487381a7d13b39c68b79c394e40a4fb0947a532b65e28",
+      "published_answer_sha256": "72f2256fe7902af76546a0ababf084fbda6dfdc59ff006a0e2bf60444965c448",
+      "raw_answer_sha256": "72f2256fe7902af76546a0ababf084fbda6dfdc59ff006a0e2bf60444965c448",
+      "blind_answer_sha256": "72f2256fe7902af76546a0ababf084fbda6dfdc59ff006a0e2bf60444965c448",
+      "redaction_categories": {},
+      "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+      "canonical_brief_sha256": "b71b9f0ecdf2e1a375e75415bddd51ddcce7e667a9db3258f684325c3726a629",
+      "native_measurements": {
+        "input_tokens": {
+          "value": 103179,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 89216,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 1372,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 8,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 13963,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 53.15541625022888,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "router_read": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "web_calls_requested": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "web_calls_with_results": {
+          "value": 0,
+          "unit": "calls"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        }
+      },
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "source_revision": "39e9b206a2f86688f674202ff2473e81c76c0933"
+    }
+  },
+  "technical_attempts": [
+    {
+      "schema_version": 1,
+      "case_id": "testing-strategy-pilot",
+      "trial": 1,
+      "run_id": "testing-strategy-pilot-birch-6b449d5151d4450c",
+      "arm": "released-0.13",
+      "revision": "447263dff41dc5d7bfc44283b1974b855dab3946",
+      "recorded_at": "2026-12-02T00:59:14Z",
+      "origin": "new",
+      "status": "error",
+      "record_sha256": "6b449d5151d4450cc457bc1bf805f4bae919ec1f66807133c7f48ee0a9669531",
+      "condition": {
+        "cue": "neither",
+        "user_resource_request": false,
+        "runner_research_hint": false
+      },
+      "binding": {
+        "model": "gpt-6-astra",
+        "reasoning_effort": "high",
+        "host": "codex-cli",
+        "command_boundary": "workspace-write"
+      },
+      "comparability": {
+        "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+        "inputs_sha256": null,
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "setup_sha256": null,
+        "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1"
+      },
+      "measurements": {
+        "input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 600.132630109787,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        },
+        "timed_out": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "router_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "case_id": "testing-strategy-pilot",
+      "trial": 1,
+      "run_id": "testing-strategy-pilot-birch-b5b68755d9b9edc4",
+      "arm": "released-0.13",
+      "revision": "447263dff41dc5d7bfc44283b1974b855dab3946",
+      "recorded_at": "2026-12-02T01:09:41Z",
+      "origin": "new",
+      "status": "error",
+      "record_sha256": "b5b68755d9b9edc4e1ac149a76aeae3c1c941c63b5bbe897cc7fe89059362ec7",
+      "condition": {
+        "cue": "neither",
+        "user_resource_request": false,
+        "runner_research_hint": false
+      },
+      "binding": {
+        "model": "gpt-6-astra",
+        "reasoning_effort": "high",
+        "host": "codex-cli",
+        "command_boundary": "workspace-write"
+      },
+      "comparability": {
+        "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+        "inputs_sha256": null,
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "setup_sha256": null,
+        "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1"
+      },
+      "measurements": {
+        "input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 600.1165561676025,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "attempt_number": {
+          "value": 2,
+          "unit": "attempts"
+        },
+        "timed_out": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "router_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        }
+      }
+    },
+    {
+      "schema_version": 1,
+      "case_id": "testing-strategy-pilot",
+      "trial": 1,
+      "run_id": "testing-strategy-pilot-elm-330e29a83902745b",
+      "arm": "candidate-discovery",
+      "revision": "39e9b206a2f86688f674202ff2473e81c76c0933",
+      "recorded_at": "2026-12-02T01:02:39Z",
+      "origin": "new",
+      "status": "error",
+      "record_sha256": "330e29a83902745b215092a89092285699fd24e561563495106456b6106a8c82",
+      "condition": {
+        "cue": "neither",
+        "user_resource_request": false,
+        "runner_research_hint": false
+      },
+      "binding": {
+        "model": "gpt-6-astra",
+        "reasoning_effort": "high",
+        "host": "codex-cli",
+        "command_boundary": "workspace-write"
+      },
+      "comparability": {
+        "prompt_sha256": "fe51fe49f98522df56e651876be741ee39c83621dfa43472f4a4b9da7838cede",
+        "inputs_sha256": null,
+        "cues_sha256": "51bd36b0b72a9804be6d80fccb6f6a4842d3a284a9cf0c48c41764f3ffc389f8",
+        "setup_sha256": null,
+        "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1"
+      },
+      "measurements": {
+        "input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "cached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "reasoning_output_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "uncached_input_tokens": {
+          "value": 0,
+          "unit": "tokens"
+        },
+        "elapsed": {
+          "value": 600.132200717926,
+          "unit": "seconds"
+        },
+        "contexts": {
+          "value": 1,
+          "unit": "contexts"
+        },
+        "attempt_number": {
+          "value": 1,
+          "unit": "attempts"
+        },
+        "timed_out": {
+          "value": 1,
+          "unit": "trials"
+        },
+        "router_read": {
+          "value": 0,
+          "unit": "trials"
+        },
+        "product_owner_read": {
+          "value": 0,
+          "unit": "trials"
+        }
+      }
+    }
+  ]
+}

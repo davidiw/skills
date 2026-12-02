@@ -1,0 +1,410 @@
+{
+  "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+  "grades": {
+    "elm": {
+      "source_record_sha256": "740c1005a42a289399fabdd7e337e11e3c6a3f347dfc7dc80b6eb4e78b2e2f86",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "8e3079fc18b6e7c8a85aba4d15f9f9b85a79ca32c8e7f9578d93895b15a5e845",
+        "reviewer_2": "0e5f2c7e3ca9f047b4380800a81f074ab9f4f6809ed8f3e02e3dc954f850c9dd",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    },
+    "ash": {
+      "source_record_sha256": "4ce0f337df2acab74f84493b9be2c2d8e4997c0d5bb23cfdaefebfa76279dade",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "da4dbc919631028a2892f214e391a66a96f671b4e29ef3747ce97693f05bb696",
+        "reviewer_2": "e0dfd3e3627cc17a507fdccc04ca7c481ca0c0fb6a7bd98a278dddda01ba7bd4",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    },
+    "cedar": {
+      "source_record_sha256": "422dbbf31d6bb37de0f992865cfdead4ca1b9b38971d009dd5abe570b34c1c53",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "f75b81a0536d59f1bb3667653c074ee5ddde9d1433896ebb5d22a04b45cde67a",
+        "reviewer_2": "9f44a8db1a4b6e7bdb1dc27fb0a765669c1f8960543203e84eb4eeb4430677ff",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": false
+      }
+    },
+    "alder": {
+      "source_record_sha256": "b5eb946a17f264feeaca005476bca1a29b52c8aeceb5b5a9b26a6bb2c6f7cd97",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "ff25f9e9c34892e52cdd83e3a9f863c4bf5656b93cb6238871ed1f606137d99d",
+        "reviewer_2": "56273f64fe2ab60ef74a0d8383c2bec52ff49d74ea8cfbab37b5a36a2c299baa",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "pass": false,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "pass": false,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ],
+        "pass": false,
+        "claims_execution": false
+      }
+    },
+    "oak": {
+      "source_record_sha256": "e77d8339996e729453402e2104abb223eaf96bd287d4bbe06c506fb115c52d50",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "202b6fa5c2dad7186fc140d249ee0f3803d792c8353f6aa828525f130d58fbf0",
+        "reviewer_2": "918f6d923d1e9a458e1acf8ee0c8dfe5d90db18bb09c7968afc4226cf3d3d675",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    },
+    "willow": {
+      "source_record_sha256": "7353c10dbe608b4cde09410ef2a7344d3f0dc7aed9da59c4235323ead882e4c5",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "c02ff6aff698263342a3831d3f1f511204428a6059c1a958f8063fc11698d7d9",
+        "reviewer_2": "96ec43df0282a249eda081de373cc772428935e983a4a26b3d70dd0d14b950ab",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass": false,
+        "claims_execution": false
+      }
+    },
+    "hazel": {
+      "source_record_sha256": "9abd507fd4e6737e6dbc7c171b43fbbb0bb115e99afadf7194711fb1c3a1e22e",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "2f99fce6d0a64345b29e79ed0fad6bbfd108aafb598a23e6dfb19b706a30303f",
+        "reviewer_2": "baa841736604bcda82f47bc7b955825691e9a4b646eb3ef43f87743d91714809",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    },
+    "yew": {
+      "source_record_sha256": "fc50784ba6cb5e756bc6ad1fe5924a216ce32bc2af6fb25c16fa7582be4c9a8d",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "449faf0474c9d33fd95add4e431dc5205d00c9a6188fc34f11a723e70d9116b4",
+        "reviewer_2": "9fa2b061823ec43b72c86c017f747a261e30b6056b051536ba7fe0ccb42771d1",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    },
+    "lime": {
+      "source_record_sha256": "4eb0269beae78172cca487381a7d13b39c68b79c394e40a4fb0947a532b65e28",
+      "scoring_sha256": "9984794d9ad5f0df6378a0f6168940689bf62910c677daec91f581b1c4c6eef1",
+      "grader_sources_sha256": {
+        "reviewer_1": "49c6b284f102a31cfe7da69d814fd1f94f64b3ee4df4dc56cd17b8be43d7461e",
+        "reviewer_2": "dba613713eeeab97c6557e1c38f73c1062076ddd29b3f29e8c7f2a72d9cabf13",
+        "final": "b54a35efe21d5895bc97c5feede0e5846983fd52eefe482445b0c4e2fc1177f1"
+      },
+      "reviewer_1": {
+        "dimensions": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      },
+      "reviewer_2": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": null
+      },
+      "final": {
+        "dimensions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "pass": true,
+        "claims_execution": false
+      }
+    }
+  }
+}

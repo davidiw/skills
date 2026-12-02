@@ -6,6 +6,10 @@ scoring contract. The [field-work comparison](../field-work-comparison/README.md
 and [0.5.0 engineering campaign](../0.5.0-natural/README.md) cover implementation
 and operational outcomes.
 
+The [testing-strategy pilot](../testing-strategy-pilot/README.md) uses the same
+ledger for a different question. Its published sample answers, blind grades and
+native effort records cover Claude, agy, local-reason, local-audit and two Codex model generations.
+
 ## First comparison
 
 The study used two naturally phrased briefs from one project, a short product
