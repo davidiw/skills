@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.0 - unreleased
+
+Product and engineering proposals now investigate a material technical unknown
+before selecting an approach or asking the user to settle it. Product proposals
+connect the first useful slice to the broader decision it is meant to test.
+
+Migration from 0.13.0: use existing project evidence for settled choices and
+consult a relevant source for the open decision. Existing owner assignments,
+project constraints and implementation approvals continue to apply.
+
 ## 0.13.0 - 2026-12-01
 
 For requests to ensure a condition, check the controlling state and its

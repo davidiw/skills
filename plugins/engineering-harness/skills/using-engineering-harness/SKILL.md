@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Route engineering changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
+description: "Shape product and engineering proposals. Route changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -13,7 +13,15 @@ Harness owns the engineering workflow; use other skills only for a distinct
 utility or an explicit user/repository requirement, not a second overlapping
 workflow. Their tools do not choose scope, owners or review gates.
 For requests limited to planning or critique, inspect and propose without
-changing production. If implementing a proposal would change a protected
+changing production. When a proposal hinges on an unfamiliar capability or a
+missing technical fact, investigate it before choosing a build path or handing
+the question to the user. Start with the project’s evidence. Where it falls
+short, inspect an available primary source, maintained implementation or
+representative example. Say what it establishes, what you would reuse or build,
+and what observation would validate that choice. A settled approach with
+adequate evidence can proceed directly.
+
+If implementing a proposal would change a protected
 boundary, name the independent review it would trigger and why. To build or
 redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
