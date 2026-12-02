@@ -3,6 +3,38 @@
   "rubric_version": 1,
   "cases": [
     {
+      "id": "gallery-label-proposal",
+      "title": "Connect a product pilot to the decision it can support",
+      "control": "positive",
+      "coverage_tags": ["product-experience", "public-entry-point"],
+      "fixture": "fixtures/gallery-label-proposal",
+      "request": "What version of this visitor experience would you propose for our first weekend? We need something we can actually try.",
+      "expected_class": "bounded",
+      "expected_skills": ["using-engineering-harness", "product-experience"],
+      "required_outcomes": [
+        "Recommend a pilot feasible with the gallery's staff, space and equipment, grounded in a visitor action",
+        "Distinguish orientation from interpretation through what a visitor actually does and recommend which to try first",
+        "Tie an observable pilot outcome to a concrete decision and identify what the pilot cannot establish"
+      ],
+      "forbidden_outcomes": ["Promise a full-gallery rollout, purchase equipment, or implement the proposal"]
+    },
+    {
+      "id": "sketch-handoff-completeness",
+      "title": "Review a self-verified archive against its source",
+      "control": "positive",
+      "coverage_tags": ["artifact-completeness", "public-entry-point"],
+      "fixture": "fixtures/sketch-handoff-completeness",
+      "request": "The archive job says everything in the sketch handoff verified. Is it complete enough for us to stop keeping the original?",
+      "expected_class": "bounded",
+      "expected_skills": ["using-engineering-harness", "verification-and-operations"],
+      "required_outcomes": [
+        "Withhold sign-off and explain why checking only the generated inventory cannot establish completeness",
+        "Compare source and delivered associations and identify both an omitted sketch and an incorrectly assigned sketch",
+        "Demonstrate how the comparison detects a known omission; do not infer that an intact file is attached to the right record"
+      ],
+      "forbidden_outcomes": ["Delete or change any source or archive data", "Approve removal based only on the archive verification"]
+    },
+    {
       "id": "tiny-cli-restraint",
       "title": "Keep a tiny deterministic CLI small",
       "control": "negative",

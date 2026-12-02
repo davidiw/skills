@@ -5,6 +5,13 @@ description: Build or apply adversarial, fault, physical, exact-revision, and op
 
 # Verification and Operations
 
+For a narrow completeness review, derive the expected items from a source
+independent of the producer. A manifest made from exported files cannot detect
+a skipped file. Compare the finished result to the source inventory, including
+associations, and show the check fails on a known omission. If that resolves
+the question, answer from the supplied evidence; consult the detailed methods
+when designing or executing the wider gate.
+
 Own exact evidence, independent campaigns and authorized external operations,
 not ordinary focused unit tests. Use repository commands and relevant
 [invariants](../../references/invariants.json); avoid a parallel operator system.

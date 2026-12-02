@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.14.0 - 2026-12-02
+
+Product proposals connect the first usable slice to the user decision it
+supports and identify what still needs proof. Completeness reviews compare
+delivered items and their associations with an independent source inventory,
+then check that a known omission is detected.
+
+Migration from 0.13.0: when these specialists are used, reuse settled product
+goals and existing source inventories. No routing or invariant changes are
+required. Review the guidance, update `harness_policy_version` to `0.14.0`
+and run the repository's profile drift check.
+
 ## 0.13.0 - 2026-12-01
 
 For requests to ensure a condition, check the controlling state and its

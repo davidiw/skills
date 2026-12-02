@@ -13,18 +13,18 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.13.0** checks that requested work changed the intended state and
-verifies the current target when resuming from a handoff. It adds field cases
-for AI summary grounding, backup verification, and other work that crosses
-sessions, tools, or runtime boundaries.
+Stable **0.14.0** helps product teams design a pilot around the decision its
+results will inform. Completeness reviews compare delivered items and their
+associations with an independent inventory and check that a known omission is
+detected.
 See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.13.0** stable release:
+Install the immutable **0.14.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.13.0
+codex plugin marketplace add davidiw/skills --ref v0.14.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
