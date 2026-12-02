@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Resume engineering work, compare results from earlier work, and shape product and engineering proposals. Route changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
+description: "Route engineering changes, debugging, architecture, and code review. Coordinate independent reviews of corrections before integration. Route security and privacy reviews of changes or whole releases. Resume earlier work, compare results and evaluate product or engineering proposals. Route product flows, interfaces and brand identity, PCB/mechanical CAD, hardware qualification and manufacturing handoffs, shared testing and evidence policy, adoption and hardening. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -18,8 +18,9 @@ use project evidence first. If it doesn't settle the choice, check how a
 maintained tool or published method handles a representative input. Explain
 what to reuse, build or defer and what would change that recommendation.
 
-If implementing a proposal would change a protected
-boundary, name the independent review it would trigger and why. To build or
+For each protected boundary the proposal changes, name the review an
+implementation would need and why. A change to authorization and a change
+to what sensitive data is collected can occur in the same design. To build or
 redesign a product experience, follow the
 builder scope checkpoint and [experience routing](../../references/experience-routing.md).
 
@@ -52,7 +53,8 @@ when the request also authorizes that action.
   and records it here. For release or launch review, explicit independence, or
   another required independent gate, the initial agent coordinates the
   [handoff](../../references/assurance-handoff.md) before reading the reviewer
-  body. Send neutral evidence to a fresh reviewer assigned the requested gate.
+  body. For a correction, hand off the prior receipt and the current snapshot;
+  return the reviewer's evidence and confidence for each remaining finding.
   If delegation is disabled or unavailable, record self-review and leave the
   independent gate pending. Ordinary source reviews select their lens directly.
   Select the primary requested lens: [security](../security-assurance/SKILL.md),
