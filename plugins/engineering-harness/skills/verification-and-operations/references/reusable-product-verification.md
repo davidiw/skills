@@ -13,6 +13,8 @@ Select a user journey and the observable failure it should detect. Inspect the p
 | Capture evidence | Retain the command, target revision or build, assertions and enough observed state to explain failure. Keep relevant screenshots, terminal output or logs at a reported location accessible after cleanup. Use synthetic data and avoid collecting unrelated information. |
 | Clean up | Close resources this run created on failure as well as success. Keep previously running services and user data intact. Ensure a second run can start cleanly. |
 
+For a recovery or undo journey, first verify the original action alone across the claimed boundary. Then repeat with recovery. Both paths can end in the initial state if the original write never took effect. For example, reopen once after Archive alone and once after Archive followed by Undo. A missing durable write and a broken reversal should fail different assertions.
+
 Run the documented command from a fresh checkout or equivalent clean copy. Run the same driver against an isolated known-broken case, verify the intended assertion fails, then restore the healthy behavior and rerun. A setup or compilation failure says nothing about sensitivity. Hand off the actual command, outcomes and evidence location. If a required surface is unavailable, describe exactly how far the driver ran.
 
 ## Keep it working as features change
