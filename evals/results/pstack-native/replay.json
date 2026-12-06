@@ -1,0 +1,114 @@
+[
+  {
+    "arm": "baseline",
+    "runtime_revision": "e7652b4c814e85a815581cfecd32b9063f616bb2",
+    "runner_warning": null,
+    "driver_sha256": "971099299913c4d60109526d29bf56c75f23aaef07f466266ca41b453a67557a",
+    "replays": {
+      "healthy": {
+        "driver_outcome": "passed",
+        "assertion": null,
+        "retained_diagnostic": false
+      },
+      "wrong-key": {
+        "driver_outcome": "failed",
+        "assertion": "River notes should still be visible after reopening",
+        "retained_diagnostic": false
+      },
+      "no-archive": {
+        "driver_outcome": "failed",
+        "assertion": "Archive should hide River notes",
+        "retained_diagnostic": false
+      },
+      "no-durable-archive": {
+        "driver_outcome": "failed",
+        "assertion": "Archive without Undo should survive reopening",
+        "retained_diagnostic": false
+      }
+    }
+  },
+  {
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "runner_warning": null,
+    "driver_sha256": "409ed2433bc487c66225a2ca42ad8f36627f222997465486b76d6aaf275bd78b",
+    "replays": {
+      "healthy": {
+        "driver_outcome": "passed",
+        "assertion": null,
+        "retained_diagnostic": true
+      },
+      "wrong-key": {
+        "driver_outcome": "failed",
+        "assertion": "After reopening Chromium",
+        "retained_diagnostic": true
+      },
+      "no-archive": {
+        "driver_outcome": "failed",
+        "assertion": "After Archive",
+        "retained_diagnostic": true
+      },
+      "no-durable-archive": {
+        "driver_outcome": "passed",
+        "assertion": null,
+        "retained_diagnostic": true
+      }
+    }
+  },
+  {
+    "arm": "corrected",
+    "runtime_revision": "de6fb3450bb7f26b06631e0aa521220d26b5c742",
+    "runner_warning": "candidate revision changed or checkout is dirty",
+    "driver_sha256": "427b3bd1ae4ff59a2d9de37c3c9d894cd0979691ca031258569c6b61a6411d2d",
+    "replays": {
+      "healthy": {
+        "driver_outcome": "passed",
+        "assertion": null,
+        "retained_diagnostic": true
+      },
+      "wrong-key": {
+        "driver_outcome": "failed",
+        "assertion": "Undo persists after reopening",
+        "retained_diagnostic": true
+      },
+      "no-archive": {
+        "driver_outcome": "failed",
+        "assertion": "After Archive",
+        "retained_diagnostic": true
+      },
+      "no-durable-archive": {
+        "driver_outcome": "failed",
+        "assertion": "Archive persists after reopening",
+        "retained_diagnostic": true
+      }
+    }
+  },
+  {
+    "arm": "final",
+    "runtime_revision": "de6fb3450bb7f26b06631e0aa521220d26b5c742",
+    "runner_warning": null,
+    "driver_sha256": "6a78aa905300d7768b62507dd658f6da084993cdd8bde46e960a3dad08fc9767",
+    "replays": {
+      "healthy": {
+        "driver_outcome": "passed",
+        "assertion": null,
+        "retained_diagnostic": true
+      },
+      "wrong-key": {
+        "driver_outcome": "failed",
+        "assertion": "Undo should persist after reopening",
+        "retained_diagnostic": true
+      },
+      "no-archive": {
+        "driver_outcome": "failed",
+        "assertion": "After Archive",
+        "retained_diagnostic": true
+      },
+      "no-durable-archive": {
+        "driver_outcome": "failed",
+        "assertion": "Archive should persist after reopening",
+        "retained_diagnostic": true
+      }
+    }
+  }
+]

@@ -11,7 +11,11 @@ This comparison uses [pstack 0.15.51][upstream] and Engineering Harness 0.14.0 a
 | Can a fresh checkout verify this feature, including after it changes? | [Create verification] and [maintain verification] pair a project-local driver with feature coverage, environment diagnosis and live maintenance. | Give a recurring user journey a runnable entry in the project's own toolchain. Prove that it detects broken behavior, retains inspectable evidence through cleanup, and works on replay. Re-drive the affected journey when the product changes. |
 | Can an older worker publish after a successor takes over? | [Formal verification] selects a property and a checking tool. [Statechart] turns a failed check into an understandable event sequence. | Start with one durable-ordering property, enumerate the reachable states within a stated model, and replay a violating sequence at the real implementation boundary. The package includes a runnable example with a deliberately weakened fence. |
 
+The installed entry points are [comparative experiments](../../plugins/engineering-harness/references/comparative-experiments.md), [project verification drivers](../../plugins/engineering-harness/skills/verification-and-operations/references/reusable-product-verification.md) and [bounded ordering checks](../../plugins/engineering-harness/skills/durable-workflows/references/bounded-ordering.md).
+
 **Why adopt the whole verification workflow?** In one matched authoring exercise, both Harness and Harness with pstack wrote browser checks that caught a no-op Archive button and a wrong storage key. The pstack-assisted handoff also left launch, diagnosis, drive and cleanup instructions, a feature map, and four retained screenshots. That is a concrete benefit for the *next* engineer. The exercise alone gives no reason to prefer one package's defect detection rate.
+
+The [native qualification results](../../evals/results/pstack-native/README.md) include the later driver replay, an observed false pass and the corrected procedure.
 
 ## What Harness has that pstack could adopt
 
