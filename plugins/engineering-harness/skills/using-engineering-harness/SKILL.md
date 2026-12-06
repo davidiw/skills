@@ -1,6 +1,6 @@
 ---
 name: using-engineering-harness
-description: "Route engineering changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Keep routine fixes minimal."
+description: "Route engineering changes, debugging, architecture, code review, PCB/mechanical CAD design, hardware qualification and manufacturing handoffs, and shared testing and evidence policy. Create, evolve, or review product flows, interfaces, and brand identities. Adopt repositories, harden recurring friction, and coordinate security and privacy reviews. Compare runnable designs, optimize a measured target, build a reusable product check, or model-check a durable race. Keep routine fixes minimal."
 ---
 
 # Using Engineering Harness
@@ -25,6 +25,13 @@ evidence of the requested effect. If the existing evidence satisfies the
 requested condition and its acceptance criteria, report it and finish. If they disagree, follow the discrepancy through the authorized path.
 A request to investigate or recommend authorizes a finding; apply a remedy
 when the request also authorizes that action.
+
+For an open design choice that needs runnable alternatives, or sustained
+optimization against a target, use [comparative experiments](../../references/comparative-experiments.md).
+For a reusable project verification driver, use [driver authoring and maintenance](../verification-and-operations/references/reusable-product-verification.md).
+For an explicit request to model-check durable event orderings, use
+[durable workflows](../durable-workflows/SKILL.md). An investigation can run
+disposable experiments while leaving production unchanged.
 
 - **Minimal change:** local and reversible inside one accepted owner/contract,
   with settled experience intent and without changed sensitive semantics, shared

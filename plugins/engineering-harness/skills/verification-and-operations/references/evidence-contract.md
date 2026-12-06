@@ -48,6 +48,8 @@ hardware can detect regressions but does not establish device release limits.
 
 ## Repeatable product check
 
+For an ongoing project driver or a maintenance handoff, use [driver authoring and maintenance](reusable-product-verification.md).
+
 Start from a known state with the existing driver. Take the action through the
 normal entry point and assert the result using the surface that exposes the
 promise. For example, query an accessible control by its rendered role and

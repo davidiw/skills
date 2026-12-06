@@ -86,6 +86,16 @@ classification activates only the relevant invariants and specialist guidance.
 Minimal work stays on the repository's normal focused path; consequential work
 adds only the contracts and evidence its execution path requires.
 
+The 0.15.0 candidate also handles requests such as these:
+
+- “Let me try both layouts with the same unfinished workout before we choose.”
+- “Bring offline search under 100 ms on a full history while preserving the results.”
+- “Give the next developer a command that verifies Archive, Undo and reopen.”
+- “Could a stalled worker still publish after its replacement takes over? Show me the sequence.”
+
+The [comparison with pstack](docs/reviews/pstack.md) traces these methods to their
+sources and compares each package's coverage.
+
 ### Harden
 
 Use when incidents, recurring fixes, competing owners, or repeated coordination
