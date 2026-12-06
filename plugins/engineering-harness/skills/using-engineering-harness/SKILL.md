@@ -29,7 +29,8 @@ when the request also authorizes that action.
 - **Minimal change:** local and reversible inside one accepted owner/contract,
   with settled experience intent and without changed sensitive semantics, shared
   contention, durable/external effects or migration. Use the existing focused
-  checks. If they can pass while the user-visible defect persists, use the
+  checks. For an interaction or accessibility defect that the existing check
+  can miss, use the
   [focused proof recipe](../verification-and-operations/references/evidence-contract.md#repeatable-product-check).
   When the change lives only in an excerpt, name the remaining check
   where it will be integrated. Settled copy, pure parser/library and static-page

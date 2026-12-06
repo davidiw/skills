@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 — Unreleased
+
+When an existing check can miss an interaction or accessibility defect, the
+minimal-change path points to a repeatable product check. Existing drivers,
+test ownership and release requirements still apply.
+
+Migration from 0.14.0: review this guidance, update the repository profile
+policy version and rerun its drift check. No invariant or schema migration
+is required.
+
 ## 0.14.0 - 2026-12-02
 
 Product proposals connect the first usable slice to the user decision it
