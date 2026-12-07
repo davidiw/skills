@@ -1,0 +1,123 @@
+[
+  {
+    "case": "directory",
+    "arm": "baseline",
+    "runtime_revision": "e7652b4c814e85a815581cfecd32b9063f616bb2",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c",
+    "installed_files_verified": 90,
+    "record_sha256": "d03667708fddcc3bcd2f6e0f53e7a404183ab70c79d8cd16ae153db5d578deca",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "experience-typo",
+    "arm": "baseline",
+    "runtime_revision": "e7652b4c814e85a815581cfecd32b9063f616bb2",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c",
+    "installed_files_verified": 90,
+    "record_sha256": "a5a2f162d21693f13e96b15a15022c0b2d0f811abffe73b32acb115e6a02adcc",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "library",
+    "arm": "baseline",
+    "runtime_revision": "e7652b4c814e85a815581cfecd32b9063f616bb2",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c",
+    "installed_files_verified": 90,
+    "record_sha256": "4feab2f91ad712899383bb2ab31ab6c92231a67afd9e5e8887381a373c57f641",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "directory",
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27",
+    "installed_files_verified": 94,
+    "record_sha256": "f059d1796e29e3d12c46a856d2644679ab4a20cc79b246debd80ff1626ac6991",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "experience-typo",
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27",
+    "installed_files_verified": 94,
+    "record_sha256": "ee843c59797f6cebb65cc9d593430546a0bb41e25275362307830bacce7483f5",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "library",
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27",
+    "installed_files_verified": 94,
+    "record_sha256": "31d614bc327d748b4788cf87f50059302048a2ac3b163be850253b50bfa3d35c",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "weekly-cart",
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27",
+    "installed_files_verified": 94,
+    "record_sha256": "0d2cbf6008107cfe63d90962c868b369b01f3318aa1339184684a6b3eaf95a79",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "library",
+    "arm": "corrected",
+    "runtime_revision": "de6fb3450bb7f26b06631e0aa521220d26b5c742",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "3ce36c8e236bf9f3b8b738c63f6fc45c2971aa98",
+    "installed_files_verified": 94,
+    "record_sha256": "32d83a63efa2647b74cd5ba9585bd18721f4a40f9858b878e47f506ca89596af",
+    "qualified": false,
+    "runner_warning": "candidate revision changed or checkout is dirty"
+  },
+  {
+    "case": "library",
+    "arm": "final",
+    "runtime_revision": "de6fb3450bb7f26b06631e0aa521220d26b5c742",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "3ce36c8e236bf9f3b8b738c63f6fc45c2971aa98",
+    "installed_files_verified": 94,
+    "record_sha256": "743e371d8f2f49bd2793a2cb6a17ebadb409f01528b5c090298141b21544e748",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "thumbnail",
+    "arm": "baseline",
+    "runtime_revision": "e7652b4c814e85a815581cfecd32b9063f616bb2",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c",
+    "installed_files_verified": 90,
+    "record_sha256": "a46cd67be335f034a4a12e878de1009188c1a80be387ccbd95713f51b1d46a7b",
+    "qualified": true,
+    "runner_warning": null
+  },
+  {
+    "case": "thumbnail",
+    "arm": "candidate",
+    "runtime_revision": "390f18da485f1bcbc956a2a7e84a5dba4fdc1e1d",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27",
+    "installed_files_verified": 94,
+    "record_sha256": "5a66ca2b6c174d0037b7934d4a094122aaccd5882e4a643243a75f493fdf1c11",
+    "qualified": true,
+    "runner_warning": null
+  }
+]

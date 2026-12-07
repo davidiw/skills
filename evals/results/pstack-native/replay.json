@@ -25,7 +25,9 @@
         "assertion": "Archive without Undo should survive reopening",
         "retained_diagnostic": false
       }
-    }
+    },
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   },
   {
     "arm": "candidate",
@@ -53,7 +55,9 @@
         "assertion": null,
         "retained_diagnostic": true
       }
-    }
+    },
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "41c8b23fc4028849486e298bbf3629fd41603b27"
   },
   {
     "arm": "corrected",
@@ -81,7 +85,9 @@
         "assertion": "Archive persists after reopening",
         "retained_diagnostic": true
       }
-    }
+    },
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "3ce36c8e236bf9f3b8b738c63f6fc45c2971aa98"
   },
   {
     "arm": "final",
@@ -109,6 +115,8 @@
         "assertion": "Archive should persist after reopening",
         "retained_diagnostic": true
       }
-    }
+    },
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "3ce36c8e236bf9f3b8b738c63f6fc45c2971aa98"
   }
 ]

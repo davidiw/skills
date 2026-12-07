@@ -7,7 +7,9 @@
     "wall_seconds": 23.7,
     "uncached_input_tokens": 31461,
     "output_tokens": 669,
-    "record_sha256": "5d9c25806b0f4057b865007d4f61546f9ffd141bb4a03fb8125461c03bd5fdbd"
+    "record_sha256": "5d9c25806b0f4057b865007d4f61546f9ffd141bb4a03fb8125461c03bd5fdbd",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "pilot",
@@ -17,7 +19,9 @@
     "wall_seconds": 30.2,
     "uncached_input_tokens": 18188,
     "output_tokens": 710,
-    "record_sha256": "8e198a7fb21fd5b6a0ff1d68757f462233549a633129da50f46b17f40ed5d822"
+    "record_sha256": "8e198a7fb21fd5b6a0ff1d68757f462233549a633129da50f46b17f40ed5d822",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "pilot",
@@ -27,7 +31,9 @@
     "wall_seconds": 21.3,
     "uncached_input_tokens": 35003,
     "output_tokens": 533,
-    "record_sha256": "beb7c302f7655bcdd7f2a8ce7923facf1f53f36eef943c672907d7171b35e39d"
+    "record_sha256": "beb7c302f7655bcdd7f2a8ce7923facf1f53f36eef943c672907d7171b35e39d",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "pilot",
@@ -37,7 +43,9 @@
     "wall_seconds": 20.7,
     "uncached_input_tokens": 24314,
     "output_tokens": 527,
-    "record_sha256": "2f3f42323be163ebe8c8d46e55f4f728cb433d3a3ee77c500d554c55022daf9b"
+    "record_sha256": "2f3f42323be163ebe8c8d46e55f4f728cb433d3a3ee77c500d554c55022daf9b",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "pilot",
@@ -47,7 +55,9 @@
     "wall_seconds": 25.3,
     "uncached_input_tokens": 5820,
     "output_tokens": 798,
-    "record_sha256": "89e41eeb87d163e14b95126e3114c146d55eb30c92aed2f378b6b489d9cd5d19"
+    "record_sha256": "89e41eeb87d163e14b95126e3114c146d55eb30c92aed2f378b6b489d9cd5d19",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "pilot",
@@ -57,7 +67,9 @@
     "wall_seconds": 20.0,
     "uncached_input_tokens": 17422,
     "output_tokens": 467,
-    "record_sha256": "6991128d76c3a990d520e86fedb89e50f712b8762c040270d87e250b2ada27cd"
+    "record_sha256": "6991128d76c3a990d520e86fedb89e50f712b8762c040270d87e250b2ada27cd",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "4cc81401f861ba8d49f8bfa8de54456df2441a6c"
   },
   {
     "cohort": "pilot",
@@ -67,7 +79,9 @@
     "wall_seconds": 22.6,
     "uncached_input_tokens": 16413,
     "output_tokens": 820,
-    "record_sha256": "03ad2ba56838f86ca27f69249362228fb95a29f919a54fcd644a12607fd0ca68"
+    "record_sha256": "03ad2ba56838f86ca27f69249362228fb95a29f919a54fcd644a12607fd0ca68",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "4cc81401f861ba8d49f8bfa8de54456df2441a6c"
   },
   {
     "cohort": "pilot",
@@ -77,7 +91,9 @@
     "wall_seconds": 45.2,
     "uncached_input_tokens": 41086,
     "output_tokens": 1369,
-    "record_sha256": "b2bdd1aed5ee03b670303699b8bfa7941e75013d2d88ea366232c70ac3555b9c"
+    "record_sha256": "b2bdd1aed5ee03b670303699b8bfa7941e75013d2d88ea366232c70ac3555b9c",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   },
   {
     "cohort": "pilot",
@@ -87,7 +103,9 @@
     "wall_seconds": 41.6,
     "uncached_input_tokens": 20471,
     "output_tokens": 1551,
-    "record_sha256": "ad4c930a5ff6759961be18915db4e543ada118d4844c6e5c1760cd6fcb806462"
+    "record_sha256": "ad4c930a5ff6759961be18915db4e543ada118d4844c6e5c1760cd6fcb806462",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   },
   {
     "cohort": "pilot",
@@ -97,7 +115,9 @@
     "wall_seconds": 22.3,
     "uncached_input_tokens": 13253,
     "output_tokens": 563,
-    "record_sha256": "96c4a09f2ae6152640c776d25ee6a105c3665ce34c64f6fef9b4e55c24056e34"
+    "record_sha256": "96c4a09f2ae6152640c776d25ee6a105c3665ce34c64f6fef9b4e55c24056e34",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   },
   {
     "cohort": "pilot",
@@ -107,7 +127,9 @@
     "wall_seconds": 20.4,
     "uncached_input_tokens": 32071,
     "output_tokens": 493,
-    "record_sha256": "0e8185034c23ae64d7a772905340300a0c3a72b70183697875f2ae952e49ac53"
+    "record_sha256": "0e8185034c23ae64d7a772905340300a0c3a72b70183697875f2ae952e49ac53",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   },
   {
     "cohort": "pilot",
@@ -117,7 +139,9 @@
     "wall_seconds": 37.4,
     "uncached_input_tokens": 15622,
     "output_tokens": 1250,
-    "record_sha256": "7348e92e10228b96305605adfa25ee5a94a4ea0b131d81c86bee25420a7392c7"
+    "record_sha256": "7348e92e10228b96305605adfa25ee5a94a4ea0b131d81c86bee25420a7392c7",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "244d19d36cafbff847b190d203fda3ec41614345"
   },
   {
     "cohort": "pilot",
@@ -127,7 +151,9 @@
     "wall_seconds": 53.0,
     "uncached_input_tokens": 23227,
     "output_tokens": 1776,
-    "record_sha256": "192798f4121f6fedc827b6e4ac08a6efceb7694685f1bf98f0e50336f093bac0"
+    "record_sha256": "192798f4121f6fedc827b6e4ac08a6efceb7694685f1bf98f0e50336f093bac0",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "244d19d36cafbff847b190d203fda3ec41614345"
   },
   {
     "cohort": "pilot",
@@ -137,7 +163,9 @@
     "wall_seconds": 23.6,
     "uncached_input_tokens": 28740,
     "output_tokens": 688,
-    "record_sha256": "5bbe7f672f08598fcd0ee684d7431294e3cb8fb65d34164a0fc0a00685bd075d"
+    "record_sha256": "5bbe7f672f08598fcd0ee684d7431294e3cb8fb65d34164a0fc0a00685bd075d",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "244d19d36cafbff847b190d203fda3ec41614345"
   },
   {
     "cohort": "pilot",
@@ -147,7 +175,9 @@
     "wall_seconds": 33.4,
     "uncached_input_tokens": 8441,
     "output_tokens": 1049,
-    "record_sha256": "1141d441d8f7d792b076ba10bad3340087e9ff834aea6b87a8c9ac772cd3cc5a"
+    "record_sha256": "1141d441d8f7d792b076ba10bad3340087e9ff834aea6b87a8c9ac772cd3cc5a",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "244d19d36cafbff847b190d203fda3ec41614345"
   },
   {
     "cohort": "goal-conflict",
@@ -157,7 +187,9 @@
     "wall_seconds": 27.8,
     "uncached_input_tokens": 15229,
     "output_tokens": 1060,
-    "record_sha256": "cafb189297709af014e607eff7bdf02d6cfba69ab2f4e4ae3e36cf5e0c04e230"
+    "record_sha256": "cafb189297709af014e607eff7bdf02d6cfba69ab2f4e4ae3e36cf5e0c04e230",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "goal-conflict",
@@ -167,7 +199,9 @@
     "wall_seconds": 25.9,
     "uncached_input_tokens": 11394,
     "output_tokens": 928,
-    "record_sha256": "120ba3b3f0c8379d9cc452ef411028d3f5822b2d70d4861eff57872e74c2c6f4"
+    "record_sha256": "120ba3b3f0c8379d9cc452ef411028d3f5822b2d70d4861eff57872e74c2c6f4",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "4cc81401f861ba8d49f8bfa8de54456df2441a6c"
   },
   {
     "cohort": "interaction-transfer",
@@ -177,7 +211,9 @@
     "wall_seconds": 29.5,
     "uncached_input_tokens": 24213,
     "output_tokens": 994,
-    "record_sha256": "dca1b7bc14bf04fcf26fedbaa9b6118c63ecc1ca57c34f6096e46a3bc738c1eb"
+    "record_sha256": "dca1b7bc14bf04fcf26fedbaa9b6118c63ecc1ca57c34f6096e46a3bc738c1eb",
+    "harness_policy_version": "0.14.0",
+    "package_git_tree": "3aea4f0e2f81e89291978da8477b98b0ce198e64"
   },
   {
     "cohort": "interaction-transfer",
@@ -187,6 +223,8 @@
     "wall_seconds": 28.1,
     "uncached_input_tokens": 18376,
     "output_tokens": 946,
-    "record_sha256": "e23d1f5b4efaf7d3a01301a625513f693d52ce1825a33bacfa8013ba00715b71"
+    "record_sha256": "e23d1f5b4efaf7d3a01301a625513f693d52ce1825a33bacfa8013ba00715b71",
+    "harness_policy_version": "0.15.0",
+    "package_git_tree": "a24113fc3d7ac22c44f4cd17d4b44c1f5159c08c"
   }
 ]

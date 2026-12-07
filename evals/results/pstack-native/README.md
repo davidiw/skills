@@ -10,6 +10,8 @@ Ten qualified natural-prompt runs used the installed Engineering Harness, one mo
 | Optimize the weekly cart | No paired run. | Measured 63,360 catalog-row visits at baseline, 1,056 for a repeated-lookup cache and 401 for a single-pass index. Stopped below the 800 target. Replaying the original and final drivers reproduced 63,360 and 401 with the expected first price, missing values and item order. The workload uses hashable product IDs. |
 | Hand off Archive, Undo and reopen | Produced a runnable browser check. | Both native trials produced a runnable check with diagnostic evidence retained after browser cleanup. Fresh-copy replay below distinguished their coverage. |
 
+The [per-run records](observations.json) identify the policy version, package tree and original record digest for every trial, including the excluded run. The installed file digests matched the tracked runtime at each named revision.
+
 ## Browser handoff replay
 
 Each generated command ran on separate copies of the healthy page and each single-defect variant. We inspected where each failure occurred. The earlier Harness and revised native driver both caught all three defects.
