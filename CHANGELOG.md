@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.15.0 — Unreleased
+## 0.15.0 - 2026-12-06
 
 When an existing check can miss an interaction or accessibility defect, the
 minimal-change path points to a repeatable product check. Existing drivers,
