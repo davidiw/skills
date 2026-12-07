@@ -27,6 +27,7 @@ generated views, examples, or tests.
 | Repository-local execution and publication rules | `AGENTS.md` | Agent sessions in this repository |
 | Public workflow | `plugins/engineering-harness/skills/using-engineering-harness/SKILL.md` | README examples and plugin prompts |
 | Internal classes, scope-expansion approval, and specialist routing | `plugins/engineering-harness/references/change-classification.md` | Router skill and eval expectations |
+| Runnable comparison and measured iteration method | `plugins/engineering-harness/references/comparative-experiments.md` | Public router and the product or architecture owner of the decision |
 | Invariant statement, activation condition, timing, default rung, and single owner skill | `plugins/engineering-harness/references/invariants.json` | Generated invariant Markdown, profiles, skills, and validators |
 | Enforcement timing and rung semantics | `plugins/engineering-harness/references/enforcement-ladder.md` | Invariant assignments, profiles, and validators |
 | Capability vocabulary and capability-to-invariant activation | `plugins/engineering-harness/references/capability-activation.json` | Profiles, schema, discovery, and validators |

@@ -29,6 +29,7 @@ Reviewed on 2026-09-04.
 | [Magnus Hedemark agent-skills](https://github.com/magnus919/agent-skills) | `de968dfdfb5ac92336a4915dad4bb56a27fe0207` | MIT | Observable quality scenarios, distributed failure semantics, consumer contracts, and compatibility analysis | The full specialist routing graph or breadth as evidence of equal maturity |
 | [Tech Leads Club agent-skills](https://github.com/tech-leads-club/agent-skills) | `fc886b77e54db38b621f08472434cbb73ef35008` | Infrastructure MIT; first-party skill content generally CC-BY-4.0 | Registry validation, integrity metadata, and modularity vocabulary | Unverified security/maturity claims, mandatory deployment independence, or copied CC-BY text |
 | [DBOS agent-skills](https://github.com/dbos-inc/agent-skills) | `f39687cb282334e6b14d3e9f79ebca4a5f9b93e8` | MIT | A concrete optional durable-runtime adapter and separation of core instructions from references | Treating one vendor as the definition of durable execution |
+| [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) | `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb` | MIT, Lauren Tan | Comparative prototypes, measured iteration, reusable verification drivers and bounded ordering models. See the [two-way comparison and adoption decisions](docs/reviews/pstack.md). | A second coordinator, mandatory feature catalogs for routine changes and a prescribed model-checking toolchain |
 
 ## Empirical repositories
 

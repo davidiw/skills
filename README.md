@@ -13,18 +13,17 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.14.0** helps product teams design a pilot around the decision its
-results will inform. Completeness reviews compare delivered items and their
-associations with an independent inventory and check that a known omission is
-detected.
+Stable **0.15.0** adds runnable design comparisons, optimization against a
+measured target, reusable product verification drivers and bounded model
+checking for durable workflows.
 See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.14.0** stable release:
+Install the immutable **0.15.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.14.0
+codex plugin marketplace add davidiw/skills --ref v0.15.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
@@ -85,6 +84,16 @@ Use for normal implementation, fixes, migrations, and refactors. Internal risk
 classification activates only the relevant invariants and specialist guidance.
 Minimal work stays on the repository's normal focused path; consequential work
 adds only the contracts and evidence its execution path requires.
+
+Version 0.15.0 also handles requests such as these:
+
+- “Let me try both layouts with the same unfinished workout before we choose.”
+- “Bring offline search under 100 ms on a full history while preserving the results.”
+- “Give the next developer a command that verifies Archive, Undo and reopen.”
+- “Could a stalled worker still publish after its replacement takes over? Show me the sequence.”
+
+The [comparison with pstack](docs/reviews/pstack.md) traces these methods to their
+sources and compares each package's coverage.
 
 ### Harden
 

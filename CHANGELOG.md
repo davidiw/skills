@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.15.0 - 2026-12-06
+
+When an existing check can miss an interaction or accessibility defect, the
+minimal-change path points to a repeatable product check. Existing drivers,
+test ownership and release requirements still apply.
+
+Open design choices can now be compared with runnable alternatives, and sustained
+optimization can be measured against a fixed workload. Teams can author and maintain
+a reusable driver for a recurring product journey. A bounded model-checking method
+with an executable stale-worker example covers durable ordering decisions.
+
+Migration from 0.14.0: review this guidance, update the repository profile
+policy version and rerun its drift check. Use these methods when the decision,
+repeated journey or ordering risk calls for one. Existing profiles require no
+new capability, invariant or schema field.
+
 ## 0.14.0 - 2026-12-02
 
 Product proposals connect the first usable slice to the user decision it

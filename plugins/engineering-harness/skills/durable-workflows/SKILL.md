@@ -31,6 +31,9 @@ when accepted contracts leave a decision unresolved.
    Request-boundary admission needs process-death and lost-ack tests unless those
    failures are impossible. Owner-focused checks do not require another skill.
 
+For an ordering claim involving competing workers or retries, use the
+[bounded ordering check](references/bounded-ordering.md) when reachable interleavings are the open question.
+
 Use the [operation template](../../templates/durable-operation.md) only when a
 new lifecycle needs recording. A small atomic journal may suffice; do not add a
 general job framework. Done means accepted intent survives, replay is idempotent,
