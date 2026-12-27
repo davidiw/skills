@@ -62,17 +62,21 @@ checks, and verification path. A small project should remain small.
 
 ### Adopt
 
-Use for an existing repository. From the Engineering Harness checkout, generate
-an evidence-backed proposal:
+For a repository without a profile, generate a proposal from the Engineering
+Harness checkout. Omit the output option to preview it on stdout. If an
+accepted profile exists, start with the drift check below.
 
 ```bash
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY \
-  --output TARGET_REPOSITORY/engineering-harness.json
+  --output TARGET_REPOSITORY/engineering-harness.proposed.json
 ```
 
 The proposal records confidence and relative evidence paths. Review uncertain
 signals, assign real repository enforcement owners, record any approved scoped
-exceptions, and change its status to `accepted`. Check later drift with:
+exceptions, and save the reviewed profile as `engineering-harness.json` with
+status `accepted`. For an existing profile, reconcile only the reviewed
+differences. Preserve project decisions, sources, owners and exceptions.
+Check drift without editing the profile:
 
 ```bash
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY \

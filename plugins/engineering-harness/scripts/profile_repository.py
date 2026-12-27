@@ -545,13 +545,14 @@ def agent_routing(repository: Path, *, install: bool = False) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repository", type=Path)
-    parser.add_argument("--output", type=Path)
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--output", type=Path, help="create a new proposal file (default: stdout)")
+    output.add_argument("--check", type=Path, metavar="PROFILE", help="check an existing profile without writing")
     routing = parser.add_mutually_exclusive_group()
     routing.add_argument("--install-routing", action="store_true",
                          help="append the shared router instruction to root AGENTS.md once")
     routing.add_argument("--check-routing", action="store_true",
                          help="check the standard root instruction without editing files")
-    parser.add_argument("--check", type=Path, metavar="PROFILE")
     parser.add_argument("--audit-methodology", type=Path, metavar="PROFILE")
     parser.add_argument("--policy", action="append", default=[], metavar="REPOSITORY_PATH",
                         help="additional known methodology policy to audit; never executes it")
@@ -607,7 +608,13 @@ def main(argv: list[str] | None = None) -> int:
     document = propose_profile(repository)
     rendered = json.dumps(document, indent=2, sort_keys=False) + "\n"
     if args.output:
-        args.output.write_text(rendered, encoding="utf-8")
+        try:
+            with args.output.open("x", encoding="utf-8") as proposal:
+                proposal.write(rendered)
+        except FileExistsError:
+            parser.error(f"{args.output} already exists. Use --check for drift or choose a new proposal path.")
+        except OSError as error:
+            parser.error(str(error))
         print(f"wrote proposed profile: {args.output}")
     else:
         print(rendered, end="")
