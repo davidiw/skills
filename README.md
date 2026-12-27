@@ -94,7 +94,7 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 ```
 
 Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
-The unreleased [startup integration and doctor](docs/startup.md) can provide
+The 0.16.0 candidate [startup integration and doctor](docs/startup.md) can provide
 routing and confirmation across projects. Check for duplicates before opting
 in. The [comparison](evals/results/first-turn/README.md) covers the limits.
 Start a fresh session in the target directory and check actual tool actions.
@@ -114,7 +114,7 @@ most useful further improvement if there is one. For example, after fixing
 a queue that drops work, can a retry now deliver the same notification
 twice? The [review](plugins/engineering-harness/references/finish-review.md)
 can end with no further recommendation. Ask separately for changes or
-include them in the request. No extra prompt or automatic end hook is required.
+include them in the request. This is an on-demand review. It adds no automatic end hook.
 
 ### Change
 

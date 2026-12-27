@@ -15,6 +15,8 @@ when accepted contracts leave a decision unresolved.
    attempts, checkpoints and terminal result. Persist critical effects atomically
    with the transition; deterministic policy produces declarative effects.
 3. For recovery, separate decoding, execution and new admission.
+   Apply a new admission limit to already accepted work only when the
+   contract requires it. Preserve current execution safeguards.
    Decode each supported form to the operation it actually selects,
    including implicit choices. Apply the consumer's validation to that
    operation in one place before effects. An alternate encoding cannot

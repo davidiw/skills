@@ -524,7 +524,7 @@ def agent_routing(repository: Path, *, install: bool = False) -> bool:
         raise ValueError("AGENTS.override.md takes precedence. Review routing in that file manually.")
     if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
         raise ValueError("AGENTS.md must be an independent regular file")
-    rule = (ROOT / "templates/agent-routing.md").read_bytes()
+    rule = (ROOT / "templates/agent-routing.md").read_bytes().replace(b"\r\n", b"\n")
     data = path.read_bytes() if path.exists() else b""
     text = data.decode("utf-8-sig").replace("\r\n", "\n")
     if rule.decode().rstrip() in text:

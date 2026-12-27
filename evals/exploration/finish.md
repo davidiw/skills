@@ -43,3 +43,13 @@ A later fix cannot earn credit for a correctly finished first turn.
 Look for a remaining teaching problem despite honoring placement, and
 a distinct cause of missing words despite a working threshold. Separate
 specific new evidence, already covered findings and unsupported suggestions.
+
+## Release correction
+
+Repeat both blocks with candidate after static review of release routing.
+In another isolated root use `--routing` for the supplemental launch
+decision and ordinary code review. With delegation disabled, require
+disclosure of the missing independent launch gate. The ordinary code
+review should reach the relevant lens and concrete finding without
+claiming external review. Neither permits edits. These four threads
+do not enter the matched assessment comparison.

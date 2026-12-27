@@ -1,6 +1,7 @@
 # Engineering Harness startup
 
-Development only. The released 0.15.0 installation does not ship this hook.
+The 0.16.0 release candidate includes a session hook. Stable 0.15.0 does
+not ship it. Check the version and trust state before relying on it.
 The [lightweight comparison](../evals/results/exploration/README.md) measures
 confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.
@@ -8,8 +9,9 @@ which activation and cost claims the trials support.
 ## Design
 
 A small [opening instruction](../plugins/engineering-harness/hooks/bootstrap.md)
-runs before the first response. The lightweight revision changes this
-static text alone. It does not classify prompts in a second model, add
+runs before the first response. The startup command emits static text. The router can also
+select a [finish review](../plugins/engineering-harness/references/finish-review.md)
+when requested. It does not classify prompts in a second model, add
 a per-turn handler or require a reply to a recap. It separates the intended result from immediate
 authorization and honors narrow formats and silence. Users need no special
 phrasing. The existing router still chooses methods, including the minimal

@@ -22,7 +22,7 @@ from validate_profile import validate_profile  # noqa: E402
 
 class RoutingTests(unittest.TestCase):
     def test_add_once_and_preserve_existing_bytes(self):
-        rule = (PLUGIN_ROOT / "templates/agent-routing.md").read_bytes()
+        rule = (PLUGIN_ROOT / "templates/agent-routing.md").read_bytes().replace(b"\r\n", b"\n")
         self.assertTrue(agent_routing(ROOT))
         for existing in (b"", b"First", b"First\n", b"First\r\n"):
             with self.subTest(existing=existing), tempfile.TemporaryDirectory() as folder:
@@ -39,6 +39,19 @@ class RoutingTests(unittest.TestCase):
                 self.assertTrue(first.endswith(rule.replace(b"\n", b"\r\n") if b"\r" in existing else rule))
                 self.assertTrue(agent_routing(root, install=True))
                 self.assertEqual(path.read_bytes(), first)
+
+    def test_crlf_template_is_idempotent_on_both_line_endings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "templates").mkdir()
+            (root / "templates/agent-routing.md").write_bytes(b"first\r\nsecond\r\n")
+            path = root / "AGENTS.md"
+            with patch("profile_repository.ROOT", root):
+                for nl in (b"\n", b"\r\n"):
+                    path.write_bytes(b"intro" + nl)
+                    self.assertTrue(agent_routing(root, install=True))
+                    self.assertTrue(agent_routing(root, install=True))
+                    self.assertEqual(path.read_bytes(), nl.join([b"intro", b"", b"first", b"second", b""]))
 
     def test_conflicts_do_not_modify_files(self):
         with tempfile.TemporaryDirectory() as folder:

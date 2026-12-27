@@ -6,8 +6,8 @@ artifact and checks. If the target is unclear, inspect the handoff or
 diff first. Ask only for a missing decision that matters.
 
 Start where the last answer stopped. Which assumption did it leave
-untested? Try to make the user fail while every reported check still
-passes. Change one meaningful choice, sequence or condition that the
+untested? Look for a way the goal could fail while every reported check
+still passes. Change one meaningful choice, sequence or condition that the
 previous evidence held fixed. Use the real entry point and compare the
 expected and observed result when safe. If an obvious repair is pending,
 consider what would still fail after it. Reuse decisive existing evidence.

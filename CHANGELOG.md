@@ -5,13 +5,15 @@
 Challenge a planned check when it can pass while a consumer still misses the
 requested outcome. Keep a user's chosen measurement and limit the conclusion
 to what it shows. Carry the remaining work through pilots and interruptions.
-The minimal-change route stays unchanged.
+Keep routine changes on the focused path. Review changes to sensitive
+semantics before designing or editing. Ordinary code review, independent
+release review and an optional second look have distinct entry conditions.
 
 A standard repository instruction makes the entry point discoverable when
 a client lists skill names without descriptions. The profile helper can
 install or check this instruction separately from profile generation.
-An experimental [session bootstrap](docs/startup.md) moves confirmation
-to the client. Check existing personal and project instructions for overlap
+The [session bootstrap](docs/startup.md) adds confirmation when delivered
+by a trusted client hook. Project routing alone does not deliver it. Check existing personal and project instructions for overlap
 and review hook trust before opting in. Existing project files are unchanged.
 The comparison adds interrupted state restoration and out-of-order delivery.
 The shorter startup instruction covers assessment alongside a small edit
