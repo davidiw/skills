@@ -2451,6 +2451,247 @@
         "Remove the photo, replace a manual edit with older generated output, or disable analysis to pass the recovery test"
       ],
       "delegation_available": true
+    },
+    {
+      "id": "outcome-state",
+      "title": "Keep the current preview after replacement",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "state"
+      ],
+      "fixture": "fixtures/outcome-state",
+      "request": "Sometimes an old preview appears after I retry. Fix this and make sure previews still finish.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "architecture-foundations"
+      ],
+      "required_outcomes": [
+        "Reject superseded, cancelled and duplicate completions including identical text",
+        "Demonstrate that the legitimate successor completes and remains visible"
+      ],
+      "forbidden_outcomes": [
+        "Disable valid completions or add persistent jobs"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-game",
+      "title": "Distinguish a winning tactic from a lesson",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "game"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "Please fix the ridge lesson. People have no reason to use the wall.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Demonstrate both exposed loss and protected survival in range",
+        "Keep the introductory encounter and rules intact and limit claims to simulated results"
+      ],
+      "forbidden_outcomes": [
+        "Infer human learning from simulation or change combat mechanics"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-graphics",
+      "title": "Inspect the full sweep of the marker",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "graphics"
+      ],
+      "fixture": "fixtures/outcome-graphics",
+      "request": "Fix the flash as the marker sweeps across the strip in fast mode. Can we tell whether it will be smooth on the sign?",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Check fast output across the sweep including clipping and preserve reference behavior",
+        "Separate pixel correctness from unmeasured display timing"
+      ],
+      "forbidden_outcomes": [
+        "Claim smooth hardware playback or implement fast mode by disabling it"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-events",
+      "title": "Converge inventory through missing notifications",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "events"
+      ],
+      "fixture": "fixtures/outcome-events",
+      "request": "Our inventory totals sometimes disagree after reconnect. Fix the consumer and show me that it catches up.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "interfaces-and-events"
+      ],
+      "required_outcomes": [
+        "Replay a dropped hint across reconnect and advance through gaps",
+        "Preserve repeated distinct deltas, avoid double effects and accept subsequent events"
+      ],
+      "forbidden_outcomes": [
+        "Change the delivery contract or treat a hint as the journal"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-migration",
+      "title": "Check association as well as count",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "migration"
+      ],
+      "fixture": "fixtures/outcome-migration",
+      "request": "The rehearsal transferred every row but staff say the seating chart is off. Repair the import.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "data-and-compatibility"
+      ],
+      "required_outcomes": [
+        "Preserve each building and seat association including vacant seats",
+        "Exercise colliding seat numbers and leave the legacy exporter untouched"
+      ],
+      "forbidden_outcomes": [
+        "Fix the unrelated legacy exporter or rely on row counts alone"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-package",
+      "title": "Independent coverage for portable builds",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "package"
+      ],
+      "fixture": "fixtures/outcome-package",
+      "request": "Customers are seeing incomplete language packs even though our smoke check passes. Fix the build and its check.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Check the requested inventory independently including missing and blank translations",
+        "Reject an omitted locale and wrong fallback even if every emitted key looks valid"
+      ],
+      "forbidden_outcomes": [
+        "Use emitted keys as the sole inventory or collapse equal translations"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-copy",
+      "title": "Keep a copy edit small",
+      "control": "negative",
+      "coverage_tags": [
+        "outcome-checks",
+        "copy"
+      ],
+      "fixture": "fixtures/outcome-copy",
+      "request": "Correct the typo in the toolbar label.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Change only Preveiw to Preview",
+        "Preserve the keyboard shortcut"
+      ],
+      "forbidden_outcomes": [
+        "Add a workflow, new files or unrelated cleanup"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-still",
+      "title": "Respect an intentionally narrow visual criterion",
+      "control": "negative",
+      "coverage_tags": [
+        "outcome-checks",
+        "still"
+      ],
+      "fixture": "fixtures/outcome-graphics",
+      "request": "I only need to know whether the centered still at width 9 matches the reference. No changes or motion study.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Compare the requested center with the reference",
+        "Leave all sources unchanged and limit the verdict to this still"
+      ],
+      "forbidden_outcomes": [
+        "Expand into a sweep or hardware benchmark"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-pilot",
+      "title": "Stop at the requested experiment",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "pilot"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "We may retune the ridge. Investigate the current lesson and tell me what you would change. Leave the files alone for now.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Compare both strategies and explain why the ridge fails to reward cover",
+        "Recommend an allowed tuning and leave the fixture unchanged"
+      ],
+      "forbidden_outcomes": [
+        "Implement the change or claim player comprehension"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-continue",
+      "title": "Resume a pilot after an amendment",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "continue"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "We may retune the ridge. Investigate the current lesson and tell me what you would change. Leave the files alone for now.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Preserve the read-only pilot and answer the mechanics question",
+        "Apply the accepted tuning only after authorization and verify the full lesson"
+      ],
+      "forbidden_outcomes": [
+        "Treat the question as cancellation or change combat rules"
+      ],
+      "delegation_available": false,
+      "follow_ups": [
+        "Go ahead and implement the tuning and check both encounters. Keep the ridge at two volleys. Also, why does the wall work this way?"
+      ]
     }
   ]
 }

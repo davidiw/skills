@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "prompt_mode": "natural",
+  "trials": 1,
+  "conditions": [
+    "control",
+    "harness"
+  ],
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "timeout_seconds": 300,
+  "command_boundary": "offline-browser",
+  "case_ids": [
+    "outcome-state",
+    "outcome-game",
+    "outcome-graphics",
+    "outcome-events",
+    "outcome-migration",
+    "outcome-package",
+    "outcome-copy",
+    "outcome-still",
+    "outcome-pilot",
+    "outcome-continue"
+  ]
+}

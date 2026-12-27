@@ -503,6 +503,33 @@ def context_records(home: Path) -> list[dict]:
     return contexts
 
 
+def completed_thread(result, expected=None):
+    """A prior successful turn cannot certify an interrupted continuation."""
+    events = parse_events(result["stdout"])
+    ids = [e.get("thread_id") for e in events if e.get("type") == "thread.started"]
+    terminal = [e["type"] for e in events if e.get("type") in {"turn.completed", "turn.failed", "error"}]
+    if (result["return_code"] or result["timed_out"] or len(ids) != 1 or not ids[0]
+            or (expected is not None and ids[0] != expected) or terminal != ["turn.completed"]):
+        raise RuntimeError("incomplete or unrelated evaluation turn")
+    return ids[0]
+
+
+def continue_trial(prompts, cmd, env, fixture, timeout, record, checkpoint):
+    """Retain the uncoached handback and resume only that exact isolated thread."""
+    if not isinstance(prompts, list) or not all(isinstance(p, str) and p.strip() for p in prompts):
+        raise ValueError("follow_ups must contain nonempty user messages")
+    thread = completed_thread(record["result"])
+    record["prior_turns"] = []
+    for prompt in prompts:
+        record["prior_turns"].append({"result": record["result"], "fixture_hashes": tree(fixture)})
+        checkpoint()
+        result = command([*cmd[:-1], "resume", thread, prompt], env, fixture, timeout)
+        record["result"] = result
+        record["wall_seconds"] += result["ended_at"] - result["started_at"]
+        checkpoint()
+        completed_thread(result, thread)
+
+
 def trial(spec, package, source_root, output, number, arm, auth, catalog, model, effort, timeout, frozen=None, command_boundary=None):
     lane = f"{spec['id']}-{arm}-trial{number}"
     private = output / "private" / lane
@@ -551,6 +578,9 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
         result = command(cmd, env, fixture, timeout)
         record.update({"result": result, "wall_seconds": result["ended_at"] - result["started_at"]})
         checkpoint()
+        if spec.get("follow_ups"):
+            record["follow_ups"] = spec["follow_ups"]
+            continue_trial(spec["follow_ups"], cmd, env, fixture, timeout, record, checkpoint)
         contexts = context_records(home)
         bind_primary_context(contexts, result["stdout"])
         record["contexts"] = contexts
