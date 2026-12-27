@@ -62,7 +62,7 @@ def prepare(dest, arm):
     def git(*args):
         subprocess.run(['git',*args],cwd=dest,check=True)
     runtime = 'plugins/engineering-harness'
-    if arm != 'light':
+    if arm in ('release', 'previous'):
         git('restore','--source='+ (RELEASE if arm=='release' else OLD),'--',runtime)
     if arm == 'router':
         git('rm','-qr',runtime+'/hooks')
