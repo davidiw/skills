@@ -12,8 +12,5 @@ Return one concrete decision packet, using the existing task/plan:
   operational and maintenance costs. State unknowns rather than inventing them.
 - Exact decision requested. Cite the [scope gate](change-classification.md#scope-expansion-gate).
 
-A clear “yes” to this proposal is approval within its limits. Reuse it rather
-than asking again. An architecture finding, feature flag, technical necessity,
-agent-authored plan, or silence is not approval. Discovery does not authorize
-implementation. Carry approved and pending boundaries into delegated tasks.
-The [scope lock](../templates/scope-lock.md) is an optional format for this record.
+A clear “yes” accepts this specific proposal. Silence grants nothing.
+The [scope lock](../templates/scope-lock.md) is optional.

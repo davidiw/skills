@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.17.0 - 2026-12-27
+
+Startup reflects each new task once and preserves opt-outs. The router
+covers late activation, assigned reviewers, public or wire changes and
+work outliving its caller. Solo changes no longer require loading worker
+instructions. Product checks and iteration proof have separate entry points.
+Discovery writes proposals only to new paths. Before reporting, check
+claims against source records and account for incomplete work. Keep
+experiments temporary unless the outcome needs a lasting change.
+The startup doctor distinguishes native skill reads, incomplete traces
+and denied actions. It flags outstanding tools and older managed fallbacks.
+Two-turn replay rejects duplicate results and checks behavior, scope and regression
+coverage separately from the client result.
+
+Migration from 0.16.0 — review the revised routing and confirmation rules,
+refresh any managed fallback only if needed, and verify client startup.
+Update direct links to the moved proof sections. Use stdout or a new path
+for proposals and --check for existing profiles. Review the policy version
+in accepted profiles before updating it to 0.17.0. Preserve project sources,
+enforcement and exceptions. No schema, invariant or release-gate change.
+
 ## 0.16.0 - 2026-12-27
 
 Challenge a planned check when it can pass while a consumer still misses the

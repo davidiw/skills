@@ -19,7 +19,7 @@ handback. If publication fails, report the concrete blocker and retain the branc
 for retry rather than claiming submission.
 
 An early PR carries focused evidence and explicitly pending final gates. Follow
-the [focused iteration proof](evidence-contract.md#focused-iteration-proof) for
+the [focused iteration proof](focused-proof.md) for
 full-regression timing; required verification and review still gate final
 acceptance, integration and release. Bind results to the tested revision and
 identify where they ran. Local checks can be passing CI when local execution is

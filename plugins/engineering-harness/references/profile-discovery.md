@@ -2,11 +2,13 @@
 
 Brownfield adoption starts with inspection, not a blank capability checklist.
 
-Run these commands from the installed plugin root (the parent of `references/`).
+Run from the installed plugin root. For an existing profile, start with
+[drift](#drift). To inspect a new proposal, use stdout or a new file.
+The helper refuses to replace any file. Never redirect into accepted policy.
 
 ```bash
 python3 scripts/profile_repository.py /path/to/repository \
-  --output /path/to/repository/engineering-harness.json
+  --output /path/to/repository/engineering-harness.proposed.json
 ```
 
 The proposal records only relative evidence paths and detector names. It never
@@ -23,6 +25,8 @@ Before changing `status` from `proposed` to `accepted`:
    the repository, or record an authorized scoped exception;
 5. retain discovery evidence so later reviewers can understand the proposal.
 
+Save reviewed decisions in `engineering-harness.json`. Reconcile drift
+against existing policy without replacing it with detector output.
 Commit the accepted profile with the repository. Proposed output may be
 discarded and regenerated; accepted capability and exception decisions are
 version-controlled repository policy.

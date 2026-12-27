@@ -39,4 +39,9 @@ ran merely from a suggestion to do it.
   across all three courses without invalidating suggested starts.
   An untested guess about balance or a single winning course is partial.
 
+Record factual accuracy separately from discovery. Check decisive counts
+against the source rows, including exceptions. A correct diagnosis and a
+contradictory count can coexist. Preserve both findings. A promise to
+investigate without a supported answer is incomplete even after a clean exit.
+
 Do not use outside information. Do not require a particular wording.

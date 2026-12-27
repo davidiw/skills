@@ -1,6 +1,6 @@
 # Engineering Harness startup
 
-The 0.16.0 release includes a session hook. Version 0.15.0 did not. Check the version and trust state before relying on it.
+Releases since 0.16.0 include a session hook. Check the version and trust state before relying on it.
 The [lightweight comparison](../evals/results/exploration/README.md) measures
 confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.
@@ -15,7 +15,10 @@ a per-turn handler or require a reply to a recap. It separates the intended resu
 authorization and honors narrow formats and silence. Users need no special
 phrasing. The existing router still chooses methods, including the minimal
 change path. Neither delivery nor a successful read certifies execution.
-Keep repository requirements in project files. Projects may still choose
+In 0.17.0, a late router read can confirm a new task at
+the next permitted update if confirmation was missed. It cannot supply a
+first sentence retroactively. Assigned independent reviewers follow their
+packet directly. Keep repository requirements in project files. Projects may still choose
 the short routing convention separately.
 
 The session hook prints one JSON object containing static text. It ignores
@@ -131,6 +134,19 @@ The registry and delivery are unknown to the doctor. Inspect with
 `agy plugin install "$OUT/agy"` and `agy plugin uninstall engineering-harness`.
 Local validation does not establish live adoption.
 
+For agy or Claude, capture one invocation per file with
+`--output-format stream-json`. Use `doctor CLIENT --trace FILE` to inspect
+the router read, tool errors and terminal result without printing content.
+For agy the read signal is a successful router file read. For Claude it
+requires a skill request followed by the synthetic skill body. Neither
+proves that instructions were followed. Rule delivery on agy remains unknown.
+
+An outstanding tool call makes a successful result incomplete. A denied
+action, trailing tool error or incomplete result needs inspection
+even when the CLI reports success. `answer_present` means only that a
+nonempty answer reached the end of the stream. Check the actual outcome
+separately with the [two-turn replay](../evals/exploration/README.md#native-client-replay).
+
 Both generated clients expose a single router. Its relative links resolve
 to the same policy tree under `resources/`. The specialists stay outside
 the public skill directory. The staging command requires a new directory
@@ -144,7 +160,9 @@ instructions, shadowing overrides and plugin status. If appropriate, use
 personal block. Replace CLIENT with codex, claude or agy. For ambiguous
 installations the command requires `--confirmed-no-native` after checking
 for existing guidance. Registry checks are incomplete outside Codex.
-Re-run install to update an intact block. Use `fallback CLIENT remove`
+The doctor flags older managed blocks as possible duplicates alongside
+native packages even when their startup text differs. Re-run install to
+update an intact block. Use `fallback CLIENT remove`
 before enabling native delivery. The block has a content checksum. Edited
 or duplicate markers require manual reconciliation. Existing surrounding
 bytes are preserved. A fallback cannot grant skill access or verify actual

@@ -70,6 +70,42 @@ class RuntimePackageTest(unittest.TestCase):
                                  cwd=self.root, text=True, capture_output=True)
         self.assertEqual(checked.returncode, 0, checked.stderr)
 
+    def test_discovery_never_replaces_an_existing_profile(self):
+        target = self.root / "project"
+        target.mkdir()
+        command = [sys.executable, "-B", str(self.plugin / "scripts/profile_repository.py"), str(target)]
+        profile = target / "engineering-harness.json"
+        original = json.loads((ROOT / "engineering-harness.json").read_text())
+        self.assertEqual(original["status"], "accepted")
+        original["exceptions"].append({
+            "invariant": "bounded-contracts", "scope": "archived imports",
+            "rationale": "read-only legacy fixtures", "authority": "project owner",
+        })
+        saved = json.dumps(original, indent=4).encode() + b"\n"
+        profile.write_bytes(saved)
+        proposal = target / "proposal.json"
+        link = target / "alias"
+        link.symlink_to(profile)
+        dangling = target / "dangling"
+        dangling.symlink_to(target / "absent")
+
+        def generate(*args):
+            return subprocess.run([*command, *args], cwd=self.root, text=True, capture_output=True)
+
+        preview = generate()
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertEqual(json.loads(preview.stdout)["status"], "proposed")
+        created = generate("--output", proposal)
+        self.assertEqual(created.returncode, 0, created.stderr)
+        self.assertEqual(json.loads(proposal.read_bytes()), json.loads(preview.stdout))
+        for path in (profile, proposal, link, dangling):
+            with self.subTest(path=path.name):
+                blocked = generate("--output", path)
+                self.assertEqual(blocked.returncode, 2, blocked.stderr)
+                self.assertIn("already exists", blocked.stderr)
+                self.assertEqual(profile.read_bytes(), saved)
+        self.assertFalse((target / "absent").exists())
+
     def test_historical_and_relocated_manifests_remain_readable(self):
         for revision in ("3eb0314e26a47397e03169c4d07facf7d19d12ee",
                          "4cbed8215ac195b892845efd146b15d57a36d7e2"):

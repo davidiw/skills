@@ -13,23 +13,22 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.16.0** adds a trusted session-start hook, confirmation in
-the agent's own words and an optional second look at finished work.
-See the [changes and migration](CHANGELOG.md).
+Stable **0.17.0** simplifies routing, preserves existing profiles and
+checks native client traces. See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.16.0** stable release:
+Install the immutable **0.17.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.16.0
+codex plugin marketplace add davidiw/skills --ref v0.17.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
 To upgrade an existing registration pinned to an older release, first run
 `codex plugin marketplace remove davidiw-skills`, then run both commands above.
 
-For 0.16.0 installations and upgrades, open `/hooks` in Codex CLI.
+For 0.17.0 installations and upgrades, open `/hooks` in Codex CLI.
 Review the [startup command and files](docs/startup.md#codex) before
 trusting the hook. Start a fresh session and check delivery. If you leave
 the hook untrusted, invoke `$using-engineering-harness` explicitly when
@@ -62,17 +61,21 @@ checks, and verification path. A small project should remain small.
 
 ### Adopt
 
-Use for an existing repository. From the Engineering Harness checkout, generate
-an evidence-backed proposal:
+For a repository without a profile, generate a proposal from the Engineering
+Harness checkout. Omit the output option to preview it on stdout. If an
+accepted profile exists, start with the drift check below.
 
 ```bash
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY \
-  --output TARGET_REPOSITORY/engineering-harness.json
+  --output TARGET_REPOSITORY/engineering-harness.proposed.json
 ```
 
 The proposal records confidence and relative evidence paths. Review uncertain
 signals, assign real repository enforcement owners, record any approved scoped
-exceptions, and change its status to `accepted`. Check later drift with:
+exceptions, and save the reviewed profile as `engineering-harness.json` with
+status `accepted`. For an existing profile, reconcile only the reviewed
+differences. Preserve project decisions, sources, owners and exceptions.
+Check drift without editing the profile:
 
 ```bash
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY \

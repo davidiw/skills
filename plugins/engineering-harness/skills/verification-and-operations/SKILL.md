@@ -37,12 +37,10 @@ be read directly without loading this skill.
    implies deployment, tagging, installation or publication authority.
 5. Before final branch review/integration, apply [reviewable commits](references/reviewable-commits.md).
    Refresh affected evidence after changes and bind final gates to the required
-   revision. For a required adversarial gate, use its preflight → adversary →
-   correction/delta → freeze → final-acceptance order. Keep private
-   payloads/secrets outside public artifacts.
+   revision. Keep private payloads and secrets outside public artifacts.
 
 For generated/physical output, read [artifact proof](references/artifact-and-physical-proof.md).
-For a required independent high-risk audit, read [adversarial review](references/adversarial-review.md).
+Assigned high-risk architecture reviewers use [adversarial review](references/adversarial-review.md).
 For release policy semantics, read [versioning](../../references/versioning.md).
 Security/privacy review uses the [assurance handoff](../../references/assurance-handoff.md),
 not another verification load solely to summon reviewers. Done means the exact

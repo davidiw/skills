@@ -8,9 +8,8 @@ coverage is not capped by this architecture-audit budget.
 
 Use the [independent handoff](../../../references/assurance-handoff.md) for actual
 context separation, packet reuse, complete known blockers, delta review and
-initial-review misses. Correct the complete blocker set, delta-review the
-affected seams, freeze the resulting candidate, and run one final exact-head
-acceptance. A cheap preflight failure prevents the costly matrix from starting.
+initial-review misses. A cheap preflight failure prevents the costly matrix
+from starting.
 
 ## Budget
 
@@ -53,9 +52,5 @@ scope is covered, or no concrete hypothesis remains. If further inspection is im
 and identify the blocker to review and the unexamined areas.
 
 Return the revision, deadline, threads opened, evidence, all currently
-established blockers and explicit unexamined scope. The coordinator collects
-this handback before changing the candidate, batches authorized corrections
-and supplies the new revision and proof to the same reviewer. Verify the
-corrections and their affected seams by delta. The discovery budget stays
-closed. Reopen settled scope only for changed assumptions, expanded scope or
-newly reachable behavior. Freeze the verified candidate for final acceptance.
+established blockers and explicit unexamined scope. Apply the handoff’s
+correction rules. Delta review does not restart the discovery budget.

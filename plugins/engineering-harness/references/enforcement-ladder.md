@@ -28,11 +28,5 @@ defensible. A foundational boundary below mechanical enforcement requires a
 scoped repository-authorized exception, not an assumption that recurrence must
 come first.
 
-An acceptance report keeps four states separate:
-
-1. implementation status;
-2. automated-evidence status;
-3. physical or external-evidence status;
-4. release-gate status.
-
-File existence, a test name, or a generated harness is not a passing result.
+Use the [acceptance status fields](../skills/verification-and-operations/references/evidence-contract.md#acceptance-status)
+to distinguish implementation, proof and release. A file or test name cannot establish a pass.

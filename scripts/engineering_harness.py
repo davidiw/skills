@@ -119,9 +119,14 @@ def _count_messages(stream, expected):
 def claude_receipts(path, expected):
     """A successful command proves emission only. Stop at the first response."""
     count = 0
-    with path.open(encoding="utf-8") as stream:
+    with path.open("rb") as stream:
         for line in stream:
-            event = json.loads(line)
+            try:
+                event = json.loads(line.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return None
+            if not isinstance(event, dict):
+                return None
             if event.get("type") in {"assistant", "result"}:
                 return count
             if (event.get("type") != "system" or event.get("subtype") != "hook_response"
@@ -175,12 +180,128 @@ def router_observations(path):
     return turns
 
 
+def native_turn(client, trace):
+    """Summarize one native CLI invocation. Never infer task success from a result."""
+    session = None
+    valid = True
+    result = None
+    errors = 0
+    pending = {}  # Outstanding tool ID or step index -> router request
+    last_error = launched = read = False
+    if client not in ("agy", "claude"):
+        raise ValueError("expected agy or claude")
+    agy = client == "agy"
+    with trace.open("rb") as stream:
+        for line in stream:
+            try:
+                event = json.loads(line.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                valid = False
+                break
+            if not isinstance(event, dict):
+                valid = False
+                break
+            kind = event.get("event" if agy else "type")
+            if result is not None:
+                valid = False
+                break
+            payload = event.get(kind) if agy and kind in ("step_update", "result") else event
+            if not isinstance(payload, dict):
+                valid = False
+                break
+            ident = payload.get("conversation_id" if agy else "session_id")
+            if (agy and kind == "init") or (not agy and kind == "system" and event.get("subtype") == "init"):
+                valid &= session is None and isinstance(ident, str) and bool(ident)
+                session = ident
+            elif kind == "result":
+                valid &= bool(session) and session == ident
+                result = payload
+            elif kind in ("assistant", "user", "step_update") and (not session or session != ident):
+                valid = False
+
+            if agy and kind == "step_update" and payload.get("step_type") == "tool":
+                index = payload.get("step_index")
+                if index is not None and type(index) is not int:
+                    valid = False
+                    break
+                if payload.get("state") not in ("DONE", "ERROR"):
+                    if index is None:
+                        valid = False
+                        break
+                    pending[index] = False
+                    continue
+                pending.pop(index, None)
+                last_error = payload["state"] == "ERROR"
+                errors += last_error
+                if payload.get("tool_name") == "read_file" and not last_error:
+                    tool = payload.get("tool_info") or {}
+                    params = tool.get("parameters", {}) if isinstance(tool, dict) else None
+                    if not isinstance(params, dict):
+                        valid = False
+                        break
+                    read |= str(params.get("Path", "")).endswith(f"/{NAME}/skills/{ROUTER}/SKILL.md")
+            elif not agy and kind in ("assistant", "user"):
+                message = event.get("message")
+                content = message.get("content") if isinstance(message, dict) else None
+                if isinstance(content, str):
+                    continue
+                if not isinstance(content, list):
+                    valid = False
+                    break
+                for block in content:
+                    if not isinstance(block, dict):
+                        valid = False
+                        break
+                    if kind == "assistant" and block.get("type") == "tool_use":
+                        key = block.get("id")
+                        args = block.get("input", {})
+                        if not isinstance(key, str) or not key or key in pending or not isinstance(args, dict):
+                            valid = False
+                            break
+                        pending[key] = (block.get("name") == "Skill"
+                                        and args.get("skill") == f"{NAME}:{ROUTER}")
+                    elif kind == "user" and block.get("type") == "tool_result":
+                        last_error = bool(block.get("is_error"))
+                        errors += last_error
+                        key = block.get("tool_use_id")
+                        if not isinstance(key, str) or key not in pending:
+                            valid = False
+                            break
+                        if pending.pop(key):
+                            launched |= not last_error
+                    elif kind == "user" and launched and event.get("isSynthetic"):
+                        read |= "# Using Engineering Harness" in str(block.get("text", "")).splitlines()
+
+    terminal = "incomplete"
+    if valid and result:
+        ok = (result.get("status") == "SUCCESS" if agy else
+              result.get("subtype") == "success" and result.get("is_error") is False
+              and result.get("terminal_reason") == "completed")
+        answer = result.get("response" if agy else "result")
+        if result.get("denied_actions" if agy else "permission_denials"):
+            terminal = "denied"
+        elif not ok:
+            terminal = "failed"
+        elif pending:
+            terminal = "incomplete"
+        elif last_error:
+            terminal = "tool_error"
+        elif isinstance(answer, str) and answer.strip():
+            terminal = "answer_present"
+    return session, {"terminal": terminal, "tool_errors": errors, "router_read_observed": read and valid}
+
+
 def doctor(client, home, trace=None, package=None):
     enabled, roots = installed(client, home)
     if package:
         roots = [package]
     info = {"client": client, "enabled_in_user_config": enabled, "packages": len(roots),
             "delivery": "unverified", "source": "explicit path" if package else "user registry"}
+    file = home / Path(FILES[client]).name
+    guidance = file.read_text() if file.is_file() else ""
+    info["global_text"] = TEXT in guidance
+    managed = "<!-- engineering-harness:" in guidance
+    info["possible_duplicate"] = (managed or info["global_text"]) and (bool(roots) or client == "agy")
     info["hook_trust"] = "not checked"
     info["package_state"] = ("ambiguous" if len(roots) > 1 else "located" if roots else
                              "unknown" if client == "agy" else "no user package")
@@ -208,8 +329,11 @@ def doctor(client, home, trace=None, package=None):
             observed = router_observations(trace)
             info["router_tool_returns_per_turn"] = observed
             info["first_router_observed_turn"] = next((i for i, n in enumerate(observed, 1) if n), None)
-        if client == "agy":
-            raise ValueError("Antigravity rule delivery is unverified")
+        else:
+            _, observations = native_turn(client, trace)
+            info.update(observations)
+            if client == "agy":
+                return info
         if len(roots) != 1 or not (roots[0] / "hooks/bootstrap.md").is_file():
             info["delivery"] = "no unique installed bootstrap to compare"
             return info
@@ -222,6 +346,10 @@ def doctor(client, home, trace=None, package=None):
         info["delivery"] = ("native text observed at startup" if counts and counts[0] == 1
                             else "native text unverified or repeated at startup")
         info["later_turns_without_one_copy"] = [i for i, n in enumerate(counts[1:], 2) if n != 1]
+        if counts and counts[0] == 0 and not (observed and observed[0]):
+            info["startup_check"] = ("No startup text or router return observed on turn one. "
+                                     "For engineering work check /hooks trust, then verify a fresh trace. "
+                                     "See docs/startup.md for clients without native delivery.")
         info["trace_matches_current_install"] = "unverified"
     return info
 
@@ -330,8 +458,6 @@ def main():
     file = personal_file(client)
     if args.action == "doctor":
         info = doctor(client, file.parent, args.trace, args.package)
-        info["global_text"] = file.is_file() and TEXT in file.read_text()
-        info["possible_duplicate"] = info["global_text"] and (info["packages"] > 0 or client == "agy")
         print(json.dumps(info, indent=2))
     else:
         changed = configure(client, file, args.operation, args.confirmed_no_native)

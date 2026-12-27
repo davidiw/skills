@@ -72,6 +72,25 @@ class StartupTests(unittest.TestCase):
             (root / file).write_text("drift")
             self.assertFalse(doctor(client, self.tmp, package=root)["matches_checkout"])
 
+    def test_short_routes_resolve_in_each_client(self):
+        for client in ("codex", "agy", "claude"):
+            with self.subTest(client=client):
+                root = ROOT if client == "codex" else stage(client, self.tmp / client)
+                resources = root if client == "codex" else root / "resources"
+                router = root / "skills" / ROUTER / "SKILL.md"
+                verification = resources / "skills/verification-and-operations/references"
+                for source, targets in (
+                    (router, [verification / "change-review.md", verification / "product-check.md"]),
+                    (resources / "references/change-classification.md",
+                     [resources / "references/owner-selection.md",
+                      resources / "references/delegation.md", verification / "focused-proof.md"]),
+                ):
+                    links = re.findall(r"\]\(([^)#]+)", source.read_text())
+                    resolved = {(source.parent / link).resolve() for link in links}
+                    for target in targets:
+                        self.assertIn(target.resolve(), resolved)
+                        self.assertTrue(target.is_file(), target)
+
     def test_delivery_is_ordered_and_not_inferred_from_users_or_tools(self):
         trace = self.tmp / "trace"
         def message(role):
@@ -165,6 +184,17 @@ class StartupTests(unittest.TestCase):
         self.assertIn(TEXT.encode(), path.read_bytes())
         fallback(path, False)
         self.assertEqual(path.read_bytes(), b"prefixsuffix")
+
+    def test_doctor_detects_older_managed_fallback_alongside_native(self):
+        package = stage("agy", self.tmp / "plugin")
+        file = self.tmp / "AGENTS.md"
+        with patch("engineering_harness.TEXT", "Previous version"):
+            fallback(file, True)
+        report = doctor("agy", self.tmp, package=package)
+        self.assertFalse(report["global_text"])
+        self.assertTrue(report["possible_duplicate"])
+        fallback(file, False)
+        self.assertFalse(doctor("agy", self.tmp, package=package)["possible_duplicate"])
 
     def test_fallback_round_trip_and_conflicts(self):
         target = self.tmp / "AGENTS.md"

@@ -1,6 +1,6 @@
 # Authoring and maintaining a product verification driver
 
-Use when the team needs to hand a repeatable product journey to another engineer or audit an existing driver. Reuse the project's test runner, scripts, fixtures and documentation. If the team already has a working command for the journey, run it and update only the missing coverage. A one-off defect can use the shorter [repeatable product check](evidence-contract.md#repeatable-product-check).
+Use when the team needs to hand a repeatable product journey to another engineer or audit an existing driver. Reuse the project's test runner, scripts, fixtures and documentation. If the team already has a working command for the journey, run it and update only the missing coverage. A one-off defect can use the shorter [repeatable product check](product-check.md).
 
 ## Give the next engineer one entry point
 
