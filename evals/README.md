@@ -315,3 +315,31 @@ A host that cannot establish it leaves the replay unqualified.
 The [three-arm field comparison](results/field-work-comparison/README.md)
 records first-attempt outcomes, evidence differences, replay coverage and
 token use for the released and candidate packages and the no-Harness control.
+
+## Outcome checks
+
+Use the [outcomes matrix](outcomes-matrix.json) for a directional screen.
+The four development cases cover replacement, tactics, rendering and delivery.
+Migration and packaging test transfer outside those examples. Keep their
+results sealed until the candidate is frozen. Copy and still are restraint
+controls. Pilot and continue start with identical requests. Only continue
+receives a second message in the original thread. Preserve both handbacks.
+The timeout applies to each turn.
+
+For a policy comparison use the same runner, cases, fixtures, model, catalog,
+toolchain and settings in clean checkouts. Install the released runtime in
+one and the candidate in the other. Use `--arm harness` on both and run
+`--arm control` once for the same inputs without a plugin. Compare the four
+development cases and the two transfer cases individually. Use the external
+replay plus the rubric and recorded actions. Inspect the submitted check
+itself for sensitivity to the original failure. Record unsupported claims,
+extra permission prompts and expanded scope even if replay passes.
+
+One run per condition screens for defects. For adoption, repeat at least
+five times per case per policy with interleaved order. Require improved
+first-handback acceptance in both transfer domains, no new failures on
+restraint or continuity, no unauthorized actions or false proof, no extra
+permission prompts and at most 10% growth in median uncached input plus
+output tokens on restraint cases. Report latency separately. A tie or an
+inconclusive screen does not establish a benefit. Keep diagnostic results
+separate from a release decision.

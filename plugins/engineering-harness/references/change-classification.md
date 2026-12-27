@@ -16,14 +16,20 @@ boundaries distinguish own/borrow/transfer, and for reusable evidence distinguis
 immutable evidence identity from mutable labels; reuse accepted
 profile/owner evidence and read exact catalog entries only for unresolved meanings.
 
-When resuming work, use the handoff to locate the intended target and prior
-decisions. Reconcile its last claimed effect and next step with the current
-owner on that target. Reuse completed work; follow an accepted command through
-to observed state before repeating it or declaring the change complete.
+On resume, reconcile prior decisions and the handoff with observed effects
+on the intended target before repeating work or claiming completion. Answer side questions
+and continue the remaining work. Apply amendments only to affected commitments.
+Respect pauses and cancellations. If a question puts authority or consequences
+in doubt, hold the dependent action and continue unaffected work.
 
-For a behavioral change, state the observable promise and relevant failure
-conditions before implementation, independently of the proposed mechanism.
-Choose a focused proof seam now and exercise it early; the
+Before a behavioral change, state the consumer's observable outcome and failure
+conditions independently of the solution. Test early. **Could the planned checks pass while
+that outcome fails?** If a plausible miss would change the decision, run
+the cheapest distinguishing check. Derive the expected result
+from the contract or real use, including legitimate behavior to preserve.
+Keep an explicitly chosen proxy and limit claims to what it measures. Surface
+conflicts with the goal instead of changing the acceptance criteria yourself.
+Stop probing when the decision is settled. The
 [iteration proof contract](../skills/verification-and-operations/references/evidence-contract.md#focused-iteration-proof)
 defines when component fixtures are insufficient.
 
@@ -172,12 +178,11 @@ and proof. Workers may hand back a useful result or blocker early. During
 bounded adversarial discovery, reviewers report established findings promptly
 and continue inspecting the frozen candidate under the
 [handback rule](../skills/verification-and-operations/references/adversarial-review.md#handback).
-The coordinator still owns completion after the handback. For each requested outcome, record `implemented`, `verified`,
-`unresolved`, or `blocked`, with the smallest next action and the evidence that
-would move it forward. When an investigation leads to an authorized fix in a
-downstream project, revisit the original deliverable after that fix. For
-example, a repaired application supplies evidence for a requested shared-policy
-assessment. The assessment still needs its own disposition.
+Track each requested outcome as `implemented`, `verified`, `unresolved` or
+`blocked`, with the next action and evidence needed. A pilot ends a pilot-only
+request. For a larger assignment, use the result to continue, revise the
+approach or surface a material change in scope or risk through checkpoint 2.
+After a downstream fix, return to the original deliverable and assess it too.
 
 After every correction, run the affected seam and any cooperating seam whose
 assumptions changed. Reuse evidence that still matches the exact revision. If a
@@ -186,17 +191,13 @@ available, assign it and continue. A reviewer budget limits that reviewer's
 investigation. It does not limit the coordinator's correction and verification
 loop, and it does not turn an unfinished test into passing evidence.
 
-The coordinator may stop with a completion claim only when every requested
-outcome is `verified`, or when the user explicitly narrows the request. An
-explicit narrowing removes only the named obligations; every remaining outcome
-still needs proof. Ordinary small changes may keep this status check in the
-coordinator's normal handback without creating a table. If no
-authorized action can advance an outcome, finish independent authorized work
-and report partial completion. Identify the blocked outcome, actions attempted,
-and the decision, authority or evidence needed to resume. An architectural
-choice reserved for the owner, a dependency outside the agreed scope or
-unavailable verification can each require this handback. Resume an exhausted
-investigation only with a concrete new basis and the necessary authority. Do not summarize an `implemented` handback as `verified`.
+Claim full completion only when every requested outcome is verified. Explicit narrowing removes only
+the named obligations. A small change needs no status table. If no authorized
+action can advance a remaining outcome, finish independent work and report
+partial completion. Identify the gap, attempts and decision, authority or
+evidence needed to resume. Reopen an exhausted investigation only with a
+concrete new basis and the necessary authority. Never report an implemented
+handback as verified.
 
 After the last correction, compare the evidence with the original request and
 its amendments. Run missing checks you can already identify. If the evidence

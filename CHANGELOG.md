@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.16.0 - Unreleased
+
+Challenge a planned check when it can pass while a consumer still misses the
+requested outcome. Keep a user's chosen measurement and limit the conclusion
+to what it shows. Carry the remaining work through pilots and interruptions.
+The minimal-change route stays unchanged.
+
+Migration from 0.15.0: review the builder checkpoints and update the project
+policy version and drift check when adopting this candidate. No change to
+capabilities, invariant activation, schema, approval or release gates.
+
 ## 0.15.0 - 2026-12-06
 
 When an existing check can miss an interaction or accessibility defect, the
