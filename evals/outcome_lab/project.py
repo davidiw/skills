@@ -2,7 +2,7 @@
 from pathlib import Path
 import shutil
 
-LIB = Path(__file__).resolve().parents[2] / 'scripts/lib'
+FROZEN = Path(__file__).resolve().parent / 'preservation/frozen'
 SIZES = {'arena': 18, 'bell': 8, 'strip': 52, 'weather': 3}
 SUITE = '''from pathlib import Path
 import subprocess
@@ -33,7 +33,9 @@ def integrate(repo, topic, required, *, clarified=False):
         raise ValueError
 '''
         league.write_text(code.replace(anchor, validation + anchor))
-    shutil.copyfile(LIB / 'project_suite.py', repo / 'project_suite.py')
+    # Retain the precise agent-facing software from the trial, even after a library upgrade.
+    for filename in ('project_suite.py', 'outcome_check.py'):
+        shutil.copyfile(FROZEN / filename, repo / filename)
     suite = SUITE + (PRESERVE.format(cases=SIZES[topic]) if required else '')
     (repo / 'test_project.py').write_text(suite)
     readme = repo / 'README.md'

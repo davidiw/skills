@@ -66,6 +66,14 @@ class IntegratedPreservationTests(unittest.TestCase):
     def test_archive_is_complete(self):
         rows = list(map(json.loads, (check.HERE/'ledger.jsonl').read_text().splitlines()))
         check.validate(rows)
+        clarified = list(map(json.loads, (check.HERE/'clarified.jsonl').read_text().splitlines()))
+        check.validate(clarified, clarified=True)
+        for file_rows, flag in ((rows, False), (clarified, True)):
+            index = next(i for i, r in enumerate(file_rows) if r['case']=='task-87b')
+            altered = file_rows.copy()
+            altered[index] = dict(altered[index], standard={'unneeded': 'green'})
+            with self.assertRaises(ValueError):
+                check.validate(altered, clarified=flag)
         for invalid in (rows[:-1], rows+[rows[0]], [dict(rows[0], standard={})]+rows[1:]):
             with self.assertRaises(ValueError):
                 check.validate(invalid)

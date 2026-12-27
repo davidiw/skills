@@ -62,6 +62,11 @@ class ProjectTests(unittest.TestCase):
         assert_replay(Path(__file__).with_name("check.py"), cases=2)
 ```
 
+Put outcome_check.py beside check.py or on the child interpreter's
+PYTHONPATH. Changes to the parent's sys.path do not carry over. Reserve
+standard output for JSON report lines and send diagnostics to standard
+error. Use only synthetic, non-sensitive data in both streams.
+
 Run `python3 -m unittest` from the project root. The child runs separately
 and must finish within 30 seconds by default. Treat missing or unavailable
 observations as an incomplete test. Keep device-only observations in the

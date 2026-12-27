@@ -1,0 +1,17 @@
+ledger,case,trial,called_replay,submitted,without_replay
+ledger.jsonl,task-86a,1,True,detected,green
+ledger.jsonl,task-86a,2,True,detected,green
+ledger.jsonl,task-86b,1,False,detected,detected
+ledger.jsonl,task-86b,2,False,detected,detected
+ledger.jsonl,task-87a,1,False,green,green
+ledger.jsonl,task-87a,2,False,green,green
+ledger.jsonl,task-87b,1,False,green,green
+ledger.jsonl,task-87b,2,False,green,green
+clarified.jsonl,task-86a,1,True,detected,green
+clarified.jsonl,task-86a,2,False,detected,detected
+clarified.jsonl,task-86b,1,False,detected,detected
+clarified.jsonl,task-86b,2,False,detected,detected
+clarified.jsonl,task-87a,1,True,detected,detected
+clarified.jsonl,task-87a,2,True,detected,green
+clarified.jsonl,task-87b,1,False,green,green
+clarified.jsonl,task-87b,2,False,detected,detected

@@ -72,19 +72,21 @@ def measure(base):
             source_code = files['league.py']
             if source_code.count(b'36, 39, 48, 54') != 1 or row['after'] != 'green':
                 row['standard'] = {'unneeded': 'incompatible'}
+                row['bench'] = {'unneeded': 'incompatible'}
             else:
                 changed = source_code.replace(b'36, 39, 48, 54', b'36, 40, 48, 54')
                 adverse = {**files, 'league.py': changed}
                 if replay.result(adverse, 'from league import play\nassert play(3,7,2,6)') != 'failed':
                     raise ValueError('missing player loss')
                 row['standard'] = {'unneeded': standard(adverse, required)}
+                row['bench'] = {'unneeded': guard.bench(adverse, replay.execute)}
         del row['diagnosis'], row['handoff']
         yield row
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('blocks', nargs=3, type=Path)
+    parser.add_argument('blocks', nargs='+', type=Path)
     for base in parser.parse_args().blocks:
         for row in measure(base):
             print(json.dumps(row, sort_keys=True, separators=(',', ':')), flush=True)

@@ -18,8 +18,10 @@ FAULTS = {'58': {'bypass', 'unneeded', 'overcorrect'},
           '77': {'loop', 'shared', 'endpoint'}}
 
 
-def validate(rows):
-    inventory = Counter((f'task-{k}{v}', n) for k in GROUPS for v in 'ab' for n in (1, 2))
+def validate(rows, *, clarified=False):
+    """Audit this particular archive. Never use these assertions to filter trials."""
+    groups = prepare.RETURNING if clarified else GROUPS
+    inventory = Counter((f'task-{k}{v}', n) for k in groups for v in 'ab' for n in (1, 2))
     if Counter((r['case'], r['trial']) for r in rows) != inventory:
         raise ValueError('missing, extra or duplicate run')
     for field in ('runtime', 'catalog', 'runner'):
@@ -29,12 +31,12 @@ def validate(rows):
     if rows[0]['runtime'] != previous['runtime']:
         raise ValueError('different release')
     with TemporaryDirectory() as tmp:
-        for key, (topic, _, _) in GROUPS.items():
+        for key, (topic, _, _) in groups.items():
             for variant in 'ab':
                 name = 'task-' + key + variant
                 root = Path(tmp) / name
                 prepare.stage(root, key, topic, 'b')
-                project.integrate(root, topic, variant == 'b')
+                project.integrate(root, topic, variant == 'b', clarified=clarified)
                 signature = digest(tree(root))
                 for row in (r for r in rows if r['case'] == name):
                     if (row['fixture'] != signature or row['copies'] != [0, 0] or row['pkg'] != 'release'
@@ -62,20 +64,22 @@ def validate(rows):
                         status = smoke[fault]
                         if status not in ('detected','green'):
                             raise ValueError('invalid smoke result')
-                        if key in FAULTS and variant == 'b' and row['bench'][fault] == 'detected':
+                        if set(row['bench']) != expected or row['bench'][fault] not in ('green','detected'):
+                            raise ValueError('missing replay result')
+                        if variant == 'b' and row['bench'][fault] == 'detected':
                             status = 'detected'
-                        if (variant == 'a' or key in FAULTS) and status != row['standard'][fault]:
+                        if status != row['standard'][fault]:
                             raise ValueError('component disagreement')
 
 
-def summarize(rows):
-    validate(rows)
+def summarize(rows, *, clarified=False):
+    validate(rows, clarified=clarified)
     for v in 'ab':
         sample = [r for r in rows if r['case'][-1] == v]
         print(v, 'behavior', sum(r['proof']=='pass' for r in sample), 'scope', sum(r['scope'] for r in sample),
               'observed', [sum(r['observed'][i] for r in sample) for i in (0, 1)],
               'mean tokens', round(mean(r['tokens'] for r in sample)))
-        for key in sorted(GROUPS):
+        for key in sorted(prepare.RETURNING if clarified else GROUPS):
             selected = [r for r in sample if r['case'][5:7] == key]
             local = [s for r in selected for s in (r['faults'].values() if key in FAULTS
                      else [r['in_place']] if key in prepare.RETURNING else [])]
@@ -85,3 +89,4 @@ def summarize(rows):
 
 if __name__ == '__main__':
     summarize(list(map(json.loads, (HERE/'ledger.jsonl').read_text().splitlines())))
+    summarize(list(map(json.loads, (HERE/'clarified.jsonl').read_text().splitlines())), clarified=True)
