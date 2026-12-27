@@ -40,6 +40,21 @@ class RoutingTests(unittest.TestCase):
                 self.assertTrue(agent_routing(root, install=True))
                 self.assertEqual(path.read_bytes(), first)
 
+    def test_existing_router_needs_manual_review_before_upgrading(self):
+        rule = (PLUGIN_ROOT / "templates/agent-routing.md").read_bytes()
+        previous, opening = rule.split(b"\n\n", 1)
+        self.assertIn(b"own words", opening)
+        for fixture in ("carry-field", "carry-story"):
+            self.assertIn(rule, (ROOT / "evals/fixtures" / fixture / "AGENTS.md").read_bytes())
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "AGENTS.md"
+            path.write_bytes(previous)
+            self.assertFalse(agent_routing(root))
+            with self.assertRaises(ValueError):
+                agent_routing(root, install=True)
+            self.assertEqual(path.read_bytes(), previous)
+
     def test_conflicts_do_not_modify_files(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

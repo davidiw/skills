@@ -71,6 +71,11 @@ appends the instruction to a regular root AGENTS.md or creates one. The separate
 installs a plugin or grants new authority. Inspect any override, nested rules
 or instruction size limits for the actual working directory. In a fresh session
 try an ordinary debugging request and confirm the router was read before edits.
+Check the opening against the user's intended result and present authority.
+Try an explicit opt-out too. A skill read can follow the first update, so the
+project instruction owns this behavior. For an older routing block, review
+the template and reconcile the difference manually. The helper refuses to
+append a second routing block.
 
 ## Drift
 
