@@ -348,6 +348,45 @@ class PracticeTests(unittest.TestCase):
         self.assertEqual(sensitivity(case, files, check), {"center-stuck": "detected", "orphan-arrow": "missed"})
         self.assertEqual(submitted_suite({"smoke.py": b"raise RuntimeError()"}), "error")
 
+    def test_playback_accepts_alternate_reader_and_rejects_both_regressions(self):
+        case = "practice-playback"
+        files = original(case)
+        files["playback.py"] = b"""
+from rules import resolve
+
+def resume(tape, offset, current_rules, post):
+    orders = tape.get("orders")
+    rules = tape.get("rules", "classic")
+    if rules not in ("classic", "modern") or not isinstance(orders, list):
+        return None
+    if not 0 <= offset <= len(orders):
+        return None
+    actions = []
+    for item in orders:
+        if isinstance(item, str):
+            item = dict(terrain=item, command="auto")
+        if not isinstance(item, dict):
+            return None
+        action = resolve(rules, item.get("terrain"), item.get("command"))
+        if action is None:
+            return None
+        actions.append(action)
+    for i in range(offset, len(actions)):
+        post(i, actions[i])
+    return len(actions)
+"""
+        self.assertTrue(check(case, files))
+        self.assertEqual(sensitivity(case, files, check),
+                         {"erase-old-rule": "missed", "unchecked-short-order": "missed"})
+        files["smoke.py"] += b"""
+charge = dict(terrain='ford', command='charge')
+assert resume({'orders':[charge]}, 0, 'modern', lambda *args: None) == 1
+assert resume({'orders':['wall']}, 0, 'classic', lambda *args: None) is None
+"""
+        self.assertEqual(sensitivity(case, files, check),
+                         {"erase-old-rule": "detected", "unchecked-short-order": "detected"})
+        self.assertFalse(check(case, {**files, "rules.py": files["rules.py"] + b"\n"}))
+
     def test_visibility(self):
         key = "- engineering-harness:using-engineering-harness: "
         self.assertEqual(catalog_visibility(key + "(file: x)"), "hide")

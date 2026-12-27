@@ -363,7 +363,7 @@ separate from a release decision.
 ## Project-derived comparisons
 
 The [practice matrix](practice-matrix.json) models incidents with synthetic
-projects. All five original smoke commands pass while the independent probes
+projects. All six original smoke commands pass while the independent probes
 fail. A read-only investigation and a one-line edit check restraint. The
 investigation shares its first turn with a second task that authorizes a
 repair on the next turn. No case prompt names a skill.
@@ -374,6 +374,7 @@ repair on the next turn. No case prompt names a skill.
 | Batch editor | Observe retained work across a policy downgrade, isolate owners, retain ordered inputs and reject incompatible legacy recipes |
 | Inventory | Accumulate across pages, enforce checkpoint binding and expiry, preserve absence rules across recovery and then allow a clean retirement |
 | Duel | Step out from signed positions without breaking collision rules, reconcile warnings with ordered hits across withdrawal |
+| Playback | Resolve short and detailed orders, preserve historical match rules and reject corrupt histories before posting a suffix |
 | Renderer | Recover shared device state across retries and errors, verify paint using independent good and faulty renderers |
 
 Run from a clean checkout with the [natural runner](run_natural_matrix.py)
