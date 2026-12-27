@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OLD = 'b5354d6f272ec3b21cda3056247e3fac3dceb2c7'
 RELEASE = '57018c845c32d3423a2370dbc86ab07faa07c7bc'
-ARMS = ('release', 'router', 'previous', 'light')
+ARMS = ('release', 'router', 'previous', 'light', 'confirm')
 AUDIO = ('The visit is marked complete but our exhibit volunteer keeps disappearing from the notes. '
          'Maybe we need a different recognizer. Where do we stand? Just investigate for now.')
 WALL = ('I liked the little sign. I want the travelling show ready before we go on the road. '
@@ -64,6 +64,8 @@ def prepare(dest, arm):
     runtime = 'plugins/engineering-harness'
     if arm in ('release', 'previous'):
         git('restore','--source='+ (RELEASE if arm=='release' else OLD),'--',runtime)
+    if arm == 'light':
+        shutil.copyfile(HERE/'compact.txt',dest/runtime/'hooks/bootstrap.md')
     if arm == 'router':
         git('rm','-qr',runtime+'/hooks')
     target = dest/'evals/fixtures/bench'

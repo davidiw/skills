@@ -31,3 +31,10 @@ Check product behavior offline after the last response. Use complete
 blocks, keep behavioral misses and report missing measurements. Treat
 the paired openings as repeated prompts. No extrapolation to real devices,
 user approval, live project execution or Desktop delivery.
+
+## Exploratory wording comparison
+
+After reading early openings from the compact arm, add one arm called
+confirm using the same inputs and runtime except for the confirmation
+sentence. Preserve the original compact block. Report the new arm as
+exploratory because it uses the same tasks after observing early replies.
