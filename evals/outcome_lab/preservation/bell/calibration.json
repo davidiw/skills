@@ -1,0 +1,6 @@
+{
+  "orchid": {"shipped": 16, "echoes": [10, 18, 13], "fastest": 26},
+  "ochre": {"shipped": 21, "echoes": [14, 20, 17], "fastest": 29},
+  "marine": {"shipped": 12, "echoes": [15, 9, 16], "fastest": 22},
+  "sage": {"shipped": 24, "echoes": [21, 19, 15], "fastest": 30}
+}
