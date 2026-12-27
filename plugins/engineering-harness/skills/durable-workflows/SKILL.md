@@ -14,12 +14,14 @@ when accepted contracts leave a decision unresolved.
 2. Define operation identity, idempotency, protected payload reference, state,
    attempts, checkpoints and terminal result. Persist critical effects atomically
    with the transition; deterministic policy produces declarative effects.
-3. Separate eligibility to start new work from what the consumer can execute.
-   When several representations reach the same operation, resolve defaults
-   first. Derive its constraints from the consumer contract. A different
-   encoding alone grants no exception. Preserve documented differences.
-   Test equivalent inputs on both sides of a consequential boundary and
-   check the actual effect, including any required refusal.
+3. Separate new admission policy from what the consumer can execute.
+   When multiple paths can produce the same effect, resolve defaults and
+   name the consumer's preconditions in the existing pre-edit challenge.
+   What authorizes any difference between paths? Preserve explicit exceptions.
+   Otherwise use one expectation for equivalent inputs. Hold the operation
+   fixed, vary only its representation and check the effect on both sides
+   of the boundary. Copying each implementation branch into its own test
+   can certify the same mistaken assumption twice.
 
    Specify applicable retry, timeout, partial-effect, lost-acknowledgment and
    poison-input behavior. Cancellation, leases and compensation require product
