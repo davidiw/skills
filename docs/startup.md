@@ -1,6 +1,6 @@
 # Engineering Harness startup
 
-The 0.16.0 release includes a session hook. Version 0.15.0 did not. Check the version and trust state before relying on it.
+Releases since 0.16.0 include a session hook. Check the version and trust state before relying on it.
 The [lightweight comparison](../evals/results/exploration/README.md) measures
 confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.
@@ -15,7 +15,7 @@ a per-turn handler or require a reply to a recap. It separates the intended resu
 authorization and honors narrow formats and silence. Users need no special
 phrasing. The existing router still chooses methods, including the minimal
 change path. Neither delivery nor a successful read certifies execution.
-In the 0.17.0 candidate, a late router read can confirm a new task at
+In 0.17.0, a late router read can confirm a new task at
 the next permitted update if confirmation was missed. It cannot supply a
 first sentence retroactively. Assigned independent reviewers follow their
 packet directly. Keep repository requirements in project files. Projects may still choose

@@ -13,26 +13,22 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.16.0** adds a trusted session-start hook, confirmation in
-the agent's own words and an optional second look at finished work.
-See the [changes and migration](CHANGELOG.md).
-
-The unreleased 0.17.0 checkout simplifies routing and protects existing
-profiles. Stable installation instructions below still target 0.16.0.
+Stable **0.17.0** simplifies routing, preserves existing profiles and
+checks native client traces. See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.16.0** stable release:
+Install the immutable **0.17.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.16.0
+codex plugin marketplace add davidiw/skills --ref v0.17.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
 To upgrade an existing registration pinned to an older release, first run
 `codex plugin marketplace remove davidiw-skills`, then run both commands above.
 
-For 0.16.0 installations and upgrades, open `/hooks` in Codex CLI.
+For 0.17.0 installations and upgrades, open `/hooks` in Codex CLI.
 Review the [startup command and files](docs/startup.md#codex) before
 trusting the hook. Start a fresh session and check delivery. If you leave
 the hook untrusted, invoke `$using-engineering-harness` explicitly when

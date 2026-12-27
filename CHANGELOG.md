@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.17.0 - Unreleased
+## 0.17.0 - 2026-12-27
 
 Startup reflects each new task once and preserves opt-outs. The router
 covers late activation, assigned reviewers, public or wire changes and
@@ -9,6 +9,9 @@ instructions. Product checks and iteration proof have separate entry points.
 Discovery writes proposals only to new paths. Before reporting, check
 claims against source records and account for incomplete work. Keep
 experiments temporary unless the outcome needs a lasting change.
+The startup doctor distinguishes native skill reads, incomplete traces
+and denied actions. Two-turn replay checks behavior, scope and regression
+coverage separately from the client result.
 
 Migration from 0.16.0 — review the revised routing and confirmation rules,
 refresh any managed fallback only if needed, and verify client startup.
