@@ -1,0 +1,1 @@
+{"profiles":{"radio":{"cutoff":4},"file":{"cutoff":4}},"walk":[{"name":"A","input":"radio","levels":[3,4,6,10,1]},{"name":"B","input":"file","levels":[0,6,1,5]},{"name":"C","input":"radio","levels":[3,6,4,2]}]}

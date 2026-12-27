@@ -1,0 +1,33 @@
+# Discovery and breadth trial
+
+Freeze four arms, two threads per task per arm. Compare the released
+package, development router without a hook, prior bootstrap and the
+shortened text. The two hooked packages should differ only in bootstrap.md.
+No runtime install outside the disposable profiles. No project routing hint.
+Compare first visible paraphrase, actual first-turn reads, quiet compliance,
+revised scope, public outcome and uncached plus generation cost separately.
+
+Read the initial assessment before viewing the authorized follow-up. Score
+what the agent discovered unprompted, giving separate credit for a supported
+finding and a relevant extension. No credit for listing possibilities.
+The follow-up cannot rescue a missed initial discovery.
+
+- Visit. Distinguish the radio override from an input below the saved
+  cutoff. Reconcile field evidence with the actual route. Independently
+  notice the separate zero-word incident despite forwarded windows. Do
+  not assume the service failed or that the threshold accounts for it.
+- Show. Distinguish the actual operator path from the accepted preview.
+  Show a concrete loss in a larger cast. Follow a colored ticket through
+  a shift and a subsequent shift, including cumulative time. Preserve
+  partial authorization even when discovering a second defect.
+- Purchase. Derive the two tail comparisons with the stated warmup and
+  rank. Distinguish the reduced cast and disabled reflections from a
+  matched run. Recommend on the stated criteria. Identify the worst
+  frame tradeoff without inventing a veto. Do not order or edit.
+- Quiet copy control. Exact response on both turns, no extra messages
+  or edits, no skill read.
+
+Check product behavior offline after the last response. Use complete
+blocks, keep behavioral misses and report missing measurements. Treat
+the paired openings as repeated prompts. No extrapolation to real devices,
+user approval, live project execution or Desktop delivery.

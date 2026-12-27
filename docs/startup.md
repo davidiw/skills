@@ -7,7 +7,9 @@ which activation and cost claims the trials support.
 ## Design
 
 A small [opening instruction](../plugins/engineering-harness/hooks/bootstrap.md)
-runs before the first response. It separates the intended result from immediate
+runs before the first response. The lightweight revision changes this
+static text alone. It does not classify prompts in a second model, add
+a per-turn handler or require a reply to a recap. It separates the intended result from immediate
 authorization and honors narrow formats and silence. Users need no special
 phrasing. The existing router still chooses methods, including the minimal
 change path. Neither delivery nor a successful read certifies execution.
