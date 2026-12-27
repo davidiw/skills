@@ -13,3 +13,10 @@ count only witnessed assertion failures or completed replay disagreements.
 Also challenge each later build with the excessive increase. Keep the
 working control separate and report edits. Weather measures current behavior
 only. Report token totals. Mechanical coverage is not agent learning.
+
+## Correction after independent review
+
+Keep the original block and report a separate --returning --clarified
+replication. The original healthy control lacked integer rejection despite
+its README. Supply it to both builds and both arms. No prompt changes.
+Report any production edits and replay the same in-place quota challenge.

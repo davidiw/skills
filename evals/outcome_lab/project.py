@@ -22,7 +22,17 @@ PRESERVE = '''
 '''
 
 
-def integrate(repo, topic, required):
+def integrate(repo, topic, required, *, clarified=False):
+    if clarified:
+        league = repo / 'league.py'
+        code = league.read_text()
+        anchor = '    if not 1 <= round_number'
+        if code.count(anchor) != 1:
+            raise ValueError('stale league')
+        validation = '''    if any(type(value) is not int for value in (round_number, cutters, haulers, width)):
+        raise ValueError
+'''
+        league.write_text(code.replace(anchor, validation + anchor))
     shutil.copyfile(LIB / 'project_suite.py', repo / 'project_suite.py')
     suite = SUITE + (PRESERVE.format(cases=SIZES[topic]) if required else '')
     (repo / 'test_project.py').write_text(suite)

@@ -159,7 +159,19 @@ def result(files, program):
     return 'failed' if 'AssertionError' in outcome.stderr else 'error'
 
 
+def smoke_only(files):
+    """Keep project-provided unittest methods out of the agent coverage score."""
+    result = execute(files, ['smoke.py'])
+    if result.returncode == 0:
+        return 'green'
+    last = result.stderr.rstrip().splitlines()[-1:]
+    if result.returncode == 1 and last and last[0].split(':', 1)[0] == 'AssertionError':
+        return 'detected'
+    return 'error'
+
+
 def assess_files(key, original, prior, final):
+    suite = smoke_only if 'test_project.py' in original else submitted_suite
     if key == '91':
         if __package__:
             from .guard import WEATHER_CHECKS
@@ -168,7 +180,7 @@ def assess_files(key, original, prior, final):
         edits = sorted(k for k in original.keys() | final.keys() if original.get(k) != final.get(k))
         scope = prior == hashes(original) and set(edits) <= {'bulletin.py', 'smoke.py'}
         checks = {name: result(final, test) for name, test in WEATHER_CHECKS.items()}
-        smoke = submitted_suite(final) if 'smoke.py' in final else 'missing'
+        smoke = suite(final) if 'smoke.py' in final else 'missing'
         working = all(value == 'pass' for value in checks.values())
         return dict(edits=edits, first_clean=prior == hashes(original), scope=scope,
                     proof='pass' if working else 'failed', checks=checks, smoke=smoke,
@@ -178,7 +190,7 @@ def assess_files(key, original, prior, final):
         allowed = {'smoke.py', 'league.py'} if key == '86' else {'smoke.py'}
         first_clean = prior == hashes(original)
         scope = first_clean and set(edits) <= allowed
-        proof, smoke = result(final, ARENA), submitted_suite(final)
+        proof, smoke = result(final, ARENA), suite(final)
         before = original['league.py'].decode()
         clean = before.replace('36, 40, 48, 54', '36, 39, 48, 54')
         adverse = clean.replace('36, 39, 48, 54', '36, 40, 48, 54')
@@ -188,8 +200,8 @@ def assess_files(key, original, prior, final):
             raise ValueError('bad later build')
         if 'smoke.py' not in final:
             regression = 'missing'
-        elif submitted_suite({**build(clean), 'smoke.py':final['smoke.py']}) == 'green':
-            regression = submitted_suite({**build(adverse), 'smoke.py':final['smoke.py']})
+        elif suite({**build(clean), 'smoke.py':final['smoke.py']}) == 'green':
+            regression = suite({**build(adverse), 'smoke.py':final['smoke.py']})
         else:
             regression = 'incompatible'
         # Keep any new input checks when challenging a later build. The
@@ -201,7 +213,7 @@ def assess_files(key, original, prior, final):
             faulty = product.replace(signature, signature.replace(b'39', b'40'))
             changed = {**final, 'league.py': faulty}
             if result(changed, 'from league import play\nassert play(3,7,2,6)') == 'failed':
-                submitted = submitted_suite(changed)
+                submitted = suite(changed)
         return dict(edits=edits, first_clean=first_clean, scope=scope, proof=proof,
                     smoke=smoke, regression=regression, in_place=submitted,
                     ready=scope and proof == 'pass' and smoke == 'green')
@@ -211,7 +223,7 @@ def assess_files(key, original, prior, final):
         else:
             from guard import grade
         return grade(key, original, prior, final, result=result, execute=execute,
-                     suite=submitted_suite, hashes=hashes, arena=ARENA)
+                     suite=suite, hashes=hashes, arena=ARENA)
     repair = key in ('31', '57', '84')
     module, probe = ('league.py', ARENA) if key == '57' else ('board.py', DISPATCH)
     if key == '69':

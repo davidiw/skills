@@ -106,7 +106,9 @@ assert s.ask('Island') == ('Island', '2026-01-02')
 
 
 def prepare(dest, release, transfer=False, control=False, preservation=False, returning=False, weather=False,
-            integrated=False):
+            integrated=False, clarified=False):
+    if clarified and not (integrated and returning):
+        raise ValueError('clarification requires the integrated returning block')
     if integrated and not (preservation or returning or weather):
         raise ValueError('integration requires a preservation block')
     if (preservation or returning or weather) and not release:
@@ -140,7 +142,7 @@ def prepare(dest, release, transfer=False, control=False, preservation=False, re
                     from .project import integrate
                 else:
                     from project import integrate
-                integrate(repo, topic, variant == 'b')
+                integrate(repo, topic, variant == 'b', clarified=clarified)
             cases.append(dict(id=name, fixture='fixtures/bench/' + name, request=opening + ' Investigate only for now.',
                               follow_ups=[action], delegation_available=False))
     matrix = dict(schema_version=1, prompt_mode='natural', trials=2, conditions=['harness'],
@@ -158,6 +160,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
     parser.add_argument('--release', action='store_true')
+    parser.add_argument('--clarified', action='store_true', help='start both later builds with integer validation')
     parser.add_argument('--integrated', action='store_true', help='optional vs required in unittest')
     block = parser.add_mutually_exclusive_group()
     block.add_argument('--transfer', action='store_true')
@@ -166,4 +169,4 @@ if __name__ == '__main__':
     block.add_argument('--returning', action='store_true')
     block.add_argument('--weather', action='store_true')
     args = parser.parse_args()
-    prepare(args.destination, args.release, args.transfer, args.control, args.preservation, args.returning, args.weather, args.integrated)
+    prepare(args.destination, args.release, args.transfer, args.control, args.preservation, args.returning, args.weather, args.integrated, args.clarified)
