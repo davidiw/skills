@@ -96,7 +96,7 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
 The unreleased [startup integration and doctor](docs/startup.md) can provide
 routing and confirmation across projects. Check for duplicates before opting
-in. The [comparison](evals/results/bootstrap/README.md) covers the limits.
+in. The [comparison](evals/results/first-turn/README.md) covers the limits.
 Start a fresh session in the target directory and check actual tool actions.
 A matching instruction or an installed plugin alone cannot establish use.
 See the [discovery comparison](evals/results/discovery/README.md) for

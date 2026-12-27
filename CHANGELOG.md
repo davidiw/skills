@@ -14,6 +14,11 @@ An experimental [session bootstrap](docs/startup.md) moves confirmation
 to the client. Check existing personal and project instructions for overlap
 and review hook trust before opting in. Existing project files are unchanged.
 The comparison adds interrupted state restoration and out-of-order delivery.
+The startup instruction now covers assessment alongside a small edit.
+The entry skill keeps the decision about consequential changes and defers
+longer methods until needed. The doctor separates installed startup files,
+observed delivery and router tool returns. Recheck the hook text and local
+overrides before updating a development installation.
 
 For durable work, distinguish new admission policy from consumer constraints
 across representations. Preserve explicit compatibility exceptions.

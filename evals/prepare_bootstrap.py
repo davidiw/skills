@@ -19,12 +19,13 @@ def prepare(condition, dest):
 
     runtime = "plugins/engineering-harness"
     hook = dest / runtime / "hooks"
-    if condition == "D":
-        shutil.copyfile(dest / "evals/results/bootstrap/initial.md", hook / "bootstrap.md")
     if condition in "ABCE":
         git("restore", "--source=" + ("v0.15.0" if condition == "A" else "e63fae2"), "--", runtime)
     else:
+        git("restore", "--source=6836e87", "--", runtime + "/skills", runtime + "/hooks")
         git("restore", "--source=e63fae2", "--", runtime + "/templates", runtime + "/references")
+        if condition == "D":
+            shutil.copyfile(dest / "evals/results/bootstrap/initial.md", hook / "bootstrap.md")
     fixtures = dest / "evals/fixtures"
     sample = (fixtures / "carry-field/AGENTS.md").read_text()
     bare = sample.split("For implementation,", 1)[0].rstrip() + "\n"

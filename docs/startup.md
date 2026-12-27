@@ -1,7 +1,8 @@
 # Engineering Harness startup
 
 Development only. The released 0.15.0 installation does not ship this hook.
-The [comparison](../evals/results/bootstrap/README.md) records why promotion is on hold.
+The [first-turn comparison](../evals/results/first-turn/README.md) records
+which activation and cost claims the trials support.
 
 ## Design
 
@@ -43,6 +44,21 @@ Use the specific rollout for the thread you just opened. Keep traces private.
 python3 scripts/engineering_harness.py doctor codex
 python3 scripts/engineering_harness.py doctor codex --trace "$ROLLOUT"
 ```
+
+Read the report in this order.
+
+1. Check the version, enabled state and package count. A router can be
+   installed while `startup_files_present` is false. Check which release
+   the client actually loaded before debugging prompt wording.
+2. For a unique package with a hook, compare `first_action_context_counts`
+   against the expected lifecycle. Check trust and registration when
+   startup text is absent. Repeated copies can indicate overlapping setup.
+3. On Codex, compare `first_router_observed_turn` with the first engineering
+   task. The doctor counts tool output containing the router front matter
+   and heading, including for packages without hooks. A null result means
+   no matching tool return. Partial reads or other loading mechanisms can
+   be missed and quoted bodies can match. This is independent of whether
+   an instruction arrived or a decision was correct.
 
 The doctor compares local package bytes, ignoring Python cache directories.
 It checks for exact standalone developer text before the first assistant

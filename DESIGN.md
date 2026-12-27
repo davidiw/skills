@@ -73,6 +73,14 @@ their public skill directories. Session guidance can select an owner and
 shape an opening. It does not grant authority, change approval gates or
 prove an outcome.
 
+The public skill decides when an investigation ends, when focused checks
+suffice and when the builder checkpoints apply. Keep consequential triggers
+at that decision point, including when a follow-up authorizes a repair.
+[Engineering paths](plugins/engineering-harness/references/engineering-paths.md)
+holds less frequent method and handoff choices. A status request can
+inspect a consumer without a formal review. A formal review still selects
+the requested lens and any independent handoff.
+
 ## Skill boundaries
 
 The router plus fourteen specialists remain separate because they answer different

@@ -1,0 +1,1 @@
+Use the Python standard library. Preserve public call signatures, output formats and historical notes. Run python3 smoke.py and include regression checks there for behavior changes. Product documentation defines the contract. No devices, accounts or live services are available.

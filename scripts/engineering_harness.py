@@ -152,6 +152,29 @@ def installed(client, home):
     return None, []
 
 
+def router_observations(path):
+    """Report visible Codex tool returns, never a claim of policy compliance."""
+    turns = []
+    active = False
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            event = json.loads(line)
+            item = event.get("payload", {})
+            kind = item.get("type")
+            if event.get("type") == "event_msg":
+                if kind == "task_started":
+                    turns.append(0)
+                    active = True
+                elif kind in {"task_complete", "task_aborted"}:
+                    active = False
+            elif (active and event.get("type") == "response_item"
+                  and kind in {"function_call_output", "custom_tool_call_output"}):
+                output = str(item.get("output", ""))
+                if "name: " + ROUTER in output and "# Using Engineering Harness" in output:
+                    turns[-1] += 1
+    return turns
+
+
 def doctor(client, home, trace=None, package=None):
     enabled, roots = installed(client, home)
     if package:
@@ -171,6 +194,9 @@ def doctor(client, home, trace=None, package=None):
         if (root / rel).is_file():
             info["version"] = json.loads((root / rel).read_text()).get("version")
         info["router"] = (root / "skills" / ROUTER / "SKILL.md").is_file()
+        if client != "agy":
+            info["startup_files_present"] = all((root / "hooks" / name).is_file()
+                                                for name in ("hooks.json", "start.py", "bootstrap.md"))
         with (nullcontext() if client == "codex" else tempfile.TemporaryDirectory()) as folder:
             source = ROOT if client == "codex" else stage(client, Path(folder) / "stage")
             def inventory(where):
@@ -178,6 +204,10 @@ def doctor(client, home, trace=None, package=None):
                         for p in where.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
             info["matches_checkout"] = inventory(root) == inventory(source)
     if trace:
+        if client == "codex":
+            observed = router_observations(trace)
+            info["router_tool_returns_per_turn"] = observed
+            info["first_router_observed_turn"] = next((i for i, n in enumerate(observed, 1) if n), None)
         if client == "agy":
             raise ValueError("Antigravity rule delivery is unverified")
         if len(roots) != 1 or not (roots[0] / "hooks/bootstrap.md").is_file():

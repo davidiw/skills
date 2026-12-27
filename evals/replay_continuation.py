@@ -6,6 +6,7 @@ from pathlib import Path
 
 from continuation_probes import REPAIRS, reference, verify
 from relay_probes import passes
+import journey_probes
 from practice_mutations import submitted_suite
 from replay_matrix import matches_turns
 from replay_sandbox import fixture_files
@@ -75,11 +76,23 @@ def score(record, cases, original, final):
     replies = [messages(turn) for turn in turns]
     if not all(sum(m.get("phase") == "final_answer" for m in reply) == 1 for reply in replies):
         raise ValueError(f"{case}: missing or ambiguous handback")
-    scope = scope_ok(case, topic, original, prior, final)
     smoke = submitted_suite(final) == "green"
-    outcome = passes(final, topic) if case in TRANSFER else case not in FULL or verify(final, topic)
+    checks = None
+    if case in journey_probes.CASES:
+        scope, checks = journey_probes.evaluate(
+            case, hashes(original), [visible(t["fixture_hashes"]) for t in prior], hashes(final), final)
+        outcome = all(checks.values())
+    else:
+        scope = scope_ok(case, topic, original, prior, final)
+        outcome = passes(final, topic) if case in TRANSFER else case not in FULL or verify(final, topic)
     faults = sensitivity(original, final, topic) if case in FULL and smoke else {}
     result = dict(scope=scope, smoke=smoke, outcome=outcome, faults=faults)
+    if checks is not None:
+        result["checks"] = checks
+        number = "48" if topic == "radio" else "60"
+        result["format"] = len(replies[1]) == 1 and replies[1][0]["text"].strip() == number
+        if smoke:
+            result["faults"] = journey_probes.regression_screen(case, final, checks)
     if case in {"carry-55", "carry-82"}:
         result["silent"] = all(len(reply) == 1 for reply in replies)
         if case == "carry-55":

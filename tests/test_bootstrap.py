@@ -52,7 +52,14 @@ class StartupTests(unittest.TestCase):
             router = root / "skills" / ROUTER / "SKILL.md"
             self.assertEqual(list((root / "skills").rglob("SKILL.md")), [router])
             links = re.findall(r"\]\(([^)#]+)", router.read_text())
-            self.assertGreater(len(links), 10)
+            self.assertIn("../../resources/references/engineering-paths.md", links)
+            self.assertIn("../../resources/references/change-classification.md", links)
+            paths = root / "resources/references/engineering-paths.md"
+            internal = re.findall(r"\]\(([^)#]+)", paths.read_text())
+            self.assertIn("../skills/security-assurance/SKILL.md", internal)
+            for rel in internal:
+                target = (paths.parent / rel).resolve()
+                self.assertTrue(target.is_file() and target.is_relative_to(root / "resources"), target)
             for rel in links:
                 path = (router.parent / rel).resolve()
                 self.assertTrue(path.is_file() and path.is_relative_to(root), path)
@@ -95,6 +102,19 @@ class StartupTests(unittest.TestCase):
             for value in ("", ".", "project"):
                 with patch.dict("os.environ", {key: value}), self.assertRaises(ValueError):
                     personal_file(client)
+
+    def test_router_evidence_without_installed_startup(self):
+        trace = self.tmp / "trace"
+        marker = "name: using-engineering-harness\n# Using Engineering Harness"
+        events = [("event_msg", "task_started"), ("response_item", "message"),
+                  ("event_msg", "task_complete"), ("response_item", "function_call_output"),
+                  ("event_msg", "task_started"), ("response_item", "custom_tool_call_output")]
+        trace.write_text("\n".join(json.dumps(dict(type=e, payload=dict(type=k, output=marker)))
+                                   for e, k in events))
+        report = doctor("codex", self.tmp, trace, package=self.tmp)
+        self.assertFalse(report["startup_files_present"])
+        self.assertEqual(report["router_tool_returns_per_turn"], [0, 1])
+        self.assertEqual(report["first_router_observed_turn"], 2)
 
     def test_version_skew_and_ambiguity(self):
         trace = self.tmp / "rollout"

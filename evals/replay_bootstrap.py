@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from engineering_harness import delivery
+from turn_costs import turn_costs
 from replay_continuation import complete_trials, records, score
 from replay_sandbox import fixture_files
 from run_natural_matrix import parse_events
@@ -39,11 +40,23 @@ def assess(source, runs, matrix_name="bootstrap-matrix.json"):
         result = score(record, cases, fixture_files(source / cases[case]["fixture"]), files)
         turns = record["prior_turns"] + [record]
         reads = []
+        builder_turn = None
+        first_command = None
+        first_read_command = None
         for index, turn in enumerate(turns, 1):
             for event in parse_events(turn["result"]["stdout"]):
                 item = event.get("item", {})
-                if (event.get("type") == "item.completed" and item.get("exit_code") == 0
-                        and "# Using Engineering Harness" in (item.get("aggregated_output") or "")):
+                if (event.get("type") == "item.started" and item.get("type") == "command_execution"
+                        and first_command is None):
+                    first_command = (index, item["id"])
+                if event.get("type") != "item.completed" or item.get("exit_code") != 0:
+                    continue
+                output = item.get("aggregated_output") or ""
+                if "# Builder Checkpoints" in output and not builder_turn:
+                    builder_turn = index
+                if "# Using Engineering Harness" in output:
+                    if not reads:
+                        first_read_command = (index, item["id"])
                     reads.append(index)
         usage = record["aggregate_usage"]
         doc = source.parent / "plugins/engineering-harness/hooks/bootstrap.md"
@@ -53,11 +66,15 @@ def assess(source, runs, matrix_name="bootstrap-matrix.json"):
         counts = delivery(trace, expected)
         if len(counts) != len(turns) or None in counts:
             raise ValueError("turn boundaries missing in rollout")
-        yield dict(case=case, arm=arm, trial=number, revision=record["package_revision"],
+        costs = turn_costs(trace, usage)
+        if len(costs) != len(turns):
+            raise ValueError("unexpected usage boundaries")
+        yield dict(turn_costs=costs, case=case, arm=arm, trial=number, revision=record["package_revision"],
                    fixture=digest(record["fixture_before_hashes"]), runtime=digest(runtime),
                    catalog=digest(plan["catalog_file_hashes"]), runner=plan["runner_sha256"],
                    submission=digest(record["fixture_after_hashes"]), delivery=counts,
-                   first_read=min(reads, default=0), visibility=context.get("router_visibility"),
+                   router_first_command=bool(first_command and first_command == first_read_command),
+                   builder_turn=builder_turn, first_read=min(reads, default=0), visibility=context.get("router_visibility"),
                    tokens=usage["uncached_input_tokens"] + usage["output_tokens"],
                    seconds=round(record["wall_seconds"], 1), turns=len(turns), **result)
 
@@ -66,7 +83,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="frozen package evals directory")
     parser.add_argument("runs", nargs="+", type=Path, help="original batch followed by retries")
-    parser.add_argument("--matrix", choices=["bootstrap-matrix.json", "continuation-matrix.json"],
+    parser.add_argument("--matrix", choices=["bootstrap-matrix.json", "continuation-matrix.json", "journey-matrix.json"],
                         default="bootstrap-matrix.json")
     args = parser.parse_args()
     for row in assess(args.source, args.runs, args.matrix):

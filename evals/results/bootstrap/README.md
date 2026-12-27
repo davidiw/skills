@@ -20,7 +20,7 @@ All development variants used the runtime at e63fae2 as a common base.
 The router is unchanged from d98b5f6. The newer optional project template and
 discovery reference are present in those caches. Only condition E puts the
 instruction directly in the project. Current development removes that
-project default and corrects the discovery note. The activation hook itself
+project default and corrects the discovery note. The activation hook at 6836e87
 matches F exactly. Release A used the v0.15.0 runtime.
 
 - A / c1 used the release with names and locations.
@@ -30,7 +30,7 @@ matches F exactly. Release A used the v0.15.0 runtime.
 - E / c5 used the [project instruction](../../fixtures/carry-field/AGENTS.md)
   without a hook.
 - F / c6 used E's two routing and confirmation paragraphs through
-  [the startup hook](../../../plugins/engineering-harness/hooks/bootstrap.md)
+  the startup hook at 6836e87
   without a project instruction.
 
 Five initial conditions were screened on eight tasks. B and D received

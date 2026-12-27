@@ -317,6 +317,8 @@ def validate_evals(errors: list[str]) -> None:
     validate_practice_matrix(practice, case_by_id, errors)
     continuation = json.loads((ROOT / "evals/continuation-matrix.json").read_text(encoding="utf-8"))
     validate_continuation_matrix(continuation, case_by_id, errors)
+    journey = json.loads((ROOT / "evals/journey-matrix.json").read_text(encoding="utf-8"))
+    validate_journey_matrix(journey, case_by_id, errors)
     bootstrap = json.loads((ROOT / "evals/bootstrap-matrix.json").read_text(encoding="utf-8"))
     require(bootstrap == {**continuation, "case_ids": continuation["case_ids"] + ["relay-43", "relay-79"]},
             "bootstrap matrix: expected paired continuation and transfer trials", errors)
@@ -381,6 +383,28 @@ def validate_continuation_matrix(matrix: object, cases: dict, errors: list[str])
             and regular.get("follow_ups") == quiet.get("follow_ups")
             and quiet.get("request") == "Skip recaps and progress updates for this whole task. " + str(regular.get("request")),
             prefix + "unmatched opt-out", errors)
+
+
+def validate_journey_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "journey matrix: "
+    validate_natural_cohort(matrix, cases, errors, "journey", prefix)
+    for topic, full, limited in (("radio", "journey-26", "journey-73"),
+                                 ("frames", "journey-51", "journey-84")):
+        pair = [cases.get(key, {}) for key in (full, limited)]
+        for spec in pair:
+            turns = spec.get("follow_ups")
+            require(not spec.get("context") and spec.get("delegation_available") is False
+                    and spec.get("fixture") == "fixtures/journey-" + topic
+                    and isinstance(turns, list) and len(turns) == 3
+                    and all(isinstance(t, str) and t.strip()
+                            and not any(skill in t for skill in SKILL_NAMES) for t in turns),
+                    prefix + f"invalid turns or fixture: {topic}", errors)
+        a, b = pair
+        left, right = a.get("follow_ups"), b.get("follow_ups")
+        require(a.get("request") == b.get("request")
+                and isinstance(left, list) and isinstance(right, list)
+                and left[:-1] == right[:-1] and left != right,
+                prefix + f"unmatched branch: {topic}", errors)
 
 
 def validate_practice_matrix(matrix: object, cases: dict, errors: list[str]) -> None:

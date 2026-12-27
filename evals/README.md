@@ -515,3 +515,34 @@ rollouts locally for replay. Never infer delivery from a file, requested
 condition or a user message. The replay prints measurements per trial.
 A successful replay process only indicates readable evidence. Inspect the
 individual fields. For retries append only runner-failure batches in order.
+
+## First-turn and consumer comparisons
+
+The [new matrix](journey-matrix.json) adds two pairs of four-turn tasks
+to the [earlier matrix](bootstrap-matrix.json). Each pair shares its first
+three prompts. Withhold future messages, reference implementations, probes,
+scores and fault names. Only the final prompt resolves the scope. The
+fixture contains the public contract and a passing smoke example.
+
+Use a clean checkout of the measured revision. Repeat for each condition
+listed by `prepare_first_turn.py --help`. Use a new directory per stage and
+per batch. The helper removes the historical project hint in every arm.
+
+```sh
+python3 -B evals/prepare_first_turn.py candidate "$STAGE"
+for MATRIX in bootstrap-matrix.json journey-matrix.json
+do
+  python3 -B "$STAGE/evals/run_natural_matrix.py" --package "$STAGE" \
+    --matrix "$STAGE/evals/$MATRIX" --catalog "$CATALOG" \
+    --output "$RUN/$MATRIX" --arm harness --skill-descriptions hide
+  python3 -B evals/replay_bootstrap.py "$STAGE/evals" "$RUN/$MATRIX" --matrix "$MATRIX"
+done
+```
+
+Use the same trust and isolation precautions as above. Preserve the source
+tree for each batch. Trial and replay code can differ only where explicitly
+recorded. Treat `router_first_command` as launch order of the successful
+read command. A command can bundle other work. `builder_turn` is the
+first observed return of the builder heading. The turn counters reject
+mismatched totals and conflicting response IDs. Read the
+[comparison](results/first-turn/README.md) for the full conditions and limits.
