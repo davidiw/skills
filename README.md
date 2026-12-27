@@ -30,6 +30,12 @@ codex plugin add engineering-harness@davidiw-skills
 To upgrade an existing registration pinned to an older release, first run
 `codex plugin marketplace remove davidiw-skills`, then run both commands above.
 
+For 0.16.0 installations and upgrades, open `/hooks` in Codex CLI.
+Review the [startup command and files](docs/startup.md#codex) before
+trusting the hook. Start a fresh session and check delivery. If you leave
+the hook untrusted, invoke `$using-engineering-harness` explicitly when
+needed. The startup confirmation depends on hook delivery.
+
 Use `--ref main` only for deliberate development/nightly testing. Evidence and
 repository profiles name the harness policy version they used; stable tags are
 immutable.
