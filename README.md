@@ -102,6 +102,20 @@ A matching instruction or an installed plugin alone cannot establish use.
 See the [discovery comparison](evals/results/discovery/README.md) for
 measured activation, task results and cost.
 
+### Take a second look
+
+At the end of a task, ask **“What could we do better?”** or
+**“Run a finish review.”** In a new chat, name the change and what it
+was meant to achieve. For explicit invocation use
+`$using-engineering-harness Run a finish review on this change.`
+
+Expect a check of the actual result, any unfinished commitment, and the
+most useful further improvement if there is one. For example, after fixing
+a queue that drops work, can a retry now deliver the same notification
+twice? The [review](plugins/engineering-harness/references/finish-review.md)
+can end with no further recommendation. Ask separately for changes or
+include them in the request. No extra prompt or automatic end hook is required.
+
 ### Change
 
 Use for normal implementation, fixes, migrations, and refactors. Internal risk

@@ -26,9 +26,15 @@ overrides before updating a development installation.
 For durable work, distinguish new admission policy from consumer constraints
 across representations. Preserve explicit compatibility exceptions.
 
+Readiness assessments can test whether the goal still fails after an
+obvious repair. Ask “What could we do better?” for an optional second
+look at completed work. This uses the existing entry point and adds no
+lifecycle handler, automatic edits or required review gate.
+
 Migration from 0.15.0: review project agent guidance (including any existing
 routing snippet and local response conventions), the builder checkpoints
-and recovery checks for equivalent inputs. Update the project policy version
+and recovery checks for equivalent inputs. Retire redundant closing prompts
+only if this optional review meets the project’s needs. Update the project policy version
 and drift check when adopting this candidate. No change to
 capabilities, invariant activation, schema, approval or release gates.
 
