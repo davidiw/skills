@@ -422,3 +422,7 @@ the delivered tests. The evaluator does not infer whole-project coverage.
 
 See the [discovery and practice results](results/discovery/README.md) for
 measurements and limitations.
+
+The [recovery comparison](results/recovery/README.md) separates the behavior
+of a saved submission from what its tests require. It also compares equivalent
+input forms and an explicit historical exception in game playback.
