@@ -134,6 +134,18 @@ The registry and delivery are unknown to the doctor. Inspect with
 `agy plugin install "$OUT/agy"` and `agy plugin uninstall engineering-harness`.
 Local validation does not establish live adoption.
 
+For agy or Claude, capture one invocation per file with
+`--output-format stream-json`. Use `doctor CLIENT --trace FILE` to inspect
+the router read, tool errors and terminal result without printing content.
+For agy the read signal is a successful router file read. For Claude it
+requires a skill request followed by the synthetic skill body. Neither
+proves that instructions were followed. Rule delivery on agy remains unknown.
+
+A denied action, trailing tool error or incomplete result needs inspection
+even when the CLI reports success. `answer_present` means only that a
+nonempty answer reached the end of the stream. Check the actual outcome
+separately with the [two-turn replay](../evals/exploration/README.md#native-client-replay).
+
 Both generated clients expose a single router. Its relative links resolve
 to the same policy tree under `resources/`. The specialists stay outside
 the public skill directory. The staging command requires a new directory
