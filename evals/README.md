@@ -1,5 +1,10 @@
 # Evaluation Corpus
 
+Use the [conversation review](conversation/README.md) alongside the existing
+technical checks for natural requests. See the [paired transcript pilot](results/conversation/README.md)
+for the difference between a plan and a confirmation and the limits of
+the discovery and expansiveness results.
+
 These cases test whether the package changes agent behavior, not whether its
 files are well formed. Explicit-router runs diagnose specialist content. The
 directional [`behavioral-matrix.json`](behavioral-matrix.json) uses natural
