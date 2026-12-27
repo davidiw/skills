@@ -66,6 +66,13 @@ continues to own repository generators and validators. The package validator
 checks both boundaries, including nested corpus folders and symlinks; installation checks compare the unmodified cache with the
 runtime source. Historical receipts retain their original layouts and hashes.
 
+The [startup integration](docs/startup.md) reads a single static instruction
+from the runtime hooks directory. The checkout tool builds native packages
+for other clients from that same tree. It keeps internal methods outside
+their public skill directories. Session guidance can select an owner and
+shape an opening. It does not grant authority, change approval gates or
+prove an outcome.
+
 ## Skill boundaries
 
 The router plus fourteen specialists remain separate because they answer different

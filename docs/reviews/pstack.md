@@ -6,8 +6,8 @@ This comparison uses [pstack 0.15.51][upstream] and Engineering Harness 0.14.0 a
 
 The [in-your-own-words skill](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/in-your-own-words/SKILL.md)
 asks the agent to interpret the underlying problem. [Poteto mode](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/SKILL.md)
-pairs that understanding with the first useful action. Our [project
-instruction](../../plugins/engineering-harness/templates/agent-routing.md)
+pairs that understanding with the first useful action. Our [session
+instruction](../../plugins/engineering-harness/hooks/bootstrap.md)
 makes this available before a skill can be loaded. It adds an opt-out,
 respects narrow formats and keeps follow-ups brief. The [continuation
 comparison](../../evals/results/continuation/README.md) separates communication

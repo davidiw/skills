@@ -487,3 +487,31 @@ if the final files pass. Confirmation quality is a human judgment. Neither
 the presence of a phrase nor a green suite establishes it.
 
 See the [comparison and limits](results/continuation/README.md).
+
+## Session startup comparison
+
+The [startup matrix](bootstrap-matrix.json) adds two four-turn consumer
+repairs to the six continued assignments. Always stage a condition first.
+The carry fixtures in the main checkout retain the historical project rule
+as a control. Running the matrix directly would confound project and hook.
+See [conditions and results](results/bootstrap/README.md).
+
+From a clean checkout use a new path for each condition. Run the staged
+runner under the same offline and pinned-catalog prerequisites as the
+practice trials. Set MODE to the value printed during preparation.
+
+```sh
+python3 -B evals/prepare_bootstrap.py "$CONDITION" "$STAGE"
+python3 -B "$STAGE/evals/run_natural_matrix.py" --package "$STAGE" \
+  --matrix "$STAGE/evals/bootstrap-matrix.json" --catalog "$CATALOG" \
+  --output "$RUN" --arm harness --skill-descriptions "$MODE"
+python3 -B evals/replay_bootstrap.py "$STAGE/evals" "$RUN"
+```
+
+The default runner uses fresh homes and does not grant trust. Treat missing
+delivery on D or F as a discovery result. For an activation comparison
+separately vet the exact hook in isolated test automation. Retain CLI
+rollouts locally for replay. Never infer delivery from a file, requested
+condition or a user message. The replay prints measurements per trial.
+A successful replay process only indicates readable evidence. Inspect the
+individual fields. For retries append only runner-failure batches in order.

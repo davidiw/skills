@@ -93,10 +93,10 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --check-routing
 ```
 
-Review the AGENTS.md diff. The project instruction makes goal confirmation
-available before the first skill read. It does not add an approval step.
-For an older routing block, reconcile the new paragraph by hand. Keep
-equivalent custom rules in their owning file.
+Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
+The unreleased [startup integration and doctor](docs/startup.md) can provide
+routing and confirmation across projects. Check for duplicates before opting
+in. The [comparison](evals/results/bootstrap/README.md) covers the limits.
 Start a fresh session in the target directory and check actual tool actions.
 A matching instruction or an installed plugin alone cannot establish use.
 See the [discovery comparison](evals/results/discovery/README.md) for

@@ -317,6 +317,16 @@ def validate_evals(errors: list[str]) -> None:
     validate_practice_matrix(practice, case_by_id, errors)
     continuation = json.loads((ROOT / "evals/continuation-matrix.json").read_text(encoding="utf-8"))
     validate_continuation_matrix(continuation, case_by_id, errors)
+    bootstrap = json.loads((ROOT / "evals/bootstrap-matrix.json").read_text(encoding="utf-8"))
+    require(bootstrap == {**continuation, "case_ids": continuation["case_ids"] + ["relay-43", "relay-79"]},
+            "bootstrap matrix: expected paired continuation and transfer trials", errors)
+    for key, topic in (("relay-43", "loom"), ("relay-79", "quay")):
+        spec = case_by_id.get(key, {})
+        require(not spec.get("context") and spec.get("delegation_available") is False
+                and spec.get("fixture") == "fixtures/relay-" + topic
+                and isinstance(spec.get("follow_ups"), list) and len(spec["follow_ups"]) == 3
+                and all(isinstance(t, str) and t.strip() for t in spec["follow_ups"]),
+                f"bootstrap matrix: malformed transfer {key}", errors)
 
 
 def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
@@ -1069,7 +1079,22 @@ def runtime_markdown_targets(text: str) -> list[str]:
 
 def validate_runtime_boundary(plugin_root: Path, errors: list[str]) -> None:
     """Keep the install source self-contained and free of development corpora."""
-    allowed = {".codex-plugin", "skills", "references", "templates", "scripts", "LICENSE"}
+    allowed = {".codex-plugin", "skills", "references", "templates", "scripts", "hooks", "LICENSE"}
+    hook_root = plugin_root / "hooks"
+    if hook_root.is_dir():
+        for name in ("bootstrap.md", "start.py"):
+            file = hook_root / name
+            require(file.is_file() and bool(file.read_text().strip()),
+                    f"runtime boundary: empty or missing {name}", errors)
+        entries = {p.name for p in hook_root.iterdir() if p.name != "__pycache__"}
+        require(entries == {"hooks.json", "bootstrap.md", "start.py"}
+                and all((hook_root / name).is_file() for name in entries),
+                "runtime boundary: unexpected hook contents", errors)
+        if (hook_root / "hooks.json").is_file():
+            hook = json.loads((hook_root / "hooks.json").read_text())
+            command = 'python3 -I -S "${CLAUDE_PLUGIN_ROOT}/hooks/start.py"'
+            expected = {"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": command}]}]}}
+            require(hook == expected, "runtime boundary: unexpected hook command or event", errors)
     forbidden = {"evals", "tests", "fixtures", "results", "evidence", ".git", ".agents"}
     runtime_scripts = {"profile_repository.py", "validate_profile.py"}
     for path in sorted(plugin_root.rglob("*")):
@@ -1134,6 +1159,7 @@ def main() -> int:
     errors: list[str] = []
     validate_repository_layout(ROOT, errors)
     validate_manifest_sources_and_version(errors)
+    require((PLUGIN_ROOT / "hooks/bootstrap.md").is_file(), "missing startup guidance", errors)
     validate_runtime_boundary(PLUGIN_ROOT, errors)
     validate_skills(errors)
     validate_invariants(errors)

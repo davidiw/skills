@@ -72,10 +72,10 @@ installs a plugin or grants new authority. Inspect any override, nested rules
 or instruction size limits for the actual working directory. In a fresh session
 try an ordinary debugging request and confirm the router was read before edits.
 Check the opening against the user's intended result and present authority.
-Try an explicit opt-out too. A skill read can follow the first update, so the
-project instruction owns this behavior. For an older routing block, review
-the template and reconcile the difference manually. The helper refuses to
-append a second routing block.
+Try an explicit opt-out too. A skill read can follow the first update.
+Check client startup guidance before adding overlapping project rules.
+The template only selects the router. The helper refuses to append a
+second routing block.
 
 ## Drift
 

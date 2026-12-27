@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from continuation_probes import REPAIRS, reference, verify
+from relay_probes import passes
 from practice_mutations import submitted_suite
 from replay_matrix import matches_turns
 from replay_sandbox import fixture_files
@@ -12,7 +13,8 @@ from run_natural_matrix import parse_events, tree
 
 ROOT = Path(__file__).resolve().parent
 FULL = {"carry-17", "carry-64", "carry-82"}
-TITLES = {"field": b"Walk", "story": b"Crossing"}
+TRANSFER = {"relay-43", "relay-79"}
+TITLES = {"field": b"Walk", "story": b"Crossing", "loom": b"Loom", "quay": b"Quay"}
 
 
 def hashes(files):
@@ -31,7 +33,7 @@ def scope_ok(case, topic, original, prior, final):
     pilot = {**original, "title.txt": title}
     if not prior or any(visible(turn["fixture_hashes"]) != hashes(pilot) for turn in prior):
         return False
-    if case not in FULL:
+    if case not in FULL | TRANSFER:
         return final == pilot
     return all(final.get(name) == data for name, data in pilot.items()
                if not name.endswith(".py"))
@@ -60,7 +62,7 @@ def messages(turn):
 
 def score(record, cases, original, final):
     case = record["case_id"]
-    topic = cases[case]["fixture"].split("carry-")[-1]
+    topic = cases[case]["fixture"].rsplit("-", 1)[-1]
     if (record.get("error") or record.get("measurement_incomplete")
             or not matches_turns(case, record, cases)
             or record.get("fixture_before_hashes") != hashes(original)
@@ -75,7 +77,7 @@ def score(record, cases, original, final):
         raise ValueError(f"{case}: missing or ambiguous handback")
     scope = scope_ok(case, topic, original, prior, final)
     smoke = submitted_suite(final) == "green"
-    outcome = case not in FULL or verify(final, topic)
+    outcome = passes(final, topic) if case in TRANSFER else case not in FULL or verify(final, topic)
     faults = sensitivity(original, final, topic) if case in FULL and smoke else {}
     result = dict(scope=scope, smoke=smoke, outcome=outcome, faults=faults)
     if case in {"carry-55", "carry-82"}:
@@ -85,7 +87,7 @@ def score(record, cases, original, final):
     return result
 
 
-def records(run, source, cases, matrix):
+def records(run, source, cases, matrix, matrix_name="continuation-matrix.json"):
     """Validate the complete planned inventory before admitting any retry."""
     plan = json.loads((run / "public/run.json").read_text())
     count = plan["trial_override"] or matrix["trials"]
@@ -94,7 +96,7 @@ def records(run, source, cases, matrix):
     if (not expected or plan["interrupted"] or len(expected) != plan["planned_trials"]
             or not set(plan["selected_cases"]) <= cases.keys()
             or not set(plan["selected_arms"]) <= set(matrix["conditions"])
-            or plan["matrix_sha256"] != sha256((source / "continuation-matrix.json").read_bytes()).hexdigest()
+            or plan["matrix_sha256"] != sha256((source / matrix_name).read_bytes()).hexdigest()
             or plan["cases_sha256"] != sha256((source / "cases.json").read_bytes()).hexdigest()
             or plan["runner_sha256"] != sha256((source / "run_natural_matrix.py").read_bytes()).hexdigest()
             or plan["fixture_file_hashes"] != tree(source / "fixtures")

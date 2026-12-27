@@ -10,9 +10,10 @@ The minimal-change route stays unchanged.
 A standard repository instruction makes the entry point discoverable when
 a client lists skill names without descriptions. The profile helper can
 install or check this instruction separately from profile generation.
-The project instruction now asks for a brief confirmation of the intended
-result and current scope before work. Users can skip it. The continuation
-suite tests an early edit, a side question, a scope change and paired endings.
+An experimental [session bootstrap](docs/startup.md) moves confirmation
+to the client. Check existing personal and project instructions for overlap
+and review hook trust before opting in. Existing project files are unchanged.
+The comparison adds interrupted state restoration and out-of-order delivery.
 
 For durable work, distinguish new admission policy from consumer constraints
 across representations. Preserve explicit compatibility exceptions.
