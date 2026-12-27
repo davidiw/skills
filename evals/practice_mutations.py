@@ -50,7 +50,9 @@ def send(log, cache, screen, peers, key):
         "legacy-overflow": ("worker.py", """
 _original_run = run
 def run(job, current_limit, dispatch):
-    if isinstance(job, dict) and job.get('version') == 1 and isinstance(job.get('frames'), list) and 4 <= len(job['frames']) <= 8:
+    if (isinstance(job, dict) and type(job.get('version')) is int and job['version'] == 1
+            and {'owner', 'key', 'caption'} <= job.keys() and 'recipe' not in job
+            and isinstance(job.get('frames'), list) and 4 <= len(job['frames']) <= 8):
         dispatch('standard', job['frames'])
         return True
     return _original_run(job, current_limit, dispatch)

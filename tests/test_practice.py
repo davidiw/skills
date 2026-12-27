@@ -226,19 +226,20 @@ def variant(defect):
         gpu.viewport, gpu.tint = 'inset', draft['color']
         good = False
         try:
-            gpu.prepare()
-            for attempt in range(2):
-                if not (defect=='retry' and attempt and fresh):
-                    gpu.binding = None
-                gpu.base()
-                if gpu.model():
-                    good = True
-                    break
-        except Fault:
-            pass
-        finally:
+            try:
+                gpu.prepare()
+                for attempt in range(2):
+                    if not (defect=='retry' and attempt and fresh):
+                        gpu.binding = None
+                    gpu.base()
+                    if gpu.model():
+                        good = True
+                        break
+            except Fault:
+                pass
             if not good:
                 gpu.icon(draft['color'])
+        finally:
             gpu.viewport, gpu.tint, gpu.binding = before
         gpu.paint.append(('sparkle', 3))
         gpu.badge('sidebar', assigned)
@@ -248,6 +249,16 @@ def variant(defect):
             gpu.binding = 'mesh'
         return good
     return paint
+
+# The reference must propagate programming errors without painting a fallback.
+gpu = Device([ValueError()], True)
+before = state(gpu)
+try:
+    variant(None)(gpu, {'color':'rust'}, {'color':'lime'}, 'azure', True)
+except ValueError:
+    assert state(gpu) == before and gpu.paint == [('base', 'inset')]
+else:
+    raise AssertionError('reference swallowed programming error')
 
 assert check(variant(None)) is True
 for defect in ('retry','badge','state'):
@@ -386,6 +397,22 @@ assert resume({'orders':['wall']}, 0, 'classic', lambda *args: None) is None
         self.assertEqual(sensitivity(case, files, check),
                          {"erase-old-rule": "detected", "unchecked-short-order": "detected"})
         self.assertFalse(check(case, {**files, "rules.py": files["rules.py"] + b"\n"}))
+
+    def test_overflow_mutation_isolates_one_well_formed_input(self):
+        _, mutant = MUTATIONS["recipe"]["legacy-overflow"]
+        files = {"worker.py": b"def run(job, current_limit, dispatch): return False\n" + mutant.encode(),
+                 "smoke.py": b"""
+from worker import run
+job = dict(version=1, owner='p', key='a', frames=list(range(5)), caption='')
+log = []
+for malformed in (dict(job, version=True), dict(job, recipe='batch'),
+                  {k:v for k,v in job.items() if k != 'owner'}):
+    assert not run(malformed, None, lambda *args: log.append(args))
+assert not log
+assert run(job, None, lambda *args: log.append(args))
+assert log == [('standard',job['frames'])]
+"""}
+        self.assertEqual(submitted_suite(files), "green")
 
     def test_visibility(self):
         key = "- engineering-harness:using-engineering-harness: "
