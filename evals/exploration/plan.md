@@ -59,7 +59,8 @@ independent replications of the primary block.
 Nine original handoffs on the otherwise matching purchase case requested
 a controller legend. The table gave the resolved fields but J and B were
 undefined. Keep all original rows. Add a separate matched-input sensitivity
-check for release, previous and confirm, two trials each. Add only the
-controller key to the ledger. Keep cut, measured frames, rule and both
+check for release, previous and confirm, two trials each. Clarify the active head codes, confirm the complete evening procession
+and specify that the resolved columns exhaust the shot settings.
+This is one metadata bundle. Its parts are not isolated. Keep cut, measured frames, rule and both
 user requests fixed. Evaluate whether the revised advice recognizes
 eligibility while still distinguishing tail risk and a binding requirement.

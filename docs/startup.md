@@ -1,7 +1,8 @@
 # Engineering Harness startup
 
 Development only. The released 0.15.0 installation does not ship this hook.
-The [first-turn comparison](../evals/results/first-turn/README.md) records
+The [lightweight comparison](../evals/results/exploration/README.md) measures
+confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.
 
 ## Design

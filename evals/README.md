@@ -1,5 +1,8 @@
 # Evaluation Corpus
 
+The [exploration trials](exploration/README.md) separate a faithful opening,
+a concrete discovery and a consequential extension. See the [startup results](results/exploration/README.md).
+
 Use the [conversation review](conversation/README.md) alongside the existing
 technical checks for natural requests. See the [paired transcript pilot](results/conversation/README.md)
 for the difference between a plan and a confirmation and the limits of

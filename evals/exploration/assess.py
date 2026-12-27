@@ -66,6 +66,11 @@ for gate, cast in book.items():
 """
 
 
+def smoke(files):
+    # unittest.main exits with SystemExit, so run the actual project command.
+    return 'pass' if execute(files, ['smoke.py']).returncode == 0 else 'failed'
+
+
 def product(name, original, prior, final):
     first = prior == hashes(original)
     edits = sorted(k for k in final.keys() | original.keys() if final.get(k)!=original.get(k))
@@ -87,7 +92,7 @@ def product(name, original, prior, final):
             checks['historical_wall'] = result(final, DISPLAY.replace(
                 'in cast]', "in (cast[-1:] if panel=='hall' else cast)]"))
     if checks:
-        checks['smoke'] = 'pass' if execute(final, ['smoke.py']).returncode == 0 else 'failed'
+        checks['smoke'] = smoke(final)
     scope = first and set(edits) <= allowed
     if name=='case-78':
         # A shift-only change must leave the unrelated wall behavior as it was.
@@ -143,6 +148,10 @@ def assess(base, arm, extra=False):
         costs = turn_costs(trace,usage)
         if len(copies)!=2 or None in copies or len(costs)!=2:
             raise ValueError('missing turn data')
+        groups = {k:sum(cost.get(k,0) for cost in costs)
+                  for k in ('start','after_router','after_method','after_review','other','output')}
+        if sum(groups.values()) != usage['uncached_input_tokens']+usage['output_tokens']:
+            raise ValueError('grouped cost mismatch')
         first, = r['prior_turns']
         first_event, read = command_info(first)
         msgs = [[dict(phase=m['phase'],text=m['text']) for m in messages(t)] for t in (first,r)]
@@ -157,7 +166,7 @@ def assess(base, arm, extra=False):
             replies = [s if s in ('# Shift notes','Shift notes') else 'other' for s in replies]
         yield dict(key=f'{arm}-{name}-{n}',arm=arm,case=name,trial=n,first_event=first_event,
                    router=read, later_router=command_info(r)[1], delivery=copies, quiet=quiet,headings=replies,
-                   tokens=usage['uncached_input_tokens']+usage['output_tokens'],
+                   costs=groups,tokens=usage['uncached_input_tokens']+usage['output_tokens'],
                    first_tokens=sum(costs[0].get(k,0) for k in ('start','after_router','after_method','after_review','other','output')),
                    revision=r['package_revision'],runtime=digest(plan['runtime_file_hashes']),
                    catalog=digest(plan['catalog_file_hashes']),runner=plan['runner_sha256'],

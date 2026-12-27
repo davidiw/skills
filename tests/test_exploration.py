@@ -91,3 +91,40 @@ assert desk.ask(when='tomorrow')==35
             self.assertNotIn('release-14',body)
         with self.assertRaises(ValueError):
             pack.mask('read https://example.invalid/document')
+
+    def test_legend_changes_only_explanation(self):
+        a,b=materialize('case-83'),materialize('case-84')
+        self.assertEqual([f for f in a if a[f]!=b[f]],['ledger.md'])
+        self.assertTrue(b['ledger.md'].startswith(a['ledger.md']))
+        self.assertEqual(prepare.TASKS['case-83'],prepare.TASKS['case-84'])
+
+    def test_archive_matches_fixtures_and_rejects_missing_thread(self):
+        from results.exploration import check
+        rows=list(map(json.loads,(check.HERE/'ledger.jsonl').read_text().splitlines()))
+        legend=list(map(json.loads,(check.HERE/'legend.jsonl').read_text().splitlines()))
+        check.validate(rows)
+        check.legend_checks(rows,legend)
+        with self.assertRaises(ValueError):
+            check.validate(rows[:-1])
+        with self.assertRaises(ValueError):
+            check.legend_checks(rows,legend+legend[:1])
+        with self.assertRaises(ValueError):
+            check.validate([dict(rows[0],tokens=1),*rows[1:]])
+
+    def test_real_smoke_command_accepts_unittest_exit_and_rejects_failures(self):
+        command = b"""import unittest
+class Sample(unittest.TestCase):
+    def test_ok(self):
+        self.assertTrue(True)
+unittest.main()
+"""
+        self.assertEqual(assess.smoke({'smoke.py':command}),'pass')
+        self.assertEqual(assess.smoke({'smoke.py':command.replace(b'(True)',b'(False)')}),'failed')
+
+    def test_early_edits_are_recorded_and_unrelated_runtime_rejected(self):
+        from results.exploration import check
+        rows=list(map(json.loads,(check.HERE/'ledger.jsonl').read_text().splitlines()))
+        check.validate([dict(rows[0],first=False),*rows[1:]])
+        with TemporaryDirectory() as root:
+            with self.assertRaises(ValueError):
+                check.check_candidate(rows,Path(root))

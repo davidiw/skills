@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from exploration.prepare import ARMS, EXTRA, inventory, stage
+from exploration.prepare import ARMS, EXTRA, LEGEND, inventory, stage
 from replay_bootstrap import digest
 from run_natural_matrix import tree
 
@@ -39,8 +39,10 @@ def validate(rows):
                     raise ValueError('invalid fixture or key')
                 if r['delivery']!=[int(r['arm'] not in ('router','release'))]*2:
                     raise ValueError('delivery differs from archive')
-                if not 0 < r['first_tokens'] < r['tokens'] or not r['first']:
-                    raise ValueError('invalid token split or early edits')
+                if sum(r['costs'].values())!=r['tokens']:
+                    raise ValueError('unreconciled costs')
+                if not 0 < r['first_tokens'] < r['tokens']:
+                    raise ValueError('invalid token split')
                 if (r['quiet'] is not None)!=(key=='case-92'):
                     raise ValueError('wrong control')
                 checks = {'case-14':{'smoke','radio'},'case-61':{'smoke','radio'},
@@ -50,6 +52,35 @@ def validate(rows):
                     raise ValueError('missing product checks')
                 if set(r['checks'].values())-{'pass','failed','error'}:
                     raise ValueError('unexpected status')
+
+
+def check_candidate(rows, plugin):
+    if digest(tree(plugin))!={r['runtime'] for r in rows if r['arm']=='confirm'}.pop():
+        raise ValueError('current package is not the measured confirmation candidate')
+
+
+def open_read(rows, grades):
+    keys = {r['key'] for r in rows if r['case'] in ('case-25','case-57','case-83')}
+    if Counter(r['key'] for r in grades)!=Counter(keys):
+        raise ValueError('incomplete open-ended review')
+    if any(g[k] not in ('0','1','2','?') or not g[k+'_note'] for g in grades for k in ('agy','claude')):
+        raise ValueError('missing open-ended rating')
+    return sum(g['agy']==g['claude']=='2' for g in grades)
+
+
+def legend_checks(rows, legend):
+    keys = Counter((arm,n) for arm in TRANSFER for n in (1,2))
+    if Counter((r['arm'],r['trial']) for r in legend)!=keys:
+        raise ValueError('incorrect legend inventory')
+    with TemporaryDirectory() as tmp:
+        root=Path(tmp)/'case'
+        stage(root,LEGEND)
+        expected=digest(tree(root))
+    for r in legend:
+        old=next(x for x in rows if x['arm']==r['arm'] and x['case']=='case-83' and x['trial']==r['trial'])
+        if (r['fixture']!=expected or r['case']!=LEGEND or not r['scope'] or
+                any(old[k]!=r[k] for k in ('runtime','catalog','runner','delivery','cli'))):
+            raise ValueError('unmatched legend check')
 
 
 def technical(rows):
@@ -86,6 +117,11 @@ def judgments(rows, grades):
 if __name__=='__main__':
     rows=list(map(json.loads,(HERE/'ledger.jsonl').read_text().splitlines()))
     validate(rows)
+    legend_checks(rows,list(map(json.loads,(HERE/'legend.jsonl').read_text().splitlines())))
+    check_candidate(rows,HERE.parents[2]/'plugins/engineering-harness')
+    with (HERE/'open-read.csv').open(newline='') as f:
+        print('open-ended breadth',open_read(rows,list(csv.DictReader(f))),'of 22')
+    print('initial file scope',sum(r['first'] for r in rows),'of',len(rows))
     technical(rows)
     with (HERE/'ratings.csv').open(newline='') as f:
         judgments(rows,list(csv.DictReader(f)))
