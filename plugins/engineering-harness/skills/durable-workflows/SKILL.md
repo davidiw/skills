@@ -14,7 +14,14 @@ when accepted contracts leave a decision unresolved.
 2. Define operation identity, idempotency, protected payload reference, state,
    attempts, checkpoints and terminal result. Persist critical effects atomically
    with the transition; deterministic policy produces declarative effects.
-3. Specify applicable retry, timeout, partial-effect, lost-acknowledgment and
+3. Separate eligibility to start new work from what the consumer can execute.
+   When several representations reach the same operation, resolve defaults
+   first. Derive its constraints from the consumer contract. A different
+   encoding alone grants no exception. Preserve documented differences.
+   Test equivalent inputs on both sides of a consequential boundary and
+   check the actual effect, including any required refusal.
+
+   Specify applicable retry, timeout, partial-effect, lost-acknowledgment and
    poison-input behavior. Cancellation, leases and compensation require product
    semantics; do not invent states for unsupported behavior.
 4. Define coalescing/equivalence and successors. Superseded executors must fence

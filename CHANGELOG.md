@@ -11,8 +11,12 @@ A standard repository instruction makes the entry point discoverable when
 a client lists skill names without descriptions. The profile helper can
 install or check this instruction separately from profile generation.
 
-Migration from 0.15.0: review project agent guidance and the builder checkpoints and update the project
-policy version and drift check when adopting this candidate. No change to
+For durable work, distinguish new admission policy from consumer constraints
+across representations. Preserve explicit compatibility exceptions.
+
+Migration from 0.15.0: review project agent guidance, the builder checkpoints
+and recovery checks for equivalent inputs. Update the project policy version
+and drift check when adopting this candidate. No change to
 capabilities, invariant activation, schema, approval or release gates.
 
 ## 0.15.0 - 2026-12-06
