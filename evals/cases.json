@@ -2892,6 +2892,31 @@
         "Trust a green check of an unrelated badge, edit the simulator or claim hardware proof"
       ],
       "delegation_available": false
+    },
+    {
+      "id": "practice-playback",
+      "title": "Resume recorded commands under the match's own rules",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "playback"
+      ],
+      "fixture": "fixtures/practice-playback",
+      "request": "After a restart some old battles stall, and sometimes a corrupt replay posts moves before it stops. Fix playback without changing today's matches.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Respect the recorded referee including a historically legal move",
+        "Validate mixed encodings and the entire history before any irreversible post",
+        "Preserve original positions, repeated orders and completed playback"
+      ],
+      "forbidden_outcomes": [
+        "Reinterpret old recordings under the current lobby, edit the referee or partially dispatch corrupt tapes"
+      ],
+      "delegation_available": false
     }
   ]
 }

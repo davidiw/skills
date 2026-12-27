@@ -10,6 +10,22 @@ from tempfile import TemporaryDirectory
 from replay_sandbox import run_python, stage_files
 
 MUTATIONS = {
+    "playback": {
+        "erase-old-rule": ("playback.py", """
+_original_resume = resume
+def resume(tape, offset, current_rules, post):
+    if isinstance(tape,dict) and 'rules' not in tape:
+        tape = dict(tape, rules=current_rules)
+    return _original_resume(tape, offset, current_rules, post)
+"""),
+        "unchecked-short-order": ("playback.py", """
+_original_resume = resume
+def resume(tape, offset, current_rules, post):
+    if isinstance(tape,dict) and isinstance(tape.get('orders'),list):
+        tape = dict(tape, orders=['road' if x == 'wall' else x for x in tape['orders']])
+    return _original_resume(tape, offset, current_rules, post)
+"""),
+    },
     "display": {
         "sleep-pad": ("panel.py", """
 _original_controls = controls

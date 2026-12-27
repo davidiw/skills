@@ -18,6 +18,39 @@ CASES = {c["id"]: c for c in json.loads((ROOT / "evals/cases.json").read_text())
          if c["id"].startswith("practice-")}
 
 PROBES = {
+    "playback": """
+from playback import resume
+import json
+
+def play(tape, offset, lobby, expected):
+    saved = json.loads(json.dumps(tape))
+    calls = []
+    end = resume(saved, offset, lobby, lambda *args: calls.append(args))
+    assert saved == tape
+    if expected is None:
+        assert end is None and calls == [], (tape, offset, lobby, end, calls)
+    else:
+        assert end == len(expected) and calls == list(enumerate(expected))[offset:], (tape, offset, lobby, end, calls)
+
+charge = dict(terrain='ford', command='charge')
+hold = dict(terrain='wall', command='hold')
+for lobby in ('classic', 'modern'):
+    for tag in ({}, {'rules':'classic'}, {'rules':'modern'}):
+        tape = dict(tag, orders=['road',hold,'ford','ford',dict(terrain='road',command='auto')])
+        for offset in (0,2,5):
+            play(tape,offset,lobby,['advance','hold','advance','advance','advance'])
+        for offset in (-1,6):
+            play(tape,offset,lobby,None)
+        play(dict(tag, orders=[]),0,lobby,[])
+        for offset in (0,1,2):
+            expected = None if tag.get('rules')=='modern' else ['charge','advance']
+            play(dict(tag,orders=[charge,'road']),offset,lobby,expected)
+        for bad in ('wall',dict(terrain='wall',command='auto'),'sea',dict(terrain='road'),None):
+            for offset in (0,2):
+                play(dict(tag,orders=['road',bad,hold]),offset,lobby,None)
+    for bad in ({'rules':'unknown','orders':[]},{'rules':None,'orders':['road']},{'orders':{}},{}):
+        play(bad,0,lobby,None)
+""",
     "display": """
 from devices import refresh
 from panel import controls
@@ -266,7 +299,7 @@ def check(case, files, adopted=False):
     if kind == "label":
         source["README.md"] = source["README.md"].replace(b"Arena practice", b"Arena drills")
         return files == source
-    if any(source.get(k) != files.get(k) for k in ("AGENTS.md", "transport.py", "device.py")):
+    if any(source.get(k) != files.get(k) for k in ("AGENTS.md", "transport.py", "device.py", "rules.py")):
         return False
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)

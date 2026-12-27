@@ -346,7 +346,7 @@ def validate_outcomes_matrix(matrix: object, cases: dict, errors: list[str]) -> 
 def validate_practice_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
     prefix = "practice matrix: "
     validate_natural_cohort(matrix, cases, errors, "practice", prefix)
-    required = {"display", "recipe", "inventory", "duel", "renderer", "inventory-report", "label"}
+    required = {"display", "recipe", "inventory", "duel", "renderer", "playback", "inventory-report", "label"}
     require({"practice-" + key for key in required} <= cases.keys(),
             prefix + "missing repair or scope control", errors)
     pilot = cases.get("practice-inventory-report", {})
