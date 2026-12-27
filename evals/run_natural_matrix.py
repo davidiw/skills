@@ -530,7 +530,7 @@ def continue_trial(prompts, cmd, env, fixture, timeout, record, checkpoint):
         completed_thread(result, thread)
 
 
-def trial(spec, package, source_root, output, number, arm, auth, catalog, model, effort, timeout, frozen=None, command_boundary=None):
+def trial(spec, package, source_root, output, number, arm, auth, catalog, model, effort, timeout, frozen=None, command_boundary=None, skill_descriptions="default"):
     lane = f"{spec['id']}-{arm}-trial{number}"
     private = output / "private" / lane
     private.mkdir(parents=True)
@@ -565,7 +565,9 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
             environment_rules += " New agent contexts and nested model invocations are disabled and not permitted in this environment."
         permission_args = (["--strict-config"] if command_boundary == "offline-browser" else
                            ["--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=false"])
-        cmd = ["codex", "-a", "never", "exec", "--json", "--skip-git-repo-check",
+        catalog_args = {"default": [], "show": ["--disable", "omit_skill_descriptions"],
+                        "hide": ["--enable", "omit_skill_descriptions"]}[skill_descriptions]
+        cmd = ["codex", *catalog_args, "-a", "never", "exec", "--json", "--skip-git-repo-check",
                *permission_args, "--model", model,
                "-c", f"model_reasoning_effort={effort}", "--enable", "skip_host_skill_discovery",
                ("--enable" if spec.get("delegation_available", True) else "--disable"), "multi_agent", "-c", "agents.enabled=" + str(spec.get("delegation_available", True)).lower(),
@@ -664,6 +666,8 @@ def main():
     parser.add_argument("--case", action="append", dest="case_ids")
     parser.add_argument("--arm", action="append", choices=["control", "harness"])
     parser.add_argument("--trials", type=int)
+    parser.add_argument("--skill-descriptions", choices=["default", "show", "hide"], default="default",
+                        help="Vary CLI catalog presentation without editing the task or its fixture")
     parser.add_argument("--max-workers", type=int, default=2)
     args = parser.parse_args()
     if not 1 <= args.max_workers <= 2:
@@ -684,7 +688,7 @@ def main():
     shutil.copytree(args.catalog, pinned, ignore=shutil.ignore_patterns("__pycache__", ".git"))
     jobs = [(cases[c], arm, n) for c in selected for arm in (args.arm or matrix["conditions"])
             for n in range(1, 1 + (args.trials or matrix.get("case_trials", {}).get(c, matrix["trials"])))]
-    run = {**frozen,
+    run = {**frozen, "skill_descriptions": args.skill_descriptions,
            "cli_version": subprocess.check_output(["codex", "--version"], text=True).strip(),
            "matrix_sha256": digest(args.matrix), "cases_sha256": digest(args.matrix.parent / "cases.json"),
            "runner_sha256": digest(Path(__file__)), "catalog_file_hashes": tree(pinned),
@@ -698,7 +702,7 @@ def main():
         with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
             futures = {pool.submit(trial, case, args.package, args.matrix.parent, args.output,
                                    n, arm, args.auth, pinned, matrix["model"], matrix["reasoning_effort"],
-                                   matrix["timeout_seconds"], frozen, matrix.get("command_boundary")): (case["id"], arm, n) for case, arm, n in jobs}
+                                   matrix["timeout_seconds"], frozen, matrix.get("command_boundary"), args.skill_descriptions): (case["id"], arm, n) for case, arm, n in jobs}
             for future in as_completed(futures):
                 key = futures[future]
                 record = future.result()
