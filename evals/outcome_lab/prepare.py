@@ -106,6 +106,8 @@ assert s.ask('Island') == ('Island', '2026-01-02')
 
 
 def prepare(dest, release, transfer=False, control=False, preservation=False, returning=False, weather=False):
+    if (preservation or returning or weather) and not release:
+        raise ValueError('use --release for the no-hook preservation comparison')
     if dest.exists() or dest.resolve().is_relative_to(ROOT):
         raise ValueError('use a new disposable path outside this checkout')
     if subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=ROOT):

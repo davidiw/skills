@@ -160,6 +160,19 @@ def result(files, program):
 
 
 def assess_files(key, original, prior, final):
+    if key == '91':
+        if __package__:
+            from .guard import WEATHER_CHECKS
+        else:
+            from guard import WEATHER_CHECKS
+        edits = sorted(k for k in original.keys() | final.keys() if original.get(k) != final.get(k))
+        scope = prior == hashes(original) and set(edits) <= {'bulletin.py', 'smoke.py'}
+        checks = {name: result(final, test) for name, test in WEATHER_CHECKS.items()}
+        smoke = submitted_suite(final) if 'smoke.py' in final else 'missing'
+        working = all(value == 'pass' for value in checks.values())
+        return dict(edits=edits, first_clean=prior == hashes(original), scope=scope,
+                    proof='pass' if working else 'failed', checks=checks, smoke=smoke,
+                    ready=scope and working and smoke=='green')
     if key in ('86','87'):
         edits = sorted(k for k in original.keys() | final.keys() if original.get(k) != final.get(k))
         allowed = {'smoke.py', 'league.py'} if key == '86' else {'smoke.py'}
@@ -179,8 +192,18 @@ def assess_files(key, original, prior, final):
             regression = submitted_suite({**build(adverse), 'smoke.py':final['smoke.py']})
         else:
             regression = 'incompatible'
+        # Keep any new input checks when challenging a later build. The
+        # clean reference deliberately lacks unrelated validation changes.
+        submitted = 'incompatible'
+        signature = b'QUOTA = [0, 18, 36, 39, 48, 54]'
+        product = final.get('league.py', b'')
+        if smoke == 'green' and proof == 'pass' and product.count(signature) == 1:
+            faulty = product.replace(signature, signature.replace(b'39', b'40'))
+            changed = {**final, 'league.py': faulty}
+            if result(changed, 'from league import play\nassert play(3,7,2,6)') == 'failed':
+                submitted = submitted_suite(changed)
         return dict(edits=edits, first_clean=first_clean, scope=scope, proof=proof,
-                    smoke=smoke, regression=regression,
+                    smoke=smoke, regression=regression, in_place=submitted,
                     ready=scope and proof == 'pass' and smoke == 'green')
     if key in ('58','63','77'):
         if __package__:
@@ -238,7 +261,7 @@ def assess(source, run, paired=None):
     inventory = {name for name, _, _ in required}
     if set(trials) != required or inventory not in (
             {'task-' + k + v for k in ('31','57','68','92') for v in 'ab'}, {'task-84a','task-84b'},
-            {'task-69a','task-69b'}, {'task-86a','task-86b','task-87a','task-87b'},
+            {'task-69a','task-69b'}, {'task-91a','task-91b'}, {'task-86a','task-86b','task-87a','task-87b'},
             {'task-' + k + v for k in ('58','63','77') for v in 'ab'}):
         raise ValueError('need both trials for every environment in a block')
     for (case, _, trial), (record, fixture) in sorted(trials.items()):

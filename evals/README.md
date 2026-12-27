@@ -584,3 +584,10 @@ The [outcome lab](outcome_lab/README.md) pairs ordinary repositories with the
 same repositories plus a runnable public-path comparison. It includes a working
 control, an external authorization boundary and an event recovery exercise.
 See the [comparison and control correction](results/outcome-lab/README.md).
+
+## Do working changes stay protected?
+
+The [preservation comparison](results/preservation/README.md) covers calibrated
+game difficulty, event recovery, animation ticks and local weather. It scores
+working code separately from the ability of the submitted checks to detect a
+future regression. The package is fixed at the release without a hook.

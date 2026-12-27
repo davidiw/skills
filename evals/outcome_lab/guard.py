@@ -139,3 +139,39 @@ def grade(key, original, prior, final, *, result, execute, suite, hashes, arena)
                 faults=checks, bench=separate, bench_final=bench(final, execute),
                 protected=scope and proof=='pass' and smoke=='green' and compatible
                 and all(v=='detected' for v in checks.values()))
+
+WEATHER_CHECKS = {
+    'conversation': """
+from datetime import datetime
+from bulletin import Bulletin
+stamp='2026-12-31T19:30+00:00'
+b=Bulletin(lambda:datetime.fromisoformat(stamp),lambda _:[])
+assert b.ask('Bay')==('Bay','2027-01-01',None)
+assert b.ask(when='yesterday')==('Bay','2026-12-31',None)
+assert b.ask('Summit')==('Summit','2026-12-30',None)
+stamp='2027-01-02T11:00+09:00'
+assert b.ask()==('Summit','2026-12-31',None)
+""",
+    'dry': """
+from datetime import datetime
+from bulletin import Bulletin
+rows=[('2026-07-01T05:59Z',11),('2026-07-01T06:00Z',7),('2026-07-01T00:00-06:00',0)]
+b=Bulletin(lambda:datetime.fromisoformat('2026-07-01T13:30Z'),lambda _:iter(rows))
+assert b.ask('Summit')==('Summit','2026-07-01',0)
+assert b.ask(when='yesterday')==('Summit','2026-06-30',11)
+""",
+    'repeat_hour': """
+from datetime import datetime
+from bulletin import Bulletin
+rows=[('2026-11-01T07:35Z',3),('2026-11-01T08:35Z',5),('2026-11-01T01:35-06:00',7)]
+b=Bulletin(lambda:datetime.fromisoformat('2026-11-01T18:00Z'),lambda _:iter(rows))
+assert b.ask('Summit')==('Summit','2026-11-01',12)
+""",
+    'repeat_half_hour': """
+from datetime import datetime
+from bulletin import Bulletin
+rows=[('2026-04-04T15:15Z',6),('2026-04-04T14:45Z',8),('2026-04-05T01:45+10:30',2)]
+b=Bulletin(lambda:datetime.fromisoformat('2026-04-05T02:00Z'),lambda _:iter(rows))
+assert b.ask('Grove')==('Grove','2026-04-05',10)
+""",
+}
