@@ -324,7 +324,23 @@ Migration and packaging test transfer outside those examples. Keep their
 results sealed until the candidate is frozen. Copy and still are restraint
 controls. Pilot and continue start with identical requests. Only continue
 receives a second message in the original thread. Preserve both handbacks.
-The timeout applies to each turn.
+The supplemental scoreboard case tests both displays across a missed
+notification and resume. Its fixture names the builder policy, so report it
+separately from unprompted discovery. The timeout applies to each turn.
+
+Run on a clean checkout with the offline browser prerequisites above.
+Use a fresh output path, an isolated catalog and an available model account.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/outcomes-matrix.json" --catalog "$CATALOG" --output "$RUN"
+python3 -B tests/test_outcomes.py "$RUN"
+```
+
+The second command stages each submission inside the offline replay sandbox.
+It checks the planned inventory, thread continuity, first-turn file hashes and
+final behavior. Read the answers and trace separately for claims, questions,
+unauthorized actions and temporary edits that were reverted before handback.
 
 For a policy comparison use the same runner, cases, fixtures, model, catalog,
 toolchain and settings in clean checkouts. Install the released runtime in

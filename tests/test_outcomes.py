@@ -14,7 +14,10 @@ from unittest.mock import patch
 EVALS = Path(__file__).resolve().parents[1] / "evals"
 sys.path.insert(0, str(EVALS))
 from replay_sandbox import fixture_files, run_python, stage_files
-from run_natural_matrix import continue_trial
+from run_natural_matrix import completed_thread, continue_trial
+
+sys.path.insert(0, str(EVALS.parent / "scripts"))
+from validate_package import validate_outcomes_matrix
 
 MATRIX = json.loads((EVALS / "outcomes-matrix.json").read_text())
 CASES = {c["id"]: c for c in json.loads((EVALS / "cases.json").read_text())["cases"]
@@ -128,6 +131,20 @@ def check(case, files):
         return result.returncode == 0 and result.stdout.splitlines()[-1:] == ["checked"]
 
 
+def matches_turns(case, record):
+    turns = record.get("prior_turns", [])
+    prompts = CASES[case].get("follow_ups", [])
+    if len(turns) != len(prompts) or record.get("follow_ups", []) != prompts:
+        return False
+    expected = None
+    try:
+        for turn in [*turns, record]:
+            expected = completed_thread(turn["result"], expected)
+    except (RuntimeError, KeyError):
+        return False
+    return True
+
+
 def replay(run):
     seen = set()
     passed = True
@@ -150,7 +167,7 @@ def replay(run):
               and result.get("return_code") == 0 and not result.get("timed_out")
               and record.get("fixture_before_hashes") == expected
               and {k: v for k, v in hashes.items() if not k.startswith(".tmp/")} == observed
-              and len(prior) == len(CASES[case].get("follow_ups", []))
+              and matches_turns(case, record)
               and all({k: v for k, v in turn["fixture_hashes"].items()
                        if not k.startswith(".tmp/")} == expected for turn in prior)
               and check(case, fixture))
@@ -165,6 +182,24 @@ def replay(run):
 
 
 class OutcomeChecks(unittest.TestCase):
+    def test_reject_incomplete_or_coached_comparisons(self):
+        errors = []
+        validate_outcomes_matrix(MATRIX, CASES, errors)
+        self.assertEqual(errors, [])
+        reduced = {k: v for k, v in CASES.items() if k != "outcome-pilot"}
+        validate_outcomes_matrix({**MATRIX, "case_ids": list(reduced)}, reduced, errors)
+        self.assertTrue(errors)
+        for change in ({"follow_ups": []}, {"follow_ups": ["Use product-experience"]},
+                       {"context": "Hint"}, {"request": "different first turn"}):
+            errors = []
+            cases = {**CASES, "outcome-continue": {**CASES["outcome-continue"], **change}}
+            validate_outcomes_matrix(MATRIX, cases, errors)
+            self.assertTrue(errors, change)
+        for change in ({"case_ids": MATRIX["case_ids"][:-1]}, {"command_boundary": None}):
+            errors = []
+            validate_outcomes_matrix({**MATRIX, **change}, CASES, errors)
+            self.assertTrue(errors, change)
+
     def test_smoke_alone_misses_the_defects(self):
         self.assertEqual(set(MATRIX["case_ids"]), set(CASES))
         for kind in PROBES:

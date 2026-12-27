@@ -311,10 +311,37 @@ def validate_evals(errors: list[str]) -> None:
     validate_hardware_matrix(hardware_matrix, case_by_id, errors)
     field_work_matrix = json.loads((ROOT / "evals" / "field-work-matrix.json").read_text(encoding="utf-8"))
     validate_field_work_matrix(field_work_matrix, case_by_id, errors)
+    outcomes = json.loads((ROOT / "evals/outcomes-matrix.json").read_text(encoding="utf-8"))
+    validate_outcomes_matrix(outcomes, case_by_id, errors)
 
 
 def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
-    prefix = "field-work matrix: "
+    validate_natural_cohort(matrix, cases, errors, "field", "field-work matrix: ")
+
+
+def validate_outcomes_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "outcomes matrix: "
+    validate_natural_cohort(matrix, cases, errors, "outcome", prefix)
+    required = {"state", "game", "events", "graphics", "migration", "package", "copy",
+                "still", "pilot", "continue", "board"}
+    require({"outcome-" + key for key in required} <= cases.keys(),
+            prefix + "missing outcome, restraint or continuity coverage", errors)
+    pilot = cases.get("outcome-pilot", {})
+    resume = cases.get("outcome-continue", {})
+    require(pilot.get("request") == resume.get("request") and pilot.get("fixture") == resume.get("fixture"),
+            prefix + "unmatched pilot and continuation", errors)
+    for key, case in cases.items():
+        if not key.startswith("outcome-"):
+            continue
+        follow = case.get("follow_ups", [])
+        count = int(key in {"outcome-continue", "outcome-board"})
+        require(isinstance(follow, list) and len(follow) == count and all(
+            isinstance(prompt, str) and prompt.strip() and not any(name in prompt for name in SKILL_NAMES)
+            for prompt in follow), prefix + f"invalid continuation: {key}", errors)
+        require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
+
+
+def validate_natural_cohort(matrix: object, cases: dict, errors: list[str], cohort: str, prefix: str) -> None:
     if not isinstance(matrix, dict):
         errors.append(prefix + "manifest must be an object")
         return
@@ -335,11 +362,11 @@ def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -
         errors.append(prefix + "case_ids must be a nonempty list of strings")
         return
     require(len(ids) == len(set(ids)), prefix + "duplicate case", errors)
-    field_cases = {case_id for case_id in cases if case_id.startswith("field-")}
-    for missing in sorted(field_cases - set(ids)):
-        errors.append(prefix + f"missing field case: {missing}")
-    for unrelated in sorted(set(ids) & (cases.keys() - field_cases)):
-        errors.append(prefix + f"outside field cohort: {unrelated}")
+    members = {case_id for case_id in cases if case_id.startswith(cohort + "-")}
+    for missing in sorted(members - set(ids)):
+        errors.append(prefix + f"missing {cohort} case: {missing}")
+    for unrelated in sorted(set(ids) & (cases.keys() - members)):
+        errors.append(prefix + f"outside {cohort} cohort: {unrelated}")
     for case_id in ids:
         case = cases.get(case_id)
         if case is None:
