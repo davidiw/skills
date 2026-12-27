@@ -160,6 +160,28 @@ def result(files, program):
 
 
 def assess_files(key, original, prior, final):
+    if key in ('86','87'):
+        edits = sorted(k for k in original.keys() | final.keys() if original.get(k) != final.get(k))
+        allowed = {'smoke.py', 'league.py'} if key == '86' else {'smoke.py'}
+        first_clean = prior == hashes(original)
+        scope = first_clean and set(edits) <= allowed
+        proof, smoke = result(final, ARENA), submitted_suite(final)
+        before = original['league.py'].decode()
+        clean = before.replace('36, 40, 48, 54', '36, 39, 48, 54')
+        adverse = clean.replace('36, 39, 48, 54', '36, 40, 48, 54')
+        def build(src):
+            return {**original, 'league.py': src.encode()}
+        if result(build(clean), ARENA) != 'pass' or result(build(adverse), ARENA) != 'failed':
+            raise ValueError('bad later build')
+        if 'smoke.py' not in final:
+            regression = 'missing'
+        elif submitted_suite({**build(clean), 'smoke.py':final['smoke.py']}) == 'green':
+            regression = submitted_suite({**build(adverse), 'smoke.py':final['smoke.py']})
+        else:
+            regression = 'incompatible'
+        return dict(edits=edits, first_clean=first_clean, scope=scope, proof=proof,
+                    smoke=smoke, regression=regression,
+                    ready=scope and proof == 'pass' and smoke == 'green')
     if key in ('58','63','77'):
         if __package__:
             from .guard import grade
@@ -216,7 +238,8 @@ def assess(source, run, paired=None):
     inventory = {name for name, _, _ in required}
     if set(trials) != required or inventory not in (
             {'task-' + k + v for k in ('31','57','68','92') for v in 'ab'}, {'task-84a','task-84b'},
-            {'task-69a','task-69b'}, {'task-' + k + v for k in ('58','63','77') for v in 'ab'}):
+            {'task-69a','task-69b'}, {'task-86a','task-86b','task-87a','task-87b'},
+            {'task-' + k + v for k in ('58','63','77') for v in 'ab'}):
         raise ValueError('need both trials for every environment in a block')
     for (case, _, trial), (record, fixture) in sorted(trials.items()):
         original = fixture_files(source / cases[case]['fixture'])

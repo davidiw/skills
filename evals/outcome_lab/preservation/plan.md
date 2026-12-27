@@ -41,3 +41,14 @@ The other is correct. Both pass the incoming suite. No prompt identifies the
 failure. Measure correctness after the handoff independently of durable fault
 detection. In the working case require no production edit. New tests are
 permitted. Report these runs separately from the original tasks.
+
+## Unseen daily bulletin, exploratory
+
+The first three tasks differentiated tests but all repairs worked. Freeze one
+additional product task before viewing any replies. Use two repetitions per
+environment, no changes to the runtime or model. Test conversational clock
+changes, destination day, missing versus zero observations and distinct
+instants with the same local time including half-hour repeats. Revisions
+of the same instant must replace rather than add. Use a different station,
+dates and readings for the independent checks. Primary measure is a correct
+public answer for every sequence. Show all results even if saturated.
