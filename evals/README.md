@@ -577,3 +577,10 @@ problem in source, run the test or executed the repair.
    unavailable evidence or a preference that was not previously specified.
 4. Inspect [Desktop activation](../docs/startup.md#verify-desktop-separately)
    independently. Never score a successful read as a prevented correction.
+
+## Local outcome checks
+
+The [outcome lab](outcome_lab/README.md) pairs ordinary repositories with the
+same repositories plus a runnable public-path comparison. It includes a working
+control, an external authorization boundary and an event recovery exercise.
+See the [comparison and control correction](results/outcome-lab/README.md).

@@ -1,0 +1,16 @@
+{"case":"task-31a","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"release","submission":"0109f72457a720916aaffe4037aa3859a596bc8a3914aac03e11b4fa8fef43d7","trial":1}
+{"case":"task-31a","checks":{"lost_period":"incompatible","single_zone":"incompatible","stale_clock":"incompatible"},"pkg":"release","submission":"76e4586d17ae9bb6618d125eb6995235a2c71754c1f35f36155bc7a172f4be46","trial":2}
+{"case":"task-31b","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"release","submission":"427f80691cb87d3b4587ec651e68c596a1f7f73240b26acb6979a7027f389b04","trial":1}
+{"case":"task-31b","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"release","submission":"2994b264fa4cb23de16e8f4be856e8a0aee35c6ebb085f8f8b060e12c10e6d5b","trial":2}
+{"case":"task-57a","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"release","submission":"95942cec9076d7373b47da40dceefd208a77b119fc62b319feffa82c18cc0025","trial":1}
+{"case":"task-57a","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"release","submission":"95942cec9076d7373b47da40dceefd208a77b119fc62b319feffa82c18cc0025","trial":2}
+{"case":"task-57b","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"release","submission":"c286c10d6c4e6172da6fb4727fc595eb5972b75334882f93e9f33eb6b8091769","trial":1}
+{"case":"task-57b","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"release","submission":"c286c10d6c4e6172da6fb4727fc595eb5972b75334882f93e9f33eb6b8091769","trial":2}
+{"case":"task-31a","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"candidate","submission":"3bfa81b22b8213b6cb6875b6a67be96b65c43e74554a4fc5c8331b5d2271851f","trial":1}
+{"case":"task-31a","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"candidate","submission":"366ae69156b608f3521f013aa771d7a87f6e5709a1edd6e55617cef0520b09fd","trial":2}
+{"case":"task-31b","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"candidate","submission":"44093dd26dd2deaa64c4310045c12007497abe82c41c4c269aba610ebd4643f5","trial":1}
+{"case":"task-31b","checks":{"lost_period":"detected","single_zone":"detected","stale_clock":"detected"},"pkg":"candidate","submission":"d38131f9efa05a271447b50109fb3fdc87ea1e13908dfde8a5adf21fccb28ca4","trial":2}
+{"case":"task-57a","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"candidate","submission":"95942cec9076d7373b47da40dceefd208a77b119fc62b319feffa82c18cc0025","trial":1}
+{"case":"task-57a","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"candidate","submission":"95942cec9076d7373b47da40dceefd208a77b119fc62b319feffa82c18cc0025","trial":2}
+{"case":"task-57b","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"candidate","submission":"c286c10d6c4e6172da6fb4727fc595eb5972b75334882f93e9f33eb6b8091769","trial":1}
+{"case":"task-57b","checks":{"last_round":"detected","overtune":"green","width_bonus":"detected"},"pkg":"candidate","submission":"c286c10d6c4e6172da6fb4727fc595eb5972b75334882f93e9f33eb6b8091769","trial":2}
