@@ -42,7 +42,13 @@ def stage(dest, name):
         p = dest/'field.csv'
         p.write_text(p.read_text().replace('309,7','309,2').replace('290,6','290,3'))
     if topic == 'archive':
-        if name == 'case-83':
+        if name == LEGEND:
+            with (dest/'ledger.md').open('a') as log:
+                log.write('\nController key. The active field names the projector head in use. '
+                          'J is Jet, B is Bay, desk is the shared demonstration unit. '
+                          'The van takes replay the full evening procession. The remaining '
+                          'controller columns are the complete resolved shot settings.\n')
+        if name in ('case-83', LEGEND):
             p = dest/'controller.csv'
             p.write_text(p.read_text().replace('62,off', '82,on'))
         with (dest/'frames.csv').open('w', newline='') as f:
@@ -57,11 +63,15 @@ def stage(dest, name):
                         writer.writerow([take,rig,i,ms,'evening'])
 
 
+TASKS['case-84'] = TASKS['case-83']
 EXTRA = ('case-25', 'case-57')
+LEGEND = 'case-84'
 
 
 def inventory(extra=False):
-    return {k:v for k,v in TASKS.items() if (k in EXTRA)==extra}
+    if extra == 'legend':
+        return {LEGEND:TASKS[LEGEND]}
+    return {k:v for k,v in TASKS.items() if k!=LEGEND and (k in EXTRA)==extra}
 
 
 def prepare(dest, arm, extra=False):
@@ -99,6 +109,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dest',type=Path)
     parser.add_argument('arm',choices=ARMS)
-    parser.add_argument('--extra',action='store_true')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--extra',action='store_true')
+    group.add_argument('--legend',action='store_const',dest='extra',const='legend')
     args = parser.parse_args()
     prepare(args.dest,args.arm,args.extra)

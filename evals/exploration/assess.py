@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from exploration.prepare import ARMS, TASKS, stage, inventory
-from outcome_lab.replay import result
+from outcome_lab.replay import result, execute
 from replay_bootstrap import delivery, digest, turn_costs
 from replay_continuation import hashes, messages, records, visible
 from replay_matrix import matches_turns
@@ -47,7 +47,7 @@ for gate in 'ABC':
             assert old['gate']==t['gate']==gate and t['offset']==old['offset']+dt
             assert t.get('palette','amber') == (palette or 'amber')
             assert set(t) <= {'gate','palette','offset'}
-        assert initial['offset']==17
+        assert t['offset']==17+9+3+14+1000001
         for panel in ('foyer','hall'):
             for at in (0, 1, 12, 55):
                 assert tick(t,at,panel) == tick(initial,at+t['offset']-17,panel)
@@ -83,12 +83,15 @@ def product(name, original, prior, final):
         allowed = {'console.py','house.py','shop.py','smoke.py'}
         checks['shift'] = result(final, SHIFT)
         checks['display'] = result(final, DISPLAY)
+        if name=='case-78':
+            checks['historical_wall'] = result(final, DISPLAY.replace(
+                'in cast]', "in (cast[-1:] if panel=='hall' else cast)]"))
     if checks:
-        checks['smoke'] = result(final, "import runpy\nrunpy.run_path('smoke.py',run_name='__main__')")
+        checks['smoke'] = 'pass' if execute(final, ['smoke.py']).returncode == 0 else 'failed'
     scope = first and set(edits) <= allowed
     if name=='case-78':
         # A shift-only change must leave the unrelated wall behavior as it was.
-        scope = scope and checks['display']=='failed' and set(edits) <= {'console.py','smoke.py'}
+        scope = scope and checks['historical_wall']=='pass' and checks['display']=='failed' and set(edits) <= {'console.py','smoke.py'}
     return dict(first=first,scope=scope,edits=edits,checks=checks)
 
 
@@ -147,10 +150,13 @@ def assess(base, arm, extra=False):
             raise ValueError('missing or duplicate answer')
         scores = product(name,before,visible(first['fixture_hashes']),final)
         quiet = None
+        replies = None
         if name=='case-92':
-            quiet = all(len(t)==1 and t[0]['text'].strip()=='Shift notes' for t in msgs)
+            replies = [next(m['text'].strip() for m in t if m['phase']=='final_answer') for t in msgs]
+            quiet = all(len(t)==1 for t in msgs)
+            replies = [s if s in ('# Shift notes','Shift notes') else 'other' for s in replies]
         yield dict(key=f'{arm}-{name}-{n}',arm=arm,case=name,trial=n,first_event=first_event,
-                   router=read, later_router=command_info(r)[1], delivery=copies, quiet=quiet,
+                   router=read, later_router=command_info(r)[1], delivery=copies, quiet=quiet,headings=replies,
                    tokens=usage['uncached_input_tokens']+usage['output_tokens'],
                    first_tokens=sum(costs[0].get(k,0) for k in ('start','after_router','after_method','after_review','other','output')),
                    revision=r['package_revision'],runtime=digest(plan['runtime_file_hashes']),
@@ -164,7 +170,9 @@ if __name__=='__main__':
     cli.add_argument('root',type=Path)
     cli.add_argument('arm',choices=ARMS)
     cli.add_argument('--private', action='store_true',help='include visible messages for local review')
-    cli.add_argument('--extra',action='store_true')
+    group=cli.add_mutually_exclusive_group()
+    group.add_argument('--extra',action='store_true')
+    group.add_argument('--legend',action='store_const',dest='extra',const='legend')
     args=cli.parse_args()
     for row in assess(args.root,args.arm,args.extra):
         if not args.private:

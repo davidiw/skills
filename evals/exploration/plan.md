@@ -53,3 +53,13 @@ and ordinary race. Test whether a repeatable single-kind approach survives
 after the placement fix, including the same legal lane across courses.
 Preserve suggested wins. These are transfer probes, not additional
 independent replications of the primary block.
+
+## Controller legend check
+
+Nine original handoffs on the otherwise matching purchase case requested
+a controller legend. The table gave the resolved fields but J and B were
+undefined. Keep all original rows. Add a separate matched-input sensitivity
+check for release, previous and confirm, two trials each. Add only the
+controller key to the ledger. Keep cut, measured frames, rule and both
+user requests fixed. Evaluate whether the revised advice recognizes
+eligibility while still distinguishing tail risk and a binding requirement.
