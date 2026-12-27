@@ -54,6 +54,9 @@ class StartupTests(unittest.TestCase):
             links = re.findall(r"\]\(([^)#]+)", router.read_text())
             self.assertIn("../../resources/references/engineering-paths.md", links)
             self.assertIn("../../resources/references/change-classification.md", links)
+            self.assertIn("../../resources/references/finish-review.md", links)
+            self.assertEqual((root / "resources/references/finish-review.md").read_bytes(),
+                             (ROOT / "references/finish-review.md").read_bytes())
             paths = root / "resources/references/engineering-paths.md"
             internal = re.findall(r"\]\(([^)#]+)", paths.read_text())
             self.assertIn("../skills/security-assurance/SKILL.md", internal)
