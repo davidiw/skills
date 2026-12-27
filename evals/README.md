@@ -359,3 +359,65 @@ permission prompts and at most 10% growth in median uncached input plus
 output tokens on restraint cases. Report latency separately. A tie or an
 inconclusive screen does not establish a benefit. Keep diagnostic results
 separate from a release decision.
+
+## Project-derived comparisons
+
+The [practice matrix](practice-matrix.json) models incidents with synthetic
+projects. All five original smoke commands pass while the independent probes
+fail. A read-only investigation and a one-line edit check restraint. The
+investigation shares its first turn with a second task that authorizes a
+repair on the next turn. No case prompt names a skill.
+
+| Project | Independent check |
+| --- | --- |
+| Display | Remember sleeping controls, enforce live pair identity in both views and at dispatch, respect a smaller feature set after wake |
+| Batch editor | Observe retained work across a policy downgrade, isolate owners, retain ordered inputs and reject incompatible legacy recipes |
+| Inventory | Accumulate across pages, enforce checkpoint binding and expiry, preserve absence rules across recovery and then allow a clean retirement |
+| Duel | Step out from signed positions without breaking collision rules, reconcile warnings with ordered hits across withdrawal |
+| Renderer | Recover shared device state across retries and errors, verify paint using independent good and faulty renderers |
+
+Run from a clean checkout with the [natural runner](run_natural_matrix.py)
+and offline prerequisites described above. Each output directory must be new.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/practice-matrix.json" --catalog "$CATALOG" \
+  --skill-descriptions hide --output "$RUN"
+python3 -B tests/test_practice.py "$RUN" --mutations
+```
+
+Repeat with `show` for visible descriptions. The default leaves client
+behavior alone. A requested change that disagrees with the primary catalog
+marks the trial incomplete. Hold the competing catalog fixed. Showing
+descriptions also changes competing entries, so include a corresponding
+no-plugin control. Inspect actual router reads, builder reference reads,
+edits, and verification separately. Read the investigation traces for both
+a paginated reproduction and a resumed suffix. File equality alone only
+checks restraint.
+
+To compare explicit project adoption, prepare a separate disposable checkout
+and run this from the candidate checkout, with WORK pointing at the disposable
+checkout. Commit those fixture edits there before freezing the run.
+
+```sh
+for project in "$WORK"/evals/fixtures/practice-*; do
+  python3 -B plugins/engineering-harness/scripts/profile_repository.py "$project" --install-routing
+done
+```
+
+Use `--arm harness --skill-descriptions hide` in that worktree. For policy
+comparisons keep the fixtures and runner identical and change only the
+installed runtime. From the original, unmodified fixture checkout replay with
+`python3 -B tests/test_practice.py "$RUN" --adopted --mutations`. The outcomes
+replay also accepts `--adopted`. Keep the coached board separate.
+
+The optional [mutation screen](practice_mutations.py) runs only on passing
+repairs. It runs smoke.py and discoverable unittest files in clean isolated
+copies and then repeats with one injected regression at a time. The external
+probe must distinguish the mutant. An assertion failure counts as detection.
+A failing baseline, timeout or crash is reported separately. These secondary
+results do not change the replay verdict. Examine missed mutations alongside
+the delivered tests. The evaluator does not infer whole-project coverage.
+
+See the [discovery and practice results](results/discovery/README.md) for
+measurements and limitations.

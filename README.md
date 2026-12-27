@@ -96,6 +96,8 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
 Start a fresh session in the target directory and check actual tool actions.
 A matching instruction or an installed plugin alone cannot establish use.
+See the [discovery comparison](evals/results/discovery/README.md) for
+measured activation, task results and cost.
 
 ### Change
 
