@@ -1,7 +1,7 @@
 # Evaluation Corpus
 
 The [finish review trials](exploration/finish.md) examine what a second
-look adds, including after an authorized repair.
+look adds, including after an authorized repair. See the [results](results/finish/README.md).
 
 The [exploration trials](exploration/README.md) separate a faithful opening,
 a concrete discovery and a consequential extension. See the [startup results](results/exploration/README.md).

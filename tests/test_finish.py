@@ -53,3 +53,21 @@ assert open_session(cfg)([dict(input='radio',name='A',levels=[4])]) == [('A',[4]
         self.assertEqual(assess.result(before, assess.RADIO), 'failed')
         self.assertEqual(assess.result(clean, assess.RADIO), 'pass')
         self.assertEqual({k for k in clean if before[k]!=clean[k]}, {'tour.py','field.csv'})
+
+    def test_retained_comparison_rejects_drift_and_missing_ratings(self):
+        import csv
+        import json
+        from results.finish import check
+        rows = list(map(json.loads,(check.HERE/'ledger.jsonl').read_text().splitlines()))
+        with (check.HERE/'ratings.csv').open(newline='') as f:
+            ratings = list(csv.DictReader(f))
+        package = ROOT/'plugins/engineering-harness'
+        check.check(rows,ratings,package)
+        with self.assertRaises(ValueError):
+            check.check(rows[:-1],ratings,package)
+        with self.assertRaises(ValueError):
+            check.check(rows,ratings[1:],package)
+        with self.assertRaises(ValueError):
+            check.check([dict(rows[0],tokens=0),*rows[1:]],ratings,package)
+        with TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+            check.check(rows,ratings,Path(tmp))
