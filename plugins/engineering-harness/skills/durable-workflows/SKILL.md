@@ -14,14 +14,13 @@ when accepted contracts leave a decision unresolved.
 2. Define operation identity, idempotency, protected payload reference, state,
    attempts, checkpoints and terminal result. Persist critical effects atomically
    with the transition; deterministic policy produces declarative effects.
-3. Separate new admission policy from what the consumer can execute.
-   When multiple paths can produce the same effect, resolve defaults and
-   name the consumer's preconditions in the existing pre-edit challenge.
-   What authorizes any difference between paths? Preserve explicit exceptions.
-   Otherwise use one expectation for equivalent inputs. Hold the operation
-   fixed, vary only its representation and check the effect on both sides
-   of the boundary. Copying each implementation branch into its own test
-   can certify the same mistaken assumption twice.
+3. For recovery, separate decoding, execution and new admission.
+   Decode each supported form to the operation it actually selects,
+   including implicit choices. Apply the consumer's validation to that
+   operation in one place before effects. An alternate encoding cannot
+   bypass a precondition. Preserve different behavior only where the
+   contract establishes it. Check equivalent forms with the same valid
+   and invalid inputs and observe what reaches the consumer.
 
    Specify applicable retry, timeout, partial-effect, lost-acknowledgment and
    poison-input behavior. Cancellation, leases and compensation require product
