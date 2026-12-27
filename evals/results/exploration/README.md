@@ -136,7 +136,11 @@ cautioned against claiming a superior wording or broader discovery.
 Both approved the revised hook and evaluations for development in a
 second static review. The local test suite and replays ran separately.
 
-Run `python3 -B evals/results/exploration/check.py` to audit the inventory,
-cost sums, fixtures, current candidate hash and grade tables. A later
-runtime change should invalidate the current-candidate comparison.
-The historical ledgers stay tied to their recorded revisions.
+To audit the inventory, costs, fixtures and grades against the original
+runtime, use a clean export. Later checkouts intentionally differ and
+should fail the default current-package check.
+
+```sh
+git archive 1c881a1884af0b8e201e661d184d2b1fc0fff697 plugins/engineering-harness | tar -x -C "$EMPTY"
+python3 -B evals/results/exploration/check.py --package "$EMPTY/plugins/engineering-harness"
+```

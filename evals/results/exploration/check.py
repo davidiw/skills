@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 from statistics import mean,median
+import argparse
 import csv
 import json
 import sys
@@ -115,10 +116,14 @@ def judgments(rows, grades):
 
 
 if __name__=='__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--package', type=Path, default=HERE.parents[2]/'plugins/engineering-harness',
+                     help='runtime tree of the measured historical confirmation candidate')
+    args = cli.parse_args()
     rows=list(map(json.loads,(HERE/'ledger.jsonl').read_text().splitlines()))
     validate(rows)
     legend_checks(rows,list(map(json.loads,(HERE/'legend.jsonl').read_text().splitlines())))
-    check_candidate(rows,HERE.parents[2]/'plugins/engineering-harness')
+    check_candidate(rows,args.package)
     with (HERE/'open-read.csv').open(newline='') as f:
         print('open-ended breadth',open_read(rows,list(csv.DictReader(f))),'of 22')
     print('initial file scope',sum(r['first'] for r in rows),'of',len(rows))

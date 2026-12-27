@@ -21,7 +21,7 @@ Start from a clean development checkout with the revisions in prepare.py
 available locally. Use a separate disposable directory for each block
 and arm. The main arms are release, router, previous, light and confirm.
 Router removes the startup hook while retaining the development skill files.
-Light uses compact.txt. Confirm uses the current explicit wording. Use
+Light uses compact.txt. Confirm uses the pinned historical explicit wording. Use
 `--extra` for the two transfer tasks or `--legend` for the controller
 sensitivity check in separate roots. Only release, previous and confirm
 ran those supplemental blocks.

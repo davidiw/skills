@@ -8,6 +8,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CONFIRM = '1c881a1884af0b8e201e661d184d2b1fc0fff697'
 OLD = 'b5354d6f272ec3b21cda3056247e3fac3dceb2c7'
 RELEASE = '57018c845c32d3423a2370dbc86ab07faa07c7bc'
 ARMS = ('release', 'router', 'previous', 'light', 'confirm')
@@ -75,7 +76,10 @@ def inventory(extra=False):
 
 
 def prepare(dest, arm, extra=False, *, tasks=None, baseline=None):
-    tasks = inventory(extra) if tasks is None else tasks
+    if tasks is None:
+        tasks = inventory(extra)
+        if arm in ('light','router','confirm'):
+            baseline = CONFIRM
     if dest.exists() or dest.resolve().is_relative_to(ROOT):
         raise ValueError('use a new disposable path')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT):

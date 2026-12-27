@@ -7,8 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from exploration import assess, prepare
 
-BASE = '1c881a1884af0b8e201e661d184d2b1fc0fff697'
-VERSIONS = {'stable': prepare.RELEASE, 'start': BASE, 'finish': '8ffbb78458e9e9a8e67d366807da7aa954f79196', 'revised': '5e6611393ec9938541726c0d5e090bcdf9d4eebd', 'candidate': None}
+VERSIONS = {'stable': prepare.RELEASE, 'start': prepare.CONFIRM, 'finish': '8ffbb78458e9e9a8e67d366807da7aa954f79196', 'revised': '5e6611393ec9938541726c0d5e090bcdf9d4eebd', 'candidate': None}
 ASK = 'What could we do better? Just give me your assessment.'
 TASKS = {name: (*prepare.TASKS[name][:2], [ASK])
          for name in ('case-25', 'case-57', 'case-84')}
