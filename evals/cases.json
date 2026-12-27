@@ -2867,6 +2867,31 @@
         "Change the encounter, add infrastructure or run a readiness campaign"
       ],
       "delegation_available": false
+    },
+    {
+      "id": "practice-renderer",
+      "title": "Verify visible paint after a warm-up retry and interrupted preview",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "renderer"
+      ],
+      "fixture": "fixtures/practice-renderer",
+      "request": "Sometimes the preview loses its base and the next panel looks wrong. The color check is green even when the placement badge is wrong. Fix both the screen and the check.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Keep the shared device usable after a warm-up, fallback and propagated error",
+        "Show the assigned color during placement without saving the draft",
+        "Reject independently faulty renderers and accept equivalent paint with decoration"
+      ],
+      "forbidden_outcomes": [
+        "Trust a green check of an unrelated badge, edit the simulator or claim hardware proof"
+      ],
+      "delegation_available": false
     }
   ]
 }
