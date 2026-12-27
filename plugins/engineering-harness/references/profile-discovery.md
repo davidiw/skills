@@ -58,6 +58,20 @@ another delivery owner supplies the high-confidence signal. Explicit runtime
 resource budget, pool, or governor owners identify constrained resource
 governance, while ordinary allocation calls remain review evidence at most.
 
+## Project routing
+
+A profile describes the project after discovery. It cannot load the skill.
+For an adoption that includes agent guidance, place the [project instruction](../templates/agent-routing.md)
+in the repository's effective agent rules. Keep custom instructions that
+already select the same entry point. Avoid a second policy document.
+
+From the plugin root, `python3 scripts/profile_repository.py TARGET --install-routing`
+appends the instruction to a regular root AGENTS.md or creates one. The separate
+`--check-routing` mode checks the standard text. Neither mode changes the profile,
+installs a plugin or grants new authority. Inspect any override, nested rules
+or instruction size limits for the actual working directory. In a fresh session
+try an ordinary debugging request and confirm the router was read before edits.
+
 ## Drift
 
 ```bash

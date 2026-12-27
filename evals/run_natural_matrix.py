@@ -411,6 +411,17 @@ def bind_primary_context(contexts: list[dict], stdout: str) -> None:
         context["top_level_context_id"] = primary_id
 
 
+def catalog_visibility(available: str) -> str:
+    """Measure the developer catalog. User prompts and requested flags are not evidence."""
+    for line in available.splitlines():
+        if line.startswith("- engineering-harness:using-engineering-harness:"):
+            description, sep, _ = line.split(":", 2)[2].partition("(file:")
+            if sep:
+                return "show" if description.strip() else "hide"
+            return "unknown"
+    return "absent"
+
+
 def context_records(home: Path) -> list[dict]:
     """Use final per-context totals; parent CLI usage excludes child usage."""
     contexts = []
@@ -449,6 +460,7 @@ def context_records(home: Path) -> list[dict]:
                             resolved = Path(roots[alias]) / relative if alias in roots else Path(declared)
                             files[declared] = {"resolved": str(resolved), "exists": resolved.is_file(),
                                                "tree_hashes": tree(resolved.parent) if resolved.is_file() else {}}
+                        context["router_visibility"] = catalog_visibility(available)
                         context["catalog_declaration"] = {"roots": roots, "available": available, "files": files}
                     continue
                 context["trace"].append(event)
@@ -565,9 +577,9 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
             environment_rules += " New agent contexts and nested model invocations are disabled and not permitted in this environment."
         permission_args = (["--strict-config"] if command_boundary == "offline-browser" else
                            ["--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=false"])
-        catalog_args = {"default": [], "show": ["--disable", "omit_skill_descriptions"],
-                        "hide": ["--enable", "omit_skill_descriptions"]}[skill_descriptions]
-        cmd = ["codex", *catalog_args, "-a", "never", "exec", "--json", "--skip-git-repo-check",
+        catalog_args = {"default": [], "show": ["-c", "features.omit_skill_descriptions=false"],
+                        "hide": ["-c", "features.omit_skill_descriptions=true"]}[skill_descriptions]
+        cmd = ["codex", "-a", "never", "exec", *catalog_args, "--json", "--skip-git-repo-check",
                *permission_args, "--model", model,
                "-c", f"model_reasoning_effort={effort}", "--enable", "skip_host_skill_discovery",
                ("--enable" if spec.get("delegation_available", True) else "--disable"), "multi_agent", "-c", "agents.enabled=" + str(spec.get("delegation_available", True)).lower(),
@@ -587,6 +599,12 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
         bind_primary_context(contexts, result["stdout"])
         record["contexts"] = contexts
         record["context_count"] = len(contexts)
+        if skill_descriptions != "default":
+            expected = skill_descriptions if arm == "harness" else "absent"
+            primary = [c for c in contexts if c["kind"] == "primary"]
+            if len(primary) != 1 or primary[0].get("router_visibility") != expected:
+                record["measurement_incomplete"] = True
+                record["catalog_mismatch"] = True
         record["aggregate_usage"] = {k: sum(c["usage"].get(k, 0) for c in contexts)
                                      for k in (*TOKEN_KEYS, "uncached_input_tokens")}
         checkpoint()

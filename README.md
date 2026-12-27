@@ -44,8 +44,8 @@ codex plugin add engineering-harness@davidiw-skills
 
 ## Four workflows
 
-Ordinary natural requests enter `change` through the public router
-automatically. Invoke `$using-engineering-harness` when explicitly asking to
+Ordinary requests can enter `change` through the public router when the client
+selects it. Invoke `$using-engineering-harness` when explicitly asking to
 bootstrap, adopt, harden, or diagnose routing. The router loads specialist
 guidance internally; users do not select specialist skills.
 
@@ -77,6 +77,25 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 Discovery proposes; it does not overrule repository decisions or prove a
 capability absent. See
 [`plugins/engineering-harness/references/profile-discovery.md`](plugins/engineering-harness/references/profile-discovery.md).
+
+### Make the harness discoverable in a project
+
+Install the plugin first. A client can show only skill names and paths.
+On Codex CLI 0.178.0, `codex exec -c features.omit_skill_descriptions=false`
+exposes descriptions for a run. This affects every listed skill. Check the
+rendered catalog before attributing behavior to a description change.
+For a repository that should routinely use the harness, review the
+[short project instruction](plugins/engineering-harness/templates/agent-routing.md).
+On the development candidate these commands add it once and verify the text.
+
+```sh
+python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --install-routing
+python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --check-routing
+```
+
+Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
+Start a fresh session in the target directory and check actual tool actions.
+A matching instruction or an installed plugin alone cannot establish use.
 
 ### Change
 

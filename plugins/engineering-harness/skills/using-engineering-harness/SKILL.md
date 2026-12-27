@@ -78,7 +78,7 @@ disposable experiments while leaving production unchanged.
   builder's bounded worker assignment rather than making the coordinator repeat
   worker search, edits, or long commands.
 
-**Adopt:** use the [profile helper](../../scripts/profile_repository.py) and
+**Adopt:** include [project routing](../../references/profile-discovery.md#project-routing) with agent guidance. Use the [profile helper](../../scripts/profile_repository.py) and
 [discovery](../../references/profile-discovery.md). **Bootstrap:** start with
 architecture foundations. **Harden:** start with architecture hardening.
 All three retain the builder scope checkpoint.

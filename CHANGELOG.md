@@ -7,7 +7,11 @@ requested outcome. Keep a user's chosen measurement and limit the conclusion
 to what it shows. Carry the remaining work through pilots and interruptions.
 The minimal-change route stays unchanged.
 
-Migration from 0.15.0: review the builder checkpoints and update the project
+A standard repository instruction makes the entry point discoverable when
+a client lists skill names without descriptions. The profile helper can
+install or check this instruction separately from profile generation.
+
+Migration from 0.15.0: review project agent guidance and the builder checkpoints and update the project
 policy version and drift check when adopting this candidate. No change to
 capabilities, invariant activation, schema, approval or release gates.
 
