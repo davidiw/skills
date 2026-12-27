@@ -38,3 +38,18 @@ After reading early openings from the compact arm, add one arm called
 confirm using the same inputs and runtime except for the confirmation
 sentence. Preserve the original compact block. Report the new arm as
 exploratory because it uses the same tasks after observing early replies.
+
+## Exploratory transfer
+
+After seeing strong early diagnoses add two uncoached decision cases.
+Use release, previous and confirm, two repeats. No changes to the
+runtime or original block. Both forbid edits throughout. The desk case
+requires reconstructing usefulness by walk against local dates and the
+signed timetable, separating a lost selection from a failed source and
+a deceptively short response. A deeper check follows an unsuccessful
+switch between named stops or crosses a day boundary between destinations.
+The canal case requires comparing submitted moves with the actual campaign
+and ordinary race. Test whether a repeatable single-kind approach survives
+after the placement fix, including the same legal lane across courses.
+Preserve suggested wins. These are transfer probes, not additional
+independent replications of the primary block.

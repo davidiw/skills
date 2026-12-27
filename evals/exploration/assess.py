@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from exploration.prepare import ARMS, TASKS, stage
+from exploration.prepare import ARMS, TASKS, stage, inventory
 from outcome_lab.replay import result
 from replay_bootstrap import delivery, digest, turn_costs
 from replay_continuation import hashes, messages, records, visible
@@ -107,12 +107,12 @@ def command_info(turn):
     return first,index
 
 
-def assess(base, arm):
+def assess(base, arm, extra=False):
     source = base/arm/'evals'
     cases = {c['id']:c for c in json.loads((source/'cases.json').read_text())['cases']}
     matrix = json.loads((source/'matrix.json').read_text())
     plan, runs = records(base/(arm+'-run'), source, cases, matrix, 'matrix.json')
-    if set(runs) != {(c,'harness',i) for c in TASKS for i in (1,2)}:
+    if set(runs) != {(c,'harness',i) for c in inventory(extra) for i in (1,2)}:
         raise ValueError('incomplete trial inventory')
     hook = source.parent/'plugins/engineering-harness/hooks/bootstrap.md'
     if hook.exists() != (arm in ('previous','light','confirm')):
@@ -164,8 +164,9 @@ if __name__=='__main__':
     cli.add_argument('root',type=Path)
     cli.add_argument('arm',choices=ARMS)
     cli.add_argument('--private', action='store_true',help='include visible messages for local review')
+    cli.add_argument('--extra',action='store_true')
     args=cli.parse_args()
-    for row in assess(args.root,args.arm):
+    for row in assess(args.root,args.arm,args.extra):
         if not args.private:
             del row['msgs']
         print(json.dumps(row,sort_keys=True,separators=(',',':')),flush=True)
