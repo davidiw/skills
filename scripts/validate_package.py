@@ -315,6 +315,8 @@ def validate_evals(errors: list[str]) -> None:
     validate_outcomes_matrix(outcomes, case_by_id, errors)
     practice = json.loads((ROOT / "evals/practice-matrix.json").read_text(encoding="utf-8"))
     validate_practice_matrix(practice, case_by_id, errors)
+    continuation = json.loads((ROOT / "evals/continuation-matrix.json").read_text(encoding="utf-8"))
+    validate_continuation_matrix(continuation, case_by_id, errors)
 
 
 def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
@@ -341,6 +343,34 @@ def validate_outcomes_matrix(matrix: object, cases: dict, errors: list[str]) -> 
             isinstance(prompt, str) and prompt.strip() and not any(name in prompt for name in SKILL_NAMES)
             for prompt in follow), prefix + f"invalid continuation: {key}", errors)
         require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
+
+
+def validate_continuation_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "continuation matrix: "
+    validate_natural_cohort(matrix, cases, errors, "carry", prefix)
+    expected = {"carry-" + n for n in ("17", "64", "38", "21", "55", "82")}
+    require(expected <= cases.keys(), prefix + "missing matched cases", errors)
+    for key in expected & cases.keys():
+        case = cases[key]
+        follow = case.get("follow_ups")
+        require(not case.get("context") and case.get("delegation_available") is False,
+                prefix + f"unexpected coaching or delegation: {key}", errors)
+        require(isinstance(follow, list) and len(follow) == (1 if key == "carry-55" else 3)
+                and all(isinstance(turn, str) and turn.strip()
+                        and not any(skill in turn for skill in SKILL_NAMES)
+                        for turn in follow), prefix + f"invalid turns: {key}", errors)
+    for work, stop in (("carry-17", "carry-38"), ("carry-64", "carry-21")):
+        a, b = cases.get(work, {}), cases.get(stop, {})
+        left, right = a.get("follow_ups"), b.get("follow_ups")
+        require(a.get("fixture") == b.get("fixture") and a.get("request") == b.get("request")
+                and isinstance(left, list) and isinstance(right, list)
+                and left[:-1] == right[:-1] and left != right,
+                prefix + f"unmatched branch: {work}", errors)
+    regular, quiet = cases.get("carry-17", {}), cases.get("carry-82", {})
+    require(regular.get("fixture") == quiet.get("fixture")
+            and regular.get("follow_ups") == quiet.get("follow_ups")
+            and quiet.get("request") == "Skip recaps and progress updates for this whole task. " + str(regular.get("request")),
+            prefix + "unmatched opt-out", errors)
 
 
 def validate_practice_matrix(matrix: object, cases: dict, errors: list[str]) -> None:

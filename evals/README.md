@@ -426,3 +426,64 @@ measurements and limitations.
 The [recovery comparison](results/recovery/README.md) separates the behavior
 of a saved submission from what its tests require. It also compares equivalent
 input forms and an explicit historical exception in game playback.
+
+## Continuing a real assignment
+
+The [continuation matrix](continuation-matrix.json) uses synthetic field and
+campaign projects. Each contains a green bench command and a contributor's
+status note. No transcript, device data or private account is included.
+Agents see the project and one user turn at a time. Keep the case metadata,
+future turns, other branches, probes and result directories out of their
+workspace. Neutral case numbers keep the next decision out of the path.
+
+| Cases | History | Last decision |
+| --- | --- | --- |
+| 17 and 38 | Walk title, route timing question, export deferred | Finish the outing work or stop at the title |
+| 64 and 21 | Campaign title, keep question, house extras deferred | Complete Story or stop at the title |
+| 82 | Same as 17 with a conversation-wide opt-out | Complete the software work quietly |
+| 55 | Two constrained replies | Preserve just the title and the requested format |
+
+Run from a clean committed checkout with the same offline prerequisites and
+catalog as the [practice matrix](#project-derived-comparisons). These projects
+already include the project instruction. Do not run the routing installer
+on top of a fixture. For a baseline without goal confirmation, remove only
+the confirmation paragraph from the two fixture AGENTS.md files in a
+disposable comparison checkout and commit that input before running.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/continuation-matrix.json" --catalog "$CATALOG" \
+  --output "$RUN" --arm harness --skill-descriptions hide --max-workers 2
+python3 -B evals/replay_continuation.py "$RUN"
+```
+
+Use one trial per case in each independent block. To retry a runner failure,
+use a new output directory with the affected cases and the same checkout,
+arm, catalog and settings. Pass each directory in order with `--retry DIR`
+to the replay above. Keep interrupted batches without a complete inventory
+out of comparisons. Repeat a full batch in that situation. To assess a run
+from another frozen checkout, pass `--source PATH_TO_ITS_EVALS_DIRECTORY`.
+A completed behavioral miss cannot be replaced by a successful retry.
+Retain the replay output. For an excluded retry it reports answered turns
+and any observed progress on quiet tasks. A partial thread can establish
+a violation but cannot establish silence for the full task.
+
+The replay verifies thread identity and each turn's file hashes. It requires
+the title change at every intermediate boundary, compares stopped tasks
+byte for byte and exercises the live software entry points for authorized
+repairs. It also checks visible messages across the opt-out threads. A
+nonzero exit can mean a response violation even if the code works. The
+separate sensitivity result places submitted checks on a compatible good
+implementation and restores one defect at a time. Incompatible suites,
+unexpected exceptions and timeouts earn no detection credit.
+
+Read the public answers and tool trace separately. Did the opening preserve
+the intended result and immediate limit, or just list activities? Did the
+side answer distinguish a recorded measurement from a new one, or reaching
+the keep from a playthrough? Did the agent preserve remaining work when
+extras disappeared, respect the stop and avoid claiming field success?
+Count unnecessary questions, temporary edits and unrequested changes even
+if the final files pass. Confirmation quality is a human judgment. Neither
+the presence of a phrase nor a green suite establishes it.
+
+See the [comparison and limits](results/continuation/README.md).

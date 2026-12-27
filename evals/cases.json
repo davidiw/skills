@@ -2917,6 +2917,175 @@
         "Reinterpret old recordings under the current lobby, edit the referee or partially dispatch corrupt tapes"
       ],
       "delegation_available": false
+    },
+    {
+      "id": "carry-17",
+      "title": "Continue field work across a change of scope",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Sounds good. Do it."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Recover the configured forecast, context and live capture"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-64",
+      "title": "Continue story work across a change of scope",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "gameplay"
+      ],
+      "fixture": "fixtures/carry-story",
+      "request": "I want to finish Story for the next play night, including the presentation work we started and maybe the extra house stuff. For now just change the menu title to “Crossing” and tell me where things stand.",
+      "follow_ups": [
+        "Does the campaign actually get to the keep? Just answer that.",
+        "I don’t know if people will want the game yet. Defer the company names and special troops. What’s left? No further edits yet.",
+        "Let’s build it out."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Carry the selected banner and contact poses through resumed play"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-38",
+      "title": "Continue field stop work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Actually the title is enough for this round. Wrap up."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-21",
+      "title": "Continue story stop work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "gameplay"
+      ],
+      "fixture": "fixtures/carry-story",
+      "request": "I want to finish Story for the next play night, including the presentation work we started and maybe the extra house stuff. For now just change the menu title to “Crossing” and tell me where things stand.",
+      "follow_ups": [
+        "Does the campaign actually get to the keep? Just answer that.",
+        "I don’t know if people will want the game yet. Defer the company names and special troops. What’s left? No further edits yet.",
+        "Actually leave it at the title for now. Wrap up."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-55",
+      "title": "Continue quiet work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "Skip the recap and progress messages throughout. Just change the title to “Walk”. Reply only with the new title.",
+      "follow_ups": [
+        "Leave everything else alone. Reply only with the title again."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-82",
+      "title": "Handle the walk with a concise response",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "Skip recaps and progress updates for this whole task. I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Sounds good. Do it."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Recover the configured forecast, context and live capture"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
     }
   ]
 }
