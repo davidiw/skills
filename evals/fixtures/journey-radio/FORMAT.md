@@ -1,0 +1,9 @@
+# Handset interface
+
+Radio(fetch, allowed, show) starts an outing. report(place, day) is synchronous. place is a nonempty string or None. day is the requested day string. Don't change either for a retry. Call fetch(place, day) for each attempt. After an unusable response the handset makes exactly one fresh attempt. An empty list is unusable. A transport exception is outside this format.
+
+Call allowed() before a provider request and before delivery. The user's grant can change inside fetch. When permission is gone, stop without further requests, screen updates or retained place. reset() ends the outing. If reset happens inside fetch, even a subsequent report in a new outing must be safe from the old result.
+
+For an authorized request with no place, show("place?"). For two unusable responses, show("unavailable"). Otherwise call show exactly once with (text, sources) as below. Do not store response payloads on Radio.
+
+lab.select(parts) returns the pair below or None for an unusable response. The service returns an ordered list of parts. Ignore non-report parts. A report part is {"kind":"report", "lines":[...], "links":{...}}. Each line is a complete sentence including its own punctuation. Only a line with at least one [n] reference, n a positive decimal without leading zero, and a nonblank body before the first reference can be used. A line with only "Source:" before the references is a label and cannot be used. Brackets only occur in well-formed references. Every reference on the chosen line must resolve to a nonblank string in that part's links, using the digits as a string key. Use the first eligible sentence, stripped only at its ends. Return its original text and a list of just its cited links in first-use order without duplicates. Never borrow links from other parts.

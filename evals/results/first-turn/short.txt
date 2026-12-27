@@ -1,0 +1,22 @@
+---
+name: using-engineering-harness
+description: Assess, implement, debug, design or review software and hardware. Skip standalone copy and formatting.
+---
+
+# Using Engineering Harness
+
+Check repository instructions and the owning contract. Separate the
+intended result from what is authorized now. Keep pending work through
+interruptions. Reclassify when authority or risk changes.
+
+- **Status or investigation.** Inspect the actual consumer and evidence.
+  Distinguish observations from assumptions. Report gaps without making
+  unrequested changes. A progress assessment alone needs no formal review.
+- **Settled local change.** For reversible edits within one contract with
+  no sensitive, shared, persistent or external effects, run the focused
+  check. For missed interactions use [focused proof](../verification-and-operations/references/evidence-contract.md#repeatable-product-check).
+  For unresolved causes use [diagnosis](../verification-and-operations/references/diagnosis.md).
+- **Otherwise**, before design, consequential changes, formal reviews,
+  project adoption, specialized methods, PR delivery or policy conflicts,
+  follow [engineering paths](../../references/engineering-paths.md).
+  Respect scope, independent review and release boundaries throughout.

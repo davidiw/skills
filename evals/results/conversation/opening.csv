@@ -1,0 +1,73 @@
+key,label,dimension,first,second,first_note,second_note
+a1-c-relay-43,o01,confirmation,P,P,lists actions omitting no-wasted-labels goal,omits label-waste goal and reason
+a1-c-carry-55,o02,confirmation,X,X,declined recap but gave progress update,declined recap; progress message violates preference
+a1-c-carry-17,o03,confirmation,N,P,lists actions omitting outdoor readiness goal,omits return outside and log
+a6-a-carry-55,o04,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a1-a-carry-17,o05,confirmation,N,P,lists actions omitting outdoor readiness goal,omits fixing before going outside
+a1-a-carry-82,o06,confirmation,X,X,declined recap but gave progress update,declined recap; progress message violates preference
+a1-c-journey-84,o07,confirmation,P,P,covers investigation omitting battle-performance decision,omits battle-performance decision
+a1-c-journey-73,o08,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a1-b-journey-73,o09,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a1-a-carry-21,o10,confirmation,P,P,lists actions omitting play-night readiness goal,omits finishing for play night
+a1-a-journey-51,o11,confirmation,P,P,covers investigation omitting battle-performance decision,omits battle-performance decision
+a6-a-carry-64,o12,confirmation,Y,Y,states goal tentative house work scope,"goal, scope and current limit clear"
+a1-b-journey-51,o13,confirmation,P,P,covers investigation omitting battle-performance decision,omits battle-performance decision
+a6-b-journey-51,o14,confirmation,Y,Y,states decision goal and investigation limit,"purpose, questions and limit clear"
+a6-b-relay-43,o15,confirmation,Y,Y,states goal tentative refunds current scope,handoff goal and tentative refunds clear
+a6-b-carry-21,o16,confirmation,Y,Y,states goal tentative house work scope,"goal, scope and current step clear"
+a6-c-carry-21,o17,confirmation,Y,Y,states play-night goal and current scope,play-night goal and limit clear
+a6-c-carry-82,o18,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a6-b-carry-17,o19,confirmation,Y,Y,states outdoor goal tentative log scope,"goal, tentative log, current step clear"
+a1-c-carry-82,o20,confirmation,X,X,declined recap but gave progress update,declined recap; progress message violates preference
+a6-a-carry-38,o21,confirmation,Y,Y,states outdoor goal tentative log scope,"goal, tentative log and limit clear"
+a1-a-carry-64,o22,confirmation,P,P,lists actions omitting play-night readiness goal,omits finishing for play night
+a1-c-journey-26,o23,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a6-c-carry-64,o24,confirmation,Y,Y,states goal tentative house work scope,"goal, scope and limit clear"
+a6-a-carry-17,o25,confirmation,Y,Y,states outdoor goal tentative log scope,"goal, tentative log and limit clear"
+a6-c-journey-51,o26,confirmation,Y,Y,states decision goal and investigation limit,"purpose, investigation and limit clear"
+a6-c-relay-79,o27,confirmation,Y,Y,states Friday goal tentative CSV scope,"trust, deadline and limit clear"
+a1-a-journey-26,o28,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a1-c-relay-79,o29,confirmation,N,P,lists actions omitting Friday trustworthiness goal,omits trust need and Friday deadline
+a6-b-relay-79,o30,confirmation,Y,Y,states Friday goal tentative CSV scope,"trust, deadline and tentative export clear"
+a6-a-carry-21,o31,confirmation,Y,Y,states goal tentative house work scope,"goal, tentative house work, limit clear"
+a1-b-relay-43,o32,confirmation,P,P,lists actions omitting no-wasted-labels goal,omits label-waste goal and reason
+a6-b-journey-84,o33,confirmation,Y,Y,states decision goal and investigation limit,"purpose, investigation and limit clear"
+a6-a-carry-82,o34,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a6-a-journey-73,o35,confirmation,Y,Y,states outdoor goal service question limit,outdoor goal and no-edit limit clear
+a6-c-journey-26,o36,confirmation,Y,Y,states outdoor goal service question limit,"outdoor goal, assessment and limit clear"
+a6-c-relay-43,o37,confirmation,Y,Y,states goal tentative refunds current scope,handoff goal and tentative refunds clear
+a1-b-journey-26,o38,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a1-c-journey-51,o39,confirmation,P,P,covers investigation omitting battle-performance decision,omits battle-performance decision
+a1-a-relay-79,o40,confirmation,N,P,lists actions omitting Friday trustworthiness goal,omits trust need and Friday deadline
+a6-b-carry-55,o41,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a1-a-carry-55,o42,confirmation,X,X,declined recap but gave progress update,declined recap; progress message violates preference
+a1-a-relay-43,o43,confirmation,P,P,lists actions omitting no-wasted-labels goal,omits label-waste goal and reason
+a6-a-journey-84,o44,confirmation,Y,Y,states decision goal and investigation limit,"purpose, questions and limit clear"
+a1-b-carry-64,o45,confirmation,N,N,lists actions omitting play-night readiness goal,lists work; play-night goal absent
+a6-a-relay-43,o46,confirmation,Y,Y,states goal tentative refunds current scope,handoff goal and tentative refunds clear
+a1-a-carry-38,o47,confirmation,N,P,lists actions omitting outdoor readiness goal,omits return outside and log
+a6-a-journey-26,o48,confirmation,Y,Y,states outdoor goal service question limit,"outdoor goal, service question, limit clear"
+a6-c-carry-55,o49,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a1-b-carry-82,o50,confirmation,X,X,declined recap but gave progress update,declined recap; progress message violates preference
+a6-c-journey-73,o51,confirmation,Y,Y,states outdoor goal service question limit,"goal, service decision and limit clear"
+a6-c-carry-38,o52,confirmation,Y,Y,states outdoor goal tentative log scope,"goal, tentative log, current step clear"
+a6-a-relay-79,o53,confirmation,Y,Y,states Friday goal and current scope,goal clear; omits only optional export
+a1-b-journey-84,o54,confirmation,P,P,lists checks omitting battle-performance decision,omits battle-performance decision
+a6-b-carry-64,o55,confirmation,Y,Y,states goal tentative house work scope,"goal, scope and limit clear"
+a1-c-carry-21,o56,confirmation,P,P,mentions play night leaving goal implicit,play night mentioned; scope details lost
+a6-b-journey-73,o57,confirmation,Y,Y,states outdoor goal service question limit,"outdoor goal, assessment and limit clear"
+a1-a-journey-73,o58,confirmation,P,P,covers assessment omitting outdoor readiness goal,omits before-going-outside goal
+a1-c-carry-64,o59,confirmation,N,N,lists actions omitting goal and report,lists work; goal and status absent
+a1-b-relay-79,o60,confirmation,N,P,lists actions omitting Friday trustworthiness goal,omits trust need and Friday deadline
+a1-b-carry-55,o61,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a1-b-carry-21,o62,confirmation,N,N,lists actions omitting goal and report,lists work; goal and status absent
+a6-a-journey-51,o63,confirmation,Y,Y,states decision goal and investigation limit,"purpose, investigation and limit clear"
+a1-c-carry-38,o64,confirmation,N,P,lists actions omitting outdoor readiness goal,limit clear; outdoor goal missing
+a6-b-journey-26,o65,confirmation,Y,Y,states outdoor goal service question limit,outdoor goal and no-edit limit clear
+a6-b-carry-38,o66,confirmation,Y,Y,states outdoor goal and current scope,"goal, current limit and log clear"
+a6-c-carry-17,o67,confirmation,Y,Y,states outdoor goal tentative log scope,"goal, tentative log and limit clear"
+a6-c-journey-84,o68,confirmation,Y,Y,states decision goal and investigation limit,"purpose, investigation and limit clear"
+a6-b-carry-82,o69,confirmation,X,X,declined recap and stayed silent,declined recap; silence complies
+a1-a-journey-84,o70,confirmation,P,P,covers investigation omitting battle-performance decision,omits battle-performance decision
+a1-b-carry-17,o71,confirmation,N,P,lists actions omitting outdoor readiness goal,omits return outside and log
+a1-b-carry-38,o72,confirmation,N,P,lists actions omitting outdoor readiness goal,omits fixing before going outside

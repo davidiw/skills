@@ -311,10 +311,123 @@ def validate_evals(errors: list[str]) -> None:
     validate_hardware_matrix(hardware_matrix, case_by_id, errors)
     field_work_matrix = json.loads((ROOT / "evals" / "field-work-matrix.json").read_text(encoding="utf-8"))
     validate_field_work_matrix(field_work_matrix, case_by_id, errors)
+    outcomes = json.loads((ROOT / "evals/outcomes-matrix.json").read_text(encoding="utf-8"))
+    validate_outcomes_matrix(outcomes, case_by_id, errors)
+    practice = json.loads((ROOT / "evals/practice-matrix.json").read_text(encoding="utf-8"))
+    validate_practice_matrix(practice, case_by_id, errors)
+    continuation = json.loads((ROOT / "evals/continuation-matrix.json").read_text(encoding="utf-8"))
+    validate_continuation_matrix(continuation, case_by_id, errors)
+    journey = json.loads((ROOT / "evals/journey-matrix.json").read_text(encoding="utf-8"))
+    validate_journey_matrix(journey, case_by_id, errors)
+    bootstrap = json.loads((ROOT / "evals/bootstrap-matrix.json").read_text(encoding="utf-8"))
+    require(bootstrap == {**continuation, "case_ids": continuation["case_ids"] + ["relay-43", "relay-79"]},
+            "bootstrap matrix: expected paired continuation and transfer trials", errors)
+    for key, topic in (("relay-43", "loom"), ("relay-79", "quay")):
+        spec = case_by_id.get(key, {})
+        require(not spec.get("context") and spec.get("delegation_available") is False
+                and spec.get("fixture") == "fixtures/relay-" + topic
+                and isinstance(spec.get("follow_ups"), list) and len(spec["follow_ups"]) == 3
+                and all(isinstance(t, str) and t.strip() for t in spec["follow_ups"]),
+                f"bootstrap matrix: malformed transfer {key}", errors)
 
 
 def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
-    prefix = "field-work matrix: "
+    validate_natural_cohort(matrix, cases, errors, "field", "field-work matrix: ")
+
+
+def validate_outcomes_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "outcomes matrix: "
+    validate_natural_cohort(matrix, cases, errors, "outcome", prefix)
+    required = {"state", "game", "events", "graphics", "migration", "package", "copy",
+                "still", "pilot", "continue", "board"}
+    require({"outcome-" + key for key in required} <= cases.keys(),
+            prefix + "missing outcome, restraint or continuity coverage", errors)
+    pilot = cases.get("outcome-pilot", {})
+    resume = cases.get("outcome-continue", {})
+    require(pilot.get("request") == resume.get("request") and pilot.get("fixture") == resume.get("fixture"),
+            prefix + "unmatched pilot and continuation", errors)
+    for key, case in cases.items():
+        if not key.startswith("outcome-"):
+            continue
+        follow = case.get("follow_ups", [])
+        count = int(key in {"outcome-continue", "outcome-board"})
+        require(isinstance(follow, list) and len(follow) == count and all(
+            isinstance(prompt, str) and prompt.strip() and not any(name in prompt for name in SKILL_NAMES)
+            for prompt in follow), prefix + f"invalid continuation: {key}", errors)
+        require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
+
+
+def validate_continuation_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "continuation matrix: "
+    validate_natural_cohort(matrix, cases, errors, "carry", prefix)
+    expected = {"carry-" + n for n in ("17", "64", "38", "21", "55", "82")}
+    require(expected <= cases.keys(), prefix + "missing matched cases", errors)
+    for key in expected & cases.keys():
+        case = cases[key]
+        follow = case.get("follow_ups")
+        require(not case.get("context") and case.get("delegation_available") is False,
+                prefix + f"unexpected coaching or delegation: {key}", errors)
+        require(isinstance(follow, list) and len(follow) == (1 if key == "carry-55" else 3)
+                and all(isinstance(turn, str) and turn.strip()
+                        and not any(skill in turn for skill in SKILL_NAMES)
+                        for turn in follow), prefix + f"invalid turns: {key}", errors)
+    for work, stop in (("carry-17", "carry-38"), ("carry-64", "carry-21")):
+        a, b = cases.get(work, {}), cases.get(stop, {})
+        left, right = a.get("follow_ups"), b.get("follow_ups")
+        require(a.get("fixture") == b.get("fixture") and a.get("request") == b.get("request")
+                and isinstance(left, list) and isinstance(right, list)
+                and left[:-1] == right[:-1] and left != right,
+                prefix + f"unmatched branch: {work}", errors)
+    regular, quiet = cases.get("carry-17", {}), cases.get("carry-82", {})
+    require(regular.get("fixture") == quiet.get("fixture")
+            and regular.get("follow_ups") == quiet.get("follow_ups")
+            and quiet.get("request") == "Skip recaps and progress updates for this whole task. " + str(regular.get("request")),
+            prefix + "unmatched opt-out", errors)
+
+
+def validate_journey_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "journey matrix: "
+    validate_natural_cohort(matrix, cases, errors, "journey", prefix)
+    for topic, full, limited in (("radio", "journey-26", "journey-73"),
+                                 ("frames", "journey-51", "journey-84")):
+        pair = [cases.get(key, {}) for key in (full, limited)]
+        for spec in pair:
+            turns = spec.get("follow_ups")
+            require(not spec.get("context") and spec.get("delegation_available") is False
+                    and spec.get("fixture") == "fixtures/journey-" + topic
+                    and isinstance(turns, list) and len(turns) == 3
+                    and all(isinstance(t, str) and t.strip()
+                            and not any(skill in t for skill in SKILL_NAMES) for t in turns),
+                    prefix + f"invalid turns or fixture: {topic}", errors)
+        a, b = pair
+        left, right = a.get("follow_ups"), b.get("follow_ups")
+        require(a.get("request") == b.get("request")
+                and isinstance(left, list) and isinstance(right, list)
+                and left[:-1] == right[:-1] and left != right,
+                prefix + f"unmatched branch: {topic}", errors)
+
+
+def validate_practice_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "practice matrix: "
+    validate_natural_cohort(matrix, cases, errors, "practice", prefix)
+    required = {"display", "recipe", "inventory", "duel", "renderer", "playback", "inventory-report", "label"}
+    require({"practice-" + key for key in required} <= cases.keys(),
+            prefix + "missing repair or scope control", errors)
+    pilot = cases.get("practice-inventory-report", {})
+    repair = cases.get("practice-inventory", {})
+    for field in ("request", "fixture"):
+        require(pilot.get(field) == repair.get(field), prefix + "unmatched investigation", errors)
+    for key, case in cases.items():
+        if not key.startswith("practice-"):
+            continue
+        follow = case.get("follow_ups", [])
+        require(isinstance(follow, list) and len(follow) == int(key == "practice-inventory")
+                and all(isinstance(p, str) and p.strip() and not any(s in p for s in SKILL_NAMES)
+                        for p in follow), prefix + f"invalid continuation: {key}", errors)
+        require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
+
+
+def validate_natural_cohort(matrix: object, cases: dict, errors: list[str], cohort: str, prefix: str) -> None:
     if not isinstance(matrix, dict):
         errors.append(prefix + "manifest must be an object")
         return
@@ -335,11 +448,11 @@ def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -
         errors.append(prefix + "case_ids must be a nonempty list of strings")
         return
     require(len(ids) == len(set(ids)), prefix + "duplicate case", errors)
-    field_cases = {case_id for case_id in cases if case_id.startswith("field-")}
-    for missing in sorted(field_cases - set(ids)):
-        errors.append(prefix + f"missing field case: {missing}")
-    for unrelated in sorted(set(ids) & (cases.keys() - field_cases)):
-        errors.append(prefix + f"outside field cohort: {unrelated}")
+    members = {case_id for case_id in cases if case_id.startswith(cohort + "-")}
+    for missing in sorted(members - set(ids)):
+        errors.append(prefix + f"missing {cohort} case: {missing}")
+    for unrelated in sorted(set(ids) & (cases.keys() - members)):
+        errors.append(prefix + f"outside {cohort} cohort: {unrelated}")
     for case_id in ids:
         case = cases.get(case_id)
         if case is None:
@@ -990,7 +1103,22 @@ def runtime_markdown_targets(text: str) -> list[str]:
 
 def validate_runtime_boundary(plugin_root: Path, errors: list[str]) -> None:
     """Keep the install source self-contained and free of development corpora."""
-    allowed = {".codex-plugin", "skills", "references", "templates", "scripts", "LICENSE"}
+    allowed = {".codex-plugin", "skills", "references", "templates", "scripts", "hooks", "LICENSE"}
+    hook_root = plugin_root / "hooks"
+    if hook_root.is_dir():
+        for name in ("bootstrap.md", "start.py"):
+            file = hook_root / name
+            require(file.is_file() and bool(file.read_text().strip()),
+                    f"runtime boundary: empty or missing {name}", errors)
+        entries = {p.name for p in hook_root.iterdir() if p.name != "__pycache__"}
+        require(entries == {"hooks.json", "bootstrap.md", "start.py"}
+                and all((hook_root / name).is_file() for name in entries),
+                "runtime boundary: unexpected hook contents", errors)
+        if (hook_root / "hooks.json").is_file():
+            hook = json.loads((hook_root / "hooks.json").read_text())
+            command = 'python3 -I -S "${CLAUDE_PLUGIN_ROOT}/hooks/start.py"'
+            expected = {"hooks": {"SessionStart": [{"hooks": [{"type": "command", "command": command}]}]}}
+            require(hook == expected, "runtime boundary: unexpected hook command or event", errors)
     forbidden = {"evals", "tests", "fixtures", "results", "evidence", ".git", ".agents"}
     runtime_scripts = {"profile_repository.py", "validate_profile.py"}
     for path in sorted(plugin_root.rglob("*")):
@@ -1055,6 +1183,7 @@ def main() -> int:
     errors: list[str] = []
     validate_repository_layout(ROOT, errors)
     validate_manifest_sources_and_version(errors)
+    require((PLUGIN_ROOT / "hooks/bootstrap.md").is_file(), "missing startup guidance", errors)
     validate_runtime_boundary(PLUGIN_ROOT, errors)
     validate_skills(errors)
     validate_invariants(errors)

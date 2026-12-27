@@ -14,10 +14,69 @@ PLUGIN_ROOT = ROOT / "plugins" / "engineering-harness"
 sys.path.insert(0, str(PLUGIN_ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from profile_repository import check_drift, propose_profile, scan_repository  # noqa: E402
+from profile_repository import agent_routing, check_drift, propose_profile, scan_repository  # noqa: E402
 from render_invariants import OUTPUT, render  # noqa: E402
 from validate_package import validate_eval_receipt, validate_evals, validate_field_work_matrix  # noqa: E402
 from validate_profile import validate_profile  # noqa: E402
+
+
+class RoutingTests(unittest.TestCase):
+    def test_add_once_and_preserve_existing_bytes(self):
+        rule = (PLUGIN_ROOT / "templates/agent-routing.md").read_bytes().replace(b"\r\n", b"\n")
+        self.assertTrue(agent_routing(ROOT))
+        for existing in (b"", b"First", b"First\n", b"First\r\n"):
+            with self.subTest(existing=existing), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                path = root / "AGENTS.md"
+                if existing:
+                    path.write_bytes(existing)
+                self.assertFalse(agent_routing(root))
+                self.assertEqual(path.exists(), bool(existing))
+                self.assertTrue(agent_routing(root, install=True))
+                self.assertTrue(agent_routing(root))
+                first = path.read_bytes()
+                self.assertTrue(first.startswith(existing))
+                self.assertTrue(first.endswith(rule.replace(b"\n", b"\r\n") if b"\r" in existing else rule))
+                self.assertTrue(agent_routing(root, install=True))
+                self.assertEqual(path.read_bytes(), first)
+
+    def test_crlf_template_is_idempotent_on_both_line_endings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "templates").mkdir()
+            (root / "templates/agent-routing.md").write_bytes(b"first\r\nsecond\r\n")
+            path = root / "AGENTS.md"
+            with patch("profile_repository.ROOT", root):
+                for nl in (b"\n", b"\r\n"):
+                    path.write_bytes(b"intro" + nl)
+                    self.assertTrue(agent_routing(root, install=True))
+                    self.assertTrue(agent_routing(root, install=True))
+                    self.assertEqual(path.read_bytes(), nl.join([b"intro", b"", b"first", b"second", b""]))
+
+    def test_conflicts_do_not_modify_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "AGENTS.md"
+            other = root / "other"
+            other.write_text("Existing")
+            path.symlink_to(other)
+            with self.assertRaises(ValueError):
+                agent_routing(root, install=True)
+            path.unlink()
+            path.hardlink_to(other)
+            with self.assertRaises(ValueError):
+                agent_routing(root, install=True)
+            path.unlink()
+            self.assertEqual(other.read_text(), "Existing")
+            path.write_text("Only use using-engineering-harness for reviews")
+            with self.assertRaises(ValueError):
+                agent_routing(root, install=True)
+            self.assertEqual(path.read_text(), "Only use using-engineering-harness for reviews")
+            path.write_text("General rules")
+            (root / "AGENTS.override.md").write_text("Local rules")
+            with self.assertRaises(ValueError):
+                agent_routing(root, install=True)
+            self.assertEqual(path.read_text(), "General rules")
 
 
 class ProfileValidationTest(unittest.TestCase):

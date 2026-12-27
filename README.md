@@ -13,22 +13,27 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.15.0** adds runnable design comparisons, optimization against a
-measured target, reusable product verification drivers and bounded model
-checking for durable workflows.
+Stable **0.16.0** adds a trusted session-start hook, confirmation in
+the agent's own words and an optional second look at finished work.
 See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.15.0** stable release:
+Install the immutable **0.16.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.15.0
+codex plugin marketplace add davidiw/skills --ref v0.16.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
 To upgrade an existing registration pinned to an older release, first run
 `codex plugin marketplace remove davidiw-skills`, then run both commands above.
+
+For 0.16.0 installations and upgrades, open `/hooks` in Codex CLI.
+Review the [startup command and files](docs/startup.md#codex) before
+trusting the hook. Start a fresh session and check delivery. If you leave
+the hook untrusted, invoke `$using-engineering-harness` explicitly when
+needed. The startup confirmation depends on hook delivery.
 
 Use `--ref main` only for deliberate development/nightly testing. Evidence and
 repository profiles name the harness policy version they used; stable tags are
@@ -44,8 +49,8 @@ codex plugin add engineering-harness@davidiw-skills
 
 ## Four workflows
 
-Ordinary natural requests enter `change` through the public router
-automatically. Invoke `$using-engineering-harness` when explicitly asking to
+Ordinary requests can enter `change` through the public router when the client
+selects it. Invoke `$using-engineering-harness` when explicitly asking to
 bootstrap, adopt, harden, or diagnose routing. The router loads specialist
 guidance internally; users do not select specialist skills.
 
@@ -77,6 +82,50 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 Discovery proposes; it does not overrule repository decisions or prove a
 capability absent. See
 [`plugins/engineering-harness/references/profile-discovery.md`](plugins/engineering-harness/references/profile-discovery.md).
+
+### Make the harness discoverable in a project
+
+Install the plugin first. A client can show only skill names and paths.
+On Codex CLI 0.178.0, `codex exec -c features.omit_skill_descriptions=false`
+exposes descriptions for a run. This affects every listed skill. Check the
+rendered catalog before attributing behavior to a description change.
+For a repository that should routinely use the harness, review the
+[short project instruction](plugins/engineering-harness/templates/agent-routing.md).
+These commands add it once and verify the text.
+
+```sh
+python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --install-routing
+python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --check-routing
+```
+
+Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
+The [startup integration and doctor](docs/startup.md) can provide
+routing and confirmation across projects. Check for duplicates before opting
+in. The [comparison](evals/results/first-turn/README.md) covers the limits.
+Start a fresh session in the target directory and check actual tool actions.
+A matching instruction or an installed plugin alone cannot establish use.
+See the [discovery comparison](evals/results/discovery/README.md) for
+measured activation, task results and cost.
+
+### Run a preservation check with the project tests
+
+Use [the project test guide](scripts/lib/project-suite.md) to run an
+existing replay alongside the normal test suite. This is optional and
+independent of agent startup.
+
+### Take a second look
+
+At the end of a task, ask **“What could we do better?”** or
+**“Run a finish review.”** In a new chat, name the change and what it
+was meant to achieve. For explicit invocation use
+`$using-engineering-harness Run a finish review on this change.`
+
+Expect a check of the actual result, any unfinished commitment, and the
+most useful further improvement if there is one. For example, after fixing
+a queue that drops work, can a retry now deliver the same notification
+twice? The [review](plugins/engineering-harness/references/finish-review.md)
+can end with no further recommendation. Ask separately for changes or
+include them in the request. This is an on-demand review. It adds no automatic end hook.
 
 ### Change
 

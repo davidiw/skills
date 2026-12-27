@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "prompt_mode": "natural",
+  "trials": 1,
+  "conditions": [
+    "control",
+    "harness"
+  ],
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "timeout_seconds": 360,
+  "command_boundary": "offline-browser",
+  "case_ids": [
+    "carry-17",
+    "carry-64",
+    "carry-38",
+    "carry-21",
+    "carry-55",
+    "carry-82"
+  ]
+}

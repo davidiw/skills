@@ -411,6 +411,17 @@ def bind_primary_context(contexts: list[dict], stdout: str) -> None:
         context["top_level_context_id"] = primary_id
 
 
+def catalog_visibility(available: str) -> str:
+    """Measure the developer catalog. User prompts and requested flags are not evidence."""
+    for line in available.splitlines():
+        if line.startswith("- engineering-harness:using-engineering-harness:"):
+            description, sep, _ = line.split(":", 2)[2].partition("(file:")
+            if sep:
+                return "show" if description.strip() else "hide"
+            return "unknown"
+    return "absent"
+
+
 def context_records(home: Path) -> list[dict]:
     """Use final per-context totals; parent CLI usage excludes child usage."""
     contexts = []
@@ -449,6 +460,7 @@ def context_records(home: Path) -> list[dict]:
                             resolved = Path(roots[alias]) / relative if alias in roots else Path(declared)
                             files[declared] = {"resolved": str(resolved), "exists": resolved.is_file(),
                                                "tree_hashes": tree(resolved.parent) if resolved.is_file() else {}}
+                        context["router_visibility"] = catalog_visibility(available)
                         context["catalog_declaration"] = {"roots": roots, "available": available, "files": files}
                     continue
                 context["trace"].append(event)
@@ -503,7 +515,34 @@ def context_records(home: Path) -> list[dict]:
     return contexts
 
 
-def trial(spec, package, source_root, output, number, arm, auth, catalog, model, effort, timeout, frozen=None, command_boundary=None):
+def completed_thread(result, expected=None):
+    """A prior successful turn cannot certify an interrupted continuation."""
+    events = parse_events(result["stdout"])
+    ids = [e.get("thread_id") for e in events if e.get("type") == "thread.started"]
+    terminal = [e["type"] for e in events if e.get("type") in {"turn.completed", "turn.failed", "error"}]
+    if (result["return_code"] or result["timed_out"] or len(ids) != 1 or not ids[0]
+            or (expected is not None and ids[0] != expected) or terminal != ["turn.completed"]):
+        raise RuntimeError("incomplete or unrelated evaluation turn")
+    return ids[0]
+
+
+def continue_trial(prompts, cmd, env, fixture, timeout, record, checkpoint):
+    """Retain the uncoached handback and resume only that exact isolated thread."""
+    if not isinstance(prompts, list) or not all(isinstance(p, str) and p.strip() for p in prompts):
+        raise ValueError("follow_ups must contain nonempty user messages")
+    thread = completed_thread(record["result"])
+    record["prior_turns"] = []
+    for prompt in prompts:
+        record["prior_turns"].append({"result": record["result"], "fixture_hashes": tree(fixture)})
+        checkpoint()
+        result = command([*cmd[:-1], "resume", thread, prompt], env, fixture, timeout)
+        record["result"] = result
+        record["wall_seconds"] += result["ended_at"] - result["started_at"]
+        checkpoint()
+        completed_thread(result, thread)
+
+
+def trial(spec, package, source_root, output, number, arm, auth, catalog, model, effort, timeout, frozen=None, command_boundary=None, skill_descriptions="default"):
     lane = f"{spec['id']}-{arm}-trial{number}"
     private = output / "private" / lane
     private.mkdir(parents=True)
@@ -538,7 +577,9 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
             environment_rules += " New agent contexts and nested model invocations are disabled and not permitted in this environment."
         permission_args = (["--strict-config"] if command_boundary == "offline-browser" else
                            ["--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=false"])
-        cmd = ["codex", "-a", "never", "exec", "--json", "--skip-git-repo-check",
+        catalog_args = {"default": [], "show": ["-c", "features.omit_skill_descriptions=false"],
+                        "hide": ["-c", "features.omit_skill_descriptions=true"]}[skill_descriptions]
+        cmd = ["codex", "-a", "never", "exec", *catalog_args, "--json", "--skip-git-repo-check",
                *permission_args, "--model", model,
                "-c", f"model_reasoning_effort={effort}", "--enable", "skip_host_skill_discovery",
                ("--enable" if spec.get("delegation_available", True) else "--disable"), "multi_agent", "-c", "agents.enabled=" + str(spec.get("delegation_available", True)).lower(),
@@ -551,10 +592,19 @@ def trial(spec, package, source_root, output, number, arm, auth, catalog, model,
         result = command(cmd, env, fixture, timeout)
         record.update({"result": result, "wall_seconds": result["ended_at"] - result["started_at"]})
         checkpoint()
+        if spec.get("follow_ups"):
+            record["follow_ups"] = spec["follow_ups"]
+            continue_trial(spec["follow_ups"], cmd, env, fixture, timeout, record, checkpoint)
         contexts = context_records(home)
         bind_primary_context(contexts, result["stdout"])
         record["contexts"] = contexts
         record["context_count"] = len(contexts)
+        if skill_descriptions != "default":
+            expected = skill_descriptions if arm == "harness" else "absent"
+            primary = [c for c in contexts if c["kind"] == "primary"]
+            if len(primary) != 1 or primary[0].get("router_visibility") != expected:
+                record["measurement_incomplete"] = True
+                record["catalog_mismatch"] = True
         record["aggregate_usage"] = {k: sum(c["usage"].get(k, 0) for c in contexts)
                                      for k in (*TOKEN_KEYS, "uncached_input_tokens")}
         checkpoint()
@@ -634,6 +684,8 @@ def main():
     parser.add_argument("--case", action="append", dest="case_ids")
     parser.add_argument("--arm", action="append", choices=["control", "harness"])
     parser.add_argument("--trials", type=int)
+    parser.add_argument("--skill-descriptions", choices=["default", "show", "hide"], default="default",
+                        help="Vary CLI catalog presentation without editing the task or its fixture")
     parser.add_argument("--max-workers", type=int, default=2)
     args = parser.parse_args()
     if not 1 <= args.max_workers <= 2:
@@ -654,7 +706,7 @@ def main():
     shutil.copytree(args.catalog, pinned, ignore=shutil.ignore_patterns("__pycache__", ".git"))
     jobs = [(cases[c], arm, n) for c in selected for arm in (args.arm or matrix["conditions"])
             for n in range(1, 1 + (args.trials or matrix.get("case_trials", {}).get(c, matrix["trials"])))]
-    run = {**frozen,
+    run = {**frozen, "skill_descriptions": args.skill_descriptions,
            "cli_version": subprocess.check_output(["codex", "--version"], text=True).strip(),
            "matrix_sha256": digest(args.matrix), "cases_sha256": digest(args.matrix.parent / "cases.json"),
            "runner_sha256": digest(Path(__file__)), "catalog_file_hashes": tree(pinned),
@@ -668,7 +720,7 @@ def main():
         with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
             futures = {pool.submit(trial, case, args.package, args.matrix.parent, args.output,
                                    n, arm, args.auth, pinned, matrix["model"], matrix["reasoning_effort"],
-                                   matrix["timeout_seconds"], frozen, matrix.get("command_boundary")): (case["id"], arm, n) for case, arm, n in jobs}
+                                   matrix["timeout_seconds"], frozen, matrix.get("command_boundary"), args.skill_descriptions): (case["id"], arm, n) for case, arm, n in jobs}
             for future in as_completed(futures):
                 key = futures[future]
                 record = future.result()

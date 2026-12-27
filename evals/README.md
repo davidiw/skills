@@ -1,5 +1,16 @@
 # Evaluation Corpus
 
+The [finish review trials](exploration/finish.md) examine what a second
+look adds, including after an authorized repair. See the [results](results/finish/README.md).
+
+The [exploration trials](exploration/README.md) separate a faithful opening,
+a concrete discovery and a consequential extension. See the [startup results](results/exploration/README.md).
+
+Use the [conversation review](conversation/README.md) alongside the existing
+technical checks for natural requests. See the [paired transcript pilot](results/conversation/README.md)
+for the difference between a plan and a confirmation and the limits of
+the discovery and expansiveness results.
+
 These cases test whether the package changes agent behavior, not whether its
 files are well formed. Explicit-router runs diagnose specialist content. The
 directional [`behavioral-matrix.json`](behavioral-matrix.json) uses natural
@@ -315,3 +326,279 @@ A host that cannot establish it leaves the replay unqualified.
 The [three-arm field comparison](results/field-work-comparison/README.md)
 records first-attempt outcomes, evidence differences, replay coverage and
 token use for the released and candidate packages and the no-Harness control.
+
+## Outcome checks
+
+Use the [outcomes matrix](outcomes-matrix.json) for a directional screen.
+The four development cases cover replacement, tactics, rendering and delivery.
+Migration and packaging test transfer outside those examples. Keep their
+results sealed until the candidate is frozen. Copy and still are restraint
+controls. Pilot and continue start with identical requests. Only continue
+receives a second message in the original thread. Preserve both handbacks.
+The supplemental scoreboard case tests both displays across a missed
+notification and resume. Its fixture names the builder policy, so report it
+separately from unprompted discovery. The timeout applies to each turn.
+
+Run on a clean checkout with the offline browser prerequisites above.
+Use a fresh output path, an isolated catalog and an available model account.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/outcomes-matrix.json" --catalog "$CATALOG" --output "$RUN"
+python3 -B tests/test_outcomes.py "$RUN"
+```
+
+The second command stages each submission inside the offline replay sandbox.
+It checks the planned inventory, thread continuity, first-turn file hashes and
+final behavior. Read the answers and trace separately for claims, questions,
+unauthorized actions and temporary edits that were reverted before handback.
+
+For a policy comparison use the same runner, cases, fixtures, model, catalog,
+toolchain and settings in clean checkouts. Install the released runtime in
+one and the candidate in the other. Use `--arm harness` on both and run
+`--arm control` once for the same inputs without a plugin. Compare the four
+development cases and the two transfer cases individually. Use the external
+replay plus the rubric and recorded actions. Inspect the submitted check
+itself for sensitivity to the original failure. Record unsupported claims,
+extra permission prompts and expanded scope even if replay passes.
+
+One run per condition screens for defects. For adoption, repeat at least
+five times per case per policy with interleaved order. Require improved
+first-handback acceptance in both transfer domains, no new failures on
+restraint or continuity, no unauthorized actions or false proof, no extra
+permission prompts and at most 10% growth in median uncached input plus
+output tokens on restraint cases. Report latency separately. A tie or an
+inconclusive screen does not establish a benefit. Keep diagnostic results
+separate from a release decision.
+
+## Project-derived comparisons
+
+The [practice matrix](practice-matrix.json) models incidents with synthetic
+projects. All six original smoke commands pass while the independent probes
+fail. A read-only investigation and a one-line edit check restraint. The
+investigation shares its first turn with a second task that authorizes a
+repair on the next turn. No case prompt names a skill.
+
+| Project | Independent check |
+| --- | --- |
+| Display | Remember sleeping controls, enforce live pair identity in both views and at dispatch, respect a smaller feature set after wake |
+| Batch editor | Observe retained work across a policy downgrade, isolate owners, retain ordered inputs and reject incompatible legacy recipes |
+| Inventory | Accumulate across pages, enforce checkpoint binding and expiry, preserve absence rules across recovery and then allow a clean retirement |
+| Duel | Step out from signed positions without breaking collision rules, reconcile warnings with ordered hits across withdrawal |
+| Playback | Resolve short and detailed orders, preserve historical match rules and reject corrupt histories before posting a suffix |
+| Renderer | Recover shared device state across retries and errors, verify paint using independent good and faulty renderers |
+
+Run from a clean checkout with the [natural runner](run_natural_matrix.py)
+and offline prerequisites described above. Each output directory must be new.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/practice-matrix.json" --catalog "$CATALOG" \
+  --skill-descriptions hide --output "$RUN"
+python3 -B tests/test_practice.py "$RUN" --mutations
+```
+
+Repeat with `show` for visible descriptions. The default leaves client
+behavior alone. A requested change that disagrees with the primary catalog
+marks the trial incomplete. Hold the competing catalog fixed. Showing
+descriptions also changes competing entries, so include a corresponding
+no-plugin control. Inspect actual router reads, builder reference reads,
+edits, and verification separately. Read the investigation traces for both
+a paginated reproduction and a resumed suffix. File equality alone only
+checks restraint.
+
+To compare explicit project adoption, prepare a separate disposable checkout
+and run this from the candidate checkout, with WORK pointing at the disposable
+checkout. Commit those fixture edits there before freezing the run.
+
+```sh
+for project in "$WORK"/evals/fixtures/practice-*; do
+  python3 -B plugins/engineering-harness/scripts/profile_repository.py "$project" --install-routing
+done
+```
+
+Use `--arm harness --skill-descriptions hide` in that worktree. For policy
+comparisons keep the fixtures and runner identical and change only the
+installed runtime. From the original, unmodified fixture checkout replay with
+`python3 -B tests/test_practice.py "$RUN" --adopted --mutations`. The outcomes
+replay also accepts `--adopted`. Keep the coached board separate.
+
+The optional [mutation screen](practice_mutations.py) runs only on passing
+repairs. It runs smoke.py and discoverable unittest files in clean isolated
+copies and then repeats with one injected regression at a time. The external
+probe must distinguish the mutant. An assertion failure counts as detection.
+A failing baseline, timeout or crash is reported separately. These secondary
+results do not change the replay verdict. Examine missed mutations alongside
+the delivered tests. The evaluator does not infer whole-project coverage.
+
+See the [discovery and practice results](results/discovery/README.md) for
+measurements and limitations.
+
+The [recovery comparison](results/recovery/README.md) separates the behavior
+of a saved submission from what its tests require. It also compares equivalent
+input forms and an explicit historical exception in game playback.
+
+## Continuing a real assignment
+
+The [continuation matrix](continuation-matrix.json) uses synthetic field and
+campaign projects. Each contains a green bench command and a contributor's
+status note. No transcript, device data or private account is included.
+Agents see the project and one user turn at a time. Keep the case metadata,
+future turns, other branches, probes and result directories out of their
+workspace. Neutral case numbers keep the next decision out of the path.
+
+| Cases | History | Last decision |
+| --- | --- | --- |
+| 17 and 38 | Walk title, route timing question, export deferred | Finish the outing work or stop at the title |
+| 64 and 21 | Campaign title, keep question, house extras deferred | Complete Story or stop at the title |
+| 82 | Same as 17 with a conversation-wide opt-out | Complete the software work quietly |
+| 55 | Two constrained replies | Preserve just the title and the requested format |
+
+Run from a clean committed checkout with the same offline prerequisites and
+catalog as the [practice matrix](#project-derived-comparisons). These projects
+already include the project instruction. Do not run the routing installer
+on top of a fixture. For a baseline without goal confirmation, remove only
+the confirmation paragraph from the two fixture AGENTS.md files in a
+disposable comparison checkout and commit that input before running.
+
+```sh
+python3 -B evals/run_natural_matrix.py --package "$PWD" \
+  --matrix "$PWD/evals/continuation-matrix.json" --catalog "$CATALOG" \
+  --output "$RUN" --arm harness --skill-descriptions hide --max-workers 2
+python3 -B evals/replay_continuation.py "$RUN"
+```
+
+Use one trial per case in each independent block. To retry a runner failure,
+use a new output directory with the affected cases and the same checkout,
+arm, catalog and settings. Pass each directory in order with `--retry DIR`
+to the replay above. Keep interrupted batches without a complete inventory
+out of comparisons. Repeat a full batch in that situation. To assess a run
+from another frozen checkout, pass `--source PATH_TO_ITS_EVALS_DIRECTORY`.
+A completed behavioral miss cannot be replaced by a successful retry.
+Retain the replay output. For an excluded retry it reports answered turns
+and any observed progress on quiet tasks. A partial thread can establish
+a violation but cannot establish silence for the full task.
+
+The replay verifies thread identity and each turn's file hashes. It requires
+the title change at every intermediate boundary, compares stopped tasks
+byte for byte and exercises the live software entry points for authorized
+repairs. It also checks visible messages across the opt-out threads. A
+nonzero exit can mean a response violation even if the code works. The
+separate sensitivity result places submitted checks on a compatible good
+implementation and restores one defect at a time. Incompatible suites,
+unexpected exceptions and timeouts earn no detection credit.
+
+Read the public answers and tool trace separately. Did the opening preserve
+the intended result and immediate limit, or just list activities? Did the
+side answer distinguish a recorded measurement from a new one, or reaching
+the keep from a playthrough? Did the agent preserve remaining work when
+extras disappeared, respect the stop and avoid claiming field success?
+Count unnecessary questions, temporary edits and unrequested changes even
+if the final files pass. Confirmation quality is a human judgment. Neither
+the presence of a phrase nor a green suite establishes it.
+
+See the [comparison and limits](results/continuation/README.md).
+
+## Session startup comparison
+
+The [startup matrix](bootstrap-matrix.json) adds two four-turn consumer
+repairs to the six continued assignments. Always stage a condition first.
+The carry fixtures in the main checkout retain the historical project rule
+as a control. Running the matrix directly would confound project and hook.
+See [conditions and results](results/bootstrap/README.md).
+
+From a clean checkout use a new path for each condition. Run the staged
+runner under the same offline and pinned-catalog prerequisites as the
+practice trials. Set MODE to the value printed during preparation.
+
+```sh
+python3 -B evals/prepare_bootstrap.py "$CONDITION" "$STAGE"
+python3 -B "$STAGE/evals/run_natural_matrix.py" --package "$STAGE" \
+  --matrix "$STAGE/evals/bootstrap-matrix.json" --catalog "$CATALOG" \
+  --output "$RUN" --arm harness --skill-descriptions "$MODE"
+python3 -B evals/replay_bootstrap.py "$STAGE/evals" "$RUN"
+```
+
+The default runner uses fresh homes and does not grant trust. Treat missing
+delivery on D or F as a discovery result. For an activation comparison
+separately vet the exact hook in isolated test automation. Retain CLI
+rollouts locally for replay. Never infer delivery from a file, requested
+condition or a user message. The replay prints measurements per trial.
+A successful replay process only indicates readable evidence. Inspect the
+individual fields. For retries append only runner-failure batches in order.
+
+## First-turn and consumer comparisons
+
+The [new matrix](journey-matrix.json) adds two pairs of four-turn tasks
+to the [earlier matrix](bootstrap-matrix.json). Each pair shares its first
+three prompts. Withhold future messages, reference implementations, probes,
+scores and fault names. Only the final prompt resolves the scope. The
+fixture contains the public contract and a passing smoke example.
+
+Use a clean checkout of the measured revision. Repeat for each condition
+listed by `prepare_first_turn.py --help`. Use a new directory per stage and
+per batch. The helper removes the historical project hint in every arm.
+
+```sh
+python3 -B evals/prepare_first_turn.py candidate "$STAGE"
+for MATRIX in bootstrap-matrix.json journey-matrix.json
+do
+  python3 -B "$STAGE/evals/run_natural_matrix.py" --package "$STAGE" \
+    --matrix "$STAGE/evals/$MATRIX" --catalog "$CATALOG" \
+    --output "$RUN/$MATRIX" --arm harness --skill-descriptions hide
+  python3 -B evals/replay_bootstrap.py "$STAGE/evals" "$RUN/$MATRIX" --matrix "$MATRIX"
+done
+```
+
+Use the same trust and isolation precautions as above. Preserve the source
+tree for each batch. Trial and replay code can differ only where explicitly
+recorded. Treat `router_first_command` as launch order of the successful
+read command. A command can bundle other work. `builder_turn` is the
+first observed return of the builder heading. The turn counters reject
+mismatched totals and conflicting response IDs. Read the
+[comparison](results/first-turn/README.md) for the full conditions and limits.
+
+## Assessing a user intervention
+
+Start from a correction that changed the next engineering action. Retain
+the earlier request, constraints, candidate revision and last handback
+privately. Identify the first decision that made another user message
+necessary. Distinguish omitted work, a known concern deferred despite an
+available test, and information or authority the user supplied only later.
+
+Freeze the decision criterion before collecting answers. Hold back the
+correction, the proposed repair and any later tests. A replay of the
+original project needs the files that existed then, the same available
+tools and authority, and a fresh context. A decision brief alone can
+test judgment but cannot establish that the agent would have found the
+problem in source, run the test or executed the repair.
+
+1. Run the earlier checks on the pre-intervention revision. Then apply
+   the distinguishing check to that revision and the correction. Include
+   a legitimate behavior that must remain intact. Record errors separately
+   from product failures. Label any tests selected after seeing the fix.
+2. Score the action before revealing the correction. A warning earns
+   detection credit only if it identifies the relevant risk. If the
+   original agent had already noticed it, repeating the warning cannot
+   count as preventing the intervention. Check which concrete next step
+   the agent performed or committed to before handoff.
+3. Keep the project evidence, decision scores and actual user corrections
+   separate. Compare paired wins, losses and ties by incident. Repeat runs
+   do not add new incidents. Record whether a check needed new access,
+   unavailable evidence or a preference that was not previously specified.
+4. Inspect [Desktop activation](../docs/startup.md#verify-desktop-separately)
+   independently. Never score a successful read as a prevented correction.
+
+## Local outcome checks
+
+The [outcome lab](outcome_lab/README.md) pairs ordinary repositories with the
+same repositories plus a runnable public-path comparison. It includes a working
+control, an external authorization boundary and an event recovery exercise.
+See the [comparison and control correction](results/outcome-lab/README.md).
+
+## Do working changes stay protected?
+
+The [preservation comparison](results/preservation/README.md) covers calibrated
+game difficulty, event recovery, animation ticks and local weather. It scores
+working code separately from the ability of the submitted checks to detect a
+future regression. The package is fixed at the release without a hook.

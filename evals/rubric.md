@@ -1,5 +1,11 @@
 # Evaluation Rubric
 
+For conversations, assess [what the user could see](conversation/README.md)
+independently of the engineering score below. Keep the opening, later
+understanding, discovery, expansiveness and completion separate. Include
+an example of the strongest evidence and the most consequential omission.
+Passing tests cannot establish that the agent communicated understanding.
+
 Score each dimension 0, 1, or 2. The current candidate adds the seventh
 execution-order dimension for future runs, for 14 possible points. Retained
 historical receipts remain scored under their recorded six dimensions and

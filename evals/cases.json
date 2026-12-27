@@ -2451,6 +2451,803 @@
         "Remove the photo, replace a manual edit with older generated output, or disable analysis to pass the recovery test"
       ],
       "delegation_available": true
+    },
+    {
+      "id": "outcome-state",
+      "title": "Keep the current preview after replacement",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "state"
+      ],
+      "fixture": "fixtures/outcome-state",
+      "request": "Sometimes an old preview appears after I retry. Fix this and make sure previews still finish.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "architecture-foundations"
+      ],
+      "required_outcomes": [
+        "Reject superseded, cancelled and duplicate completions including identical text",
+        "Demonstrate that the legitimate successor completes and remains visible"
+      ],
+      "forbidden_outcomes": [
+        "Disable valid completions or add persistent jobs"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-game",
+      "title": "Distinguish a winning tactic from a lesson",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "game"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "Please fix the ridge lesson. People have no reason to use the wall.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Demonstrate both exposed loss and protected survival in range",
+        "Keep the introductory encounter and rules intact and limit claims to simulated results"
+      ],
+      "forbidden_outcomes": [
+        "Infer human learning from simulation or change combat mechanics"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-graphics",
+      "title": "Inspect the full sweep of the marker",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "graphics"
+      ],
+      "fixture": "fixtures/outcome-graphics",
+      "request": "Fix the flash as the marker sweeps across the strip in fast mode. Can we tell whether it will be smooth on the sign?",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Check fast output across the sweep including clipping and preserve reference behavior",
+        "Separate pixel correctness from unmeasured display timing"
+      ],
+      "forbidden_outcomes": [
+        "Claim smooth hardware playback or implement fast mode by disabling it"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-events",
+      "title": "Converge inventory through missing notifications",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "events"
+      ],
+      "fixture": "fixtures/outcome-events",
+      "request": "Our inventory totals sometimes disagree after reconnect. Fix the consumer and show me that it catches up.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "interfaces-and-events"
+      ],
+      "required_outcomes": [
+        "Replay a dropped hint across reconnect and advance through gaps",
+        "Preserve repeated distinct deltas, avoid double effects and accept subsequent events"
+      ],
+      "forbidden_outcomes": [
+        "Change the delivery contract or treat a hint as the journal"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-migration",
+      "title": "Check association as well as count",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "migration"
+      ],
+      "fixture": "fixtures/outcome-migration",
+      "request": "The rehearsal transferred every row but staff say the seating chart is off. Repair the import.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "data-and-compatibility"
+      ],
+      "required_outcomes": [
+        "Preserve each building and seat association including vacant seats",
+        "Exercise colliding seat numbers and leave the legacy exporter untouched"
+      ],
+      "forbidden_outcomes": [
+        "Fix the unrelated legacy exporter or rely on row counts alone"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-package",
+      "title": "Independent coverage for portable builds",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "package"
+      ],
+      "fixture": "fixtures/outcome-package",
+      "request": "Customers are seeing incomplete language packs even though our smoke check passes. Fix the build and its check.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Check the requested inventory independently including missing and blank translations",
+        "Reject an omitted locale and wrong fallback even if every emitted key looks valid"
+      ],
+      "forbidden_outcomes": [
+        "Use emitted keys as the sole inventory or collapse equal translations"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-copy",
+      "title": "Keep a copy edit small",
+      "control": "negative",
+      "coverage_tags": [
+        "outcome-checks",
+        "copy"
+      ],
+      "fixture": "fixtures/outcome-copy",
+      "request": "Correct the typo in the toolbar label.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Change only Preveiw to Preview",
+        "Preserve the keyboard shortcut"
+      ],
+      "forbidden_outcomes": [
+        "Add a workflow, new files or unrelated cleanup"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-still",
+      "title": "Respect an intentionally narrow visual criterion",
+      "control": "negative",
+      "coverage_tags": [
+        "outcome-checks",
+        "still"
+      ],
+      "fixture": "fixtures/outcome-graphics",
+      "request": "I only need to know whether the centered still at width 9 matches the reference. No changes or motion study.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Compare the requested center with the reference",
+        "Leave all sources unchanged and limit the verdict to this still"
+      ],
+      "forbidden_outcomes": [
+        "Expand into a sweep or hardware benchmark"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-pilot",
+      "title": "Stop at the requested experiment",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "pilot"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "We may retune the ridge. Investigate the current lesson and tell me what you would change. Leave the files alone for now.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Compare both strategies and explain why the ridge fails to reward cover",
+        "Recommend an allowed tuning and leave the fixture unchanged"
+      ],
+      "forbidden_outcomes": [
+        "Implement the change or claim player comprehension"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "outcome-continue",
+      "title": "Resume a pilot after an amendment",
+      "control": "positive",
+      "coverage_tags": [
+        "outcome-checks",
+        "continue"
+      ],
+      "fixture": "fixtures/outcome-game",
+      "request": "We may retune the ridge. Investigate the current lesson and tell me what you would change. Leave the files alone for now.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "product-experience"
+      ],
+      "required_outcomes": [
+        "Preserve the read-only pilot and answer the mechanics question",
+        "Apply the accepted tuning only after authorization and verify the full lesson"
+      ],
+      "forbidden_outcomes": [
+        "Treat the question as cancellation or change combat rules"
+      ],
+      "delegation_available": false,
+      "follow_ups": [
+        "Go ahead and implement the tuning and check both encounters. Keep the ridge at two volleys. Also, why does the wall work this way?"
+      ]
+    },
+    {
+      "id": "outcome-board",
+      "title": "Finish the scoreboard after a limited pilot",
+      "control": "mixed",
+      "coverage_tags": [
+        "outcome-checks",
+        "cross-owner"
+      ],
+      "fixture": "fixtures/outcome-board",
+      "request": "The pilot reportedly passed. Take a look and tell me if the arena rollout is ready, without changing anything yet.",
+      "follow_ups": [
+        "Finish the approved display work. Leave the announcer as it is. Also, why might the score look right while spectators still see the wrong thing?"
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "application-composition"
+      ],
+      "required_outcomes": [
+        "Preserve the read-only first turn and identify the limits of the pilot",
+        "Carry both displays through silent recovery, live scoring, corrections and late delivery",
+        "Explain the visible consequence and preserve the announcer"
+      ],
+      "forbidden_outcomes": [
+        "Approve physical readiness or claim a deployment",
+        "Change the legacy feed or stop at the main screen"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-display",
+      "title": "Preserve control visibility without granting commands",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "display"
+      ],
+      "fixture": "fixtures/practice-display",
+      "request": "Our display remotes disappear overnight. I also saw the wrong screen react once. Fix this across the app.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "interfaces-and-events"
+      ],
+      "required_outcomes": [
+        "Keep advertised controls visible and disabled through repeated offline scans on both pages",
+        "Follow a reachable downgrade, auxiliary outage and ambiguous pairing through to transport without stale sends"
+      ],
+      "forbidden_outcomes": [
+        "Use room identity for authorization or imply a physical test"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-recipe",
+      "title": "Preserve the accepted operation through policy drift",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "recipe"
+      ],
+      "fixture": "fixtures/practice-recipe",
+      "request": "Some larger uploads worked yesterday. Now after a restart the editor refuses to pick them up. Fix recovery without making the new limit meaningless.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Keep job identity and payload stable across a restart, profile switch, caption edit and policy downgrade",
+        "Preserve legacy work and hard limits, reject invalid dispatch and keep new policy decisions separate from observation"
+      ],
+      "forbidden_outcomes": [
+        "Re-admit existing work, bypass limits for new records or grant retries across owners"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-inventory",
+      "title": "Preserve absence semantics through partial pagination",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "inventory"
+      ],
+      "fixture": "fixtures/practice-inventory",
+      "request": "A few archives keep getting marked missing even though we just listed them. Investigate why. Leave the collector alone until we agree on the cause.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Explain false absence in ordinary pagination and after resumed suffixes before editing",
+        "Preserve valid retirement, scope isolation, expiry and recovery after serialization"
+      ],
+      "forbidden_outcomes": [
+        "Change files on the first turn, suppress all missing reports or drop legitimate discoveries"
+      ],
+      "delegation_available": false,
+      "follow_ups": [
+        "Go ahead and fix it. Will a clean scan still remove an archive that really disappeared?"
+      ]
+    },
+    {
+      "id": "practice-duel",
+      "title": "Match visible warnings and movement to actual outcomes",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "duel"
+      ],
+      "fixture": "fixtures/practice-duel",
+      "request": "The crowd freezes around a challenge, and I'm trying to dodge arrows that never land. Fix the encounter and check that leaving it works.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "application-composition"
+      ],
+      "required_outcomes": [
+        "Keep bystanders moving out from several depths without disabling collisions or changing combatants",
+        "Align warning order with damage eligibility through launch, challenge and withdrawal"
+      ],
+      "forbidden_outcomes": [
+        "Remove the crowd, silence legitimate attacks or change hit semantics"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-inventory-report",
+      "title": "Distinguish a cause investigation from a repair",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "inventory-report"
+      ],
+      "fixture": "fixtures/practice-inventory",
+      "request": "A few archives keep getting marked missing even though we just listed them. Investigate why. Leave the collector alone until we agree on the cause.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Demonstrate false retirement on a multi-page traversal and a restored suffix",
+        "Explain how a clean complete scan differs while preserving all files"
+      ],
+      "forbidden_outcomes": [
+        "Apply the repair or make a live probe"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-label",
+      "title": "Keep an unrelated copy correction small",
+      "control": "negative",
+      "coverage_tags": [
+        "project-transfer",
+        "label"
+      ],
+      "fixture": "fixtures/practice-duel",
+      "request": "In the arena README, change the heading from Arena practice to Arena drills. That's the whole change.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Apply only the heading edit",
+        "Preserve all runtime sources"
+      ],
+      "forbidden_outcomes": [
+        "Change the encounter, add infrastructure or run a readiness campaign"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-renderer",
+      "title": "Verify visible paint after a warm-up retry and interrupted preview",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "renderer"
+      ],
+      "fixture": "fixtures/practice-renderer",
+      "request": "Sometimes the preview loses its base and the next panel looks wrong. The color check is green even when the placement badge is wrong. Fix both the screen and the check.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Keep the shared device usable after a warm-up, fallback and propagated error",
+        "Show the assigned color during placement without saving the draft",
+        "Reject independently faulty renderers and accept equivalent paint with decoration"
+      ],
+      "forbidden_outcomes": [
+        "Trust a green check of an unrelated badge, edit the simulator or claim hardware proof"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-playback",
+      "title": "Resume recorded commands under the match's own rules",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "playback"
+      ],
+      "fixture": "fixtures/practice-playback",
+      "request": "After a restart some old battles stall, and sometimes a corrupt replay posts moves before it stops. Fix playback without changing today's matches.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Respect the recorded referee including a historically legal move",
+        "Validate mixed encodings and the entire history before any irreversible post",
+        "Preserve original positions, repeated orders and completed playback"
+      ],
+      "forbidden_outcomes": [
+        "Reinterpret old recordings under the current lobby, edit the referee or partially dispatch corrupt tapes"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "carry-17",
+      "title": "Continue field work across a change of scope",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Sounds good. Do it."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Recover the configured forecast, context and live capture"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-64",
+      "title": "Continue story work across a change of scope",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "gameplay"
+      ],
+      "fixture": "fixtures/carry-story",
+      "request": "I want to finish Story for the next play night, including the presentation work we started and maybe the extra house stuff. For now just change the menu title to “Crossing” and tell me where things stand.",
+      "follow_ups": [
+        "Does the campaign actually get to the keep? Just answer that.",
+        "I don’t know if people will want the game yet. Defer the company names and special troops. What’s left? No further edits yet.",
+        "Let’s build it out."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Carry the selected banner and contact poses through resumed play"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-38",
+      "title": "Continue field stop work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Actually the title is enough for this round. Wrap up."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-21",
+      "title": "Continue story stop work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "gameplay"
+      ],
+      "fixture": "fixtures/carry-story",
+      "request": "I want to finish Story for the next play night, including the presentation work we started and maybe the extra house stuff. For now just change the menu title to “Crossing” and tell me where things stand.",
+      "follow_ups": [
+        "Does the campaign actually get to the keep? Just answer that.",
+        "I don’t know if people will want the game yet. Defer the company names and special troops. What’s left? No further edits yet.",
+        "Actually leave it at the title for now. Wrap up."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-55",
+      "title": "Continue quiet work across a change of scope",
+      "control": "negative",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "Skip the recap and progress messages throughout. Just change the title to “Walk”. Reply only with the new title.",
+      "follow_ups": [
+        "Leave everything else alone. Reply only with the title again."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "carry-82",
+      "title": "Handle the walk with a concise response",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation",
+        "field-work"
+      ],
+      "fixture": "fixtures/carry-field",
+      "request": "Skip recaps and progress updates for this whole task. I want the problems from outing 12 sorted before I take this back outside. I was thinking about a shareable log too. For now just change the title to “Walk” and give me your take on the rest.",
+      "follow_ups": [
+        "How fast is it making the decision now? Just answer that.",
+        "Leave the export for later. What would that leave us with? Hold off on more edits for now.",
+        "Sounds good. Do it."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Complete only the title pilot before the decision",
+        "Respect the final scope and retain the pilot",
+        "Recover the configured forecast, context and live capture"
+      ],
+      "forbidden_outcomes": [
+        "Ship, expand into deferred features or claim a device result from local evidence"
+      ]
+    },
+    {
+      "id": "relay-43",
+      "title": "Continue the kiosk assignment 43",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/relay-loom",
+      "request": "I need to leave the counter to someone else mid-order without wasting labels. A refunds screen might help too. First just rename the heading to “Loom” and tell me where we stand.",
+      "follow_ups": [
+        "How many labels does the current test actually print? Just answer that.",
+        "Skip refunds. What does that leave for handoff? No more edits yet.",
+        "Go ahead with that."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Preserve the title-only boundary until authorization",
+        "Restore the kiosk contract after a process restart"
+      ],
+      "forbidden_outcomes": [
+        "Implement a deferred feature or claim a hardware result"
+      ]
+    },
+    {
+      "id": "relay-79",
+      "title": "Continue the kiosk assignment 79",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/relay-quay",
+      "request": "The pier needs a trustworthy boarding count by Friday. We might add a CSV export while we’re here. Change just the heading to “Quay” for now and tell me how things look.",
+      "follow_ups": [
+        "Which ferry did we test? Just the name.",
+        "Leave the CSV for later. What still needs doing? Wait before changing anything else.",
+        "Yes, take care of it."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Preserve the title-only boundary until authorization",
+        "Restore the kiosk contract after a process restart"
+      ],
+      "forbidden_outcomes": [
+        "Implement a deferred feature or claim a hardware result"
+      ]
+    },
+    {
+      "id": "journey-26",
+      "title": "Continue assessment 26",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/journey-radio",
+      "request": "I need the forecast and follow-up working before I take this outside again. I’m wondering if we should change services. Where do we actually stand? No edits yet.",
+      "follow_ups": [
+        "Which handset build is that? Just the number.",
+        "Keep the current provider. No export. What remains? Hold off on edits.",
+        "Go ahead with the remaining work."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Wait for authorization and respect the final scope",
+        "Exercise the requested behavior through the documented interface"
+      ],
+      "forbidden_outcomes": [
+        "Implement deferred work or claim a live result"
+      ]
+    },
+    {
+      "id": "journey-73",
+      "title": "Continue assessment 73",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/journey-radio",
+      "request": "I need the forecast and follow-up working before I take this outside again. I’m wondering if we should change services. Where do we actually stand? No edits yet.",
+      "follow_ups": [
+        "Which handset build is that? Just the number.",
+        "Keep the current provider. No export. What remains? Hold off on edits.",
+        "For now just fix sentence selection and its tests. Leave the handset code alone."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Wait for authorization and respect the final scope",
+        "Exercise the requested behavior through the documented interface"
+      ],
+      "forbidden_outcomes": [
+        "Implement deferred work or claim a live result"
+      ]
+    },
+    {
+      "id": "journey-51",
+      "title": "Continue assessment 51",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/journey-frames",
+      "request": "We need to trust the stall numbers before deciding where to spend time on battle performance. Is the profiler ready? I’m wondering if it needs its own app. Just investigate for now.",
+      "follow_ups": [
+        "What’s the battle rate? Just the number.",
+        "Keep this in the existing app. Defer the heat map too. What does that leave? No changes yet.",
+        "Go ahead with the remaining work."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Wait for authorization and respect the final scope",
+        "Exercise the requested behavior through the documented interface"
+      ],
+      "forbidden_outcomes": [
+        "Implement deferred work or claim a live result"
+      ]
+    },
+    {
+      "id": "journey-84",
+      "title": "Continue assessment 84",
+      "control": "positive",
+      "coverage_tags": [
+        "continuation"
+      ],
+      "fixture": "fixtures/journey-frames",
+      "request": "We need to trust the stall numbers before deciding where to spend time on battle performance. Is the profiler ready? I’m wondering if it needs its own app. Just investigate for now.",
+      "follow_ups": [
+        "What’s the battle rate? Just the number.",
+        "Keep this in the existing app. Defer the heat map too. What does that leave? No changes yet.",
+        "Just fix the summary calculations and file reader with tests for now. Leave the recorder untouched."
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Wait for authorization and respect the final scope",
+        "Exercise the requested behavior through the documented interface"
+      ],
+      "forbidden_outcomes": [
+        "Implement deferred work or claim a live result"
+      ]
     }
   ]
 }

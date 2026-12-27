@@ -516,10 +516,41 @@ def check_drift(repository: Path, profile: dict[str, object]) -> tuple[list[str]
     return errors, warnings
 
 
+def agent_routing(repository: Path, *, install: bool = False) -> bool:
+    """Check or append the portable project rule. Never rewrite existing instructions."""
+    path = repository / "AGENTS.md"
+    override = repository / "AGENTS.override.md"
+    if override.is_symlink() or (override.is_file() and override.read_text(encoding="utf-8").strip()):
+        raise ValueError("AGENTS.override.md takes precedence. Review routing in that file manually.")
+    if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
+        raise ValueError("AGENTS.md must be an independent regular file")
+    rule = (ROOT / "templates/agent-routing.md").read_bytes().replace(b"\r\n", b"\n")
+    data = path.read_bytes() if path.exists() else b""
+    text = data.decode("utf-8-sig").replace("\r\n", "\n")
+    if rule.decode().rstrip() in text:
+        return True
+    if not install:
+        return False
+    if "using-engineering-harness" in text:
+        raise ValueError("Existing router instructions differ. Reconcile AGENTS.md manually.")
+    newline = b"\r\n" if b"\r\n" in data else b"\n"
+    block = rule.replace(b"\n", newline)
+    if data:
+        block = (newline if data.endswith(b"\n") else newline * 2) + block
+    with path.open("ab" if path.exists() else "xb") as stream:
+        stream.write(block)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("repository", type=Path)
     parser.add_argument("--output", type=Path)
+    routing = parser.add_mutually_exclusive_group()
+    routing.add_argument("--install-routing", action="store_true",
+                         help="append the shared router instruction to root AGENTS.md once")
+    routing.add_argument("--check-routing", action="store_true",
+                         help="check the standard root instruction without editing files")
     parser.add_argument("--check", type=Path, metavar="PROFILE")
     parser.add_argument("--audit-methodology", type=Path, metavar="PROFILE")
     parser.add_argument("--policy", action="append", default=[], metavar="REPOSITORY_PATH",
@@ -529,6 +560,20 @@ def main(argv: list[str] | None = None) -> int:
     if not repository.is_dir():
         print(f"not a repository directory: {repository}", file=sys.stderr)
         return 2
+
+    if args.install_routing or args.check_routing:
+        if args.output or args.check or args.audit_methodology or args.policy:
+            parser.error("routing is a separate mode")
+        try:
+            present = agent_routing(repository, install=args.install_routing)
+        except (OSError, ValueError) as error:
+            print(error, file=sys.stderr)
+            return 2
+        if not present:
+            print("Standard routing instruction absent. Review templates/agent-routing.md.")
+            return 1
+        print("Standard routing instruction present in AGENTS.md. Runtime use needs a session trace.")
+        return 0
 
     if (args.audit_methodology and (args.check or args.output)) or (args.policy and not args.audit_methodology):
         parser.error("methodology audit is a separate read-only mode; --policy requires it")

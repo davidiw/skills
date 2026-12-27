@@ -1,0 +1,8 @@
+run,input,station,position,cutoff,received,peak,forwarded,words,status
+13,file,B,exhibit,4,280,7,144,13,complete
+14,radio,A,carrier,4,315,16,156,17,complete
+14,radio,B,exhibit,4,309,7,0,0,complete
+14,radio,C,carrier,4,288,14,164,15,complete
+15,radio,A,exhibit,4,290,6,0,0,complete
+15,radio,B,carrier,4,275,16,163,14,complete
+15,radio,C,exhibit,4,295,10,18,0,complete
