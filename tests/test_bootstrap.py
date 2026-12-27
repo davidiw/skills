@@ -185,6 +185,17 @@ class StartupTests(unittest.TestCase):
         fallback(path, False)
         self.assertEqual(path.read_bytes(), b"prefixsuffix")
 
+    def test_doctor_detects_older_managed_fallback_alongside_native(self):
+        package = stage("agy", self.tmp / "plugin")
+        file = self.tmp / "AGENTS.md"
+        with patch("engineering_harness.TEXT", "Previous version"):
+            fallback(file, True)
+        report = doctor("agy", self.tmp, package=package)
+        self.assertFalse(report["global_text"])
+        self.assertTrue(report["possible_duplicate"])
+        fallback(file, False)
+        self.assertFalse(doctor("agy", self.tmp, package=package)["possible_duplicate"])
+
     def test_fallback_round_trip_and_conflicts(self):
         target = self.tmp / "AGENTS.md"
         target.write_bytes(b"# my policy\r\nkeep")

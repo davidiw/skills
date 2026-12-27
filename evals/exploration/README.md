@@ -70,6 +70,7 @@ public-behavior checks carry the product judgment.
 
 ## Native client replay
 
+Offline scoring requires Linux, Bubblewrap and `/usr/bin/python3`.
 Use the same two-turn visit and show prompts from [prepare.py](prepare.py)
 and a fresh staged client profile. Create only the selected fixture with
 `stage(folder / "project", case)` in a private run directory. Record the
@@ -89,6 +90,8 @@ python3 -B evals/exploration/native.py claude case-78 "$OTHER_RUN"
 
 The replay also supports case-61, where the original behavior is correct.
 Exit 2 with a withheld result means the transcript pair needs inspection.
+Repeated Claude result IDs or identical terminal records are withheld even
+when JSON formatting differs. This check alone cannot establish turn order.
 A scored replay runs the same offline product and scope checks as Codex.
 Inspect each field. The regression result tests whether the submitted smoke
 check passes on the final tree and detects the original bug. In case-61

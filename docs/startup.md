@@ -141,7 +141,8 @@ For agy the read signal is a successful router file read. For Claude it
 requires a skill request followed by the synthetic skill body. Neither
 proves that instructions were followed. Rule delivery on agy remains unknown.
 
-A denied action, trailing tool error or incomplete result needs inspection
+An outstanding tool call makes a successful result incomplete. A denied
+action, trailing tool error or incomplete result needs inspection
 even when the CLI reports success. `answer_present` means only that a
 nonempty answer reached the end of the stream. Check the actual outcome
 separately with the [two-turn replay](../evals/exploration/README.md#native-client-replay).
@@ -159,7 +160,9 @@ instructions, shadowing overrides and plugin status. If appropriate, use
 personal block. Replace CLIENT with codex, claude or agy. For ambiguous
 installations the command requires `--confirmed-no-native` after checking
 for existing guidance. Registry checks are incomplete outside Codex.
-Re-run install to update an intact block. Use `fallback CLIENT remove`
+The doctor flags older managed blocks as possible duplicates alongside
+native packages even when their startup text differs. Re-run install to
+update an intact block. Use `fallback CLIENT remove`
 before enabling native delivery. The block has a content checksum. Edited
 or duplicate markers require manual reconciliation. Existing surrounding
 bytes are preserved. A fallback cannot grant skill access or verify actual

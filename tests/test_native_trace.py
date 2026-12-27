@@ -67,7 +67,12 @@ class NativeTraceTests(unittest.TestCase):
                       terminal_reason="completed", result="Findings")
         self.assertFalse(self.check("claude", [start, request, result])["router_read_observed"])
         self.assertFalse(self.check("claude", [start, data, result])["router_read_observed"])
-        events = [start, request, response, data, result]
+        other = dict(type="user", session_id="a", message={"content": [
+            dict(type="tool_result", tool_use_id="2")]})
+        self.assertEqual(self.check("claude", [start, request, response, data, result])["terminal"],
+                         "incomplete")
+        self.assertEqual(self.check("claude", [start, request, other, result])["terminal"], "incomplete")
+        events = [start, request, response, other, data, result]
         report = self.check("claude", events)
         self.assertTrue(report["router_read_observed"])
         response["message"]["content"][0]["is_error"] = True
@@ -76,12 +81,29 @@ class NativeTraceTests(unittest.TestCase):
         response["message"]["content"][0]["tool_use_id"] = "2"
         self.assertFalse(self.check("claude", events)["router_read_observed"])
         self.assertEqual(report["terminal"], "answer_present")
+        malformed = dict(type="assistant", session_id="a", message=None)
+        self.assertEqual(self.check("claude", [start, malformed, result])["terminal"], "incomplete")
         result["result"] = " "
         self.assertEqual(self.check("claude", [start, result])["terminal"], "incomplete")
         result.update(result="ok", permission_denials=[{}])
         self.assertEqual(self.check("claude", [start, result])["terminal"], "denied")
         result.update(permission_denials=[], is_error=True)
         self.assertEqual(self.check("claude", [start, result])["terminal"], "failed")
+
+    def test_agy_unfinished_parallel_tool_withholds_replay(self):
+        def step(index, state):
+            return dict(event="step_update", step_update=dict(
+                conversation_id="a", step_type="tool", step_index=index,
+                state=state, tool_name="read_file"))
+
+        events = [self.init, step(0, "ACTIVE"), step(1, "ACTIVE"), step(1, "DONE")]
+        self.assertEqual(self.check("agy", events + [self.result])["terminal"], "incomplete")
+        self.assertEqual(self.check("agy", events + [step(0, "DONE"), self.result])["terminal"],
+                         "answer_present")
+        for number, rows in enumerate(([self.init, dict(event="result", result=dict(
+                self.result["result"], response="first"))], events + [self.result]), 1):
+            (self.home / f"{number}.jsonl").write_text("\n".join(map(json.dumps, rows)))
+        self.assertEqual(replay("agy", "case-14", self.home)["replay"], "withheld")
 
     def test_duplicate_denied_and_unrelated_turns_never_reach_product_replay(self):
         def save(number, session, answer, **kw):
@@ -91,12 +113,24 @@ class NativeTraceTests(unittest.TestCase):
             (self.home / f"{number}.jsonl").write_text("\n".join(map(json.dumps, events)))
 
         save(1, "a", "first")
+        rows = (self.home / "1.jsonl").read_text().splitlines()
+        (self.home / "2.jsonl").write_text("\n".join(json.dumps(json.loads(row), sort_keys=True)
+                                                     for row in rows) + "\n")
+        self.assertEqual(replay("agy", "case-14", self.home)["replay"], "withheld")
         for session, response, kwargs in [("a", "first", {}), ("b", "second", {}),
                                           ("a", "second", {"denied_actions": ["shell"]})]:
             save(2, session, response, **kwargs)
             self.assertEqual(replay("agy", "case-14", self.home)["replay"], "withheld")
         (self.home / "2.jsonl").write_text('{"event":')
         self.assertEqual(replay("agy", "case-14", self.home)["replay"], "withheld")
+
+    def test_repeated_claude_result_uuid_with_different_metrics_is_withheld(self):
+        for number in (1, 2):
+            events = [dict(type="system", subtype="init", session_id="a"),
+                      dict(type="result", session_id="a", subtype="success", uuid="one",
+                           terminal_reason="completed", is_error=False, result="ok", duration_ms=number)]
+            (self.home / f"{number}.jsonl").write_text("\n".join(map(json.dumps, events)))
+        self.assertEqual(replay("claude", "case-14", self.home)["replay"], "withheld")
 
     def test_untrusted_codex_hint_only_when_both_signals_are_missing(self):
         cache = self.home / "plugins/cache/davidiw-skills/engineering-harness/test/hooks"

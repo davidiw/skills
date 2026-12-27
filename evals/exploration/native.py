@@ -31,6 +31,16 @@ def regression(case, before, final):
     return "missed" if outcome == "green" else outcome
 
 
+def result_identity(client, path):
+    """Compare successful terminal records independently of JSON serialization."""
+    with path.open("rb") as stream:
+        for line in stream:
+            record = json.loads(line)
+    if client == "claude" and record.get("uuid"):
+        return record["uuid"]
+    return record
+
+
 def replay(client, case, folder):
     if case not in CASES:
         raise ValueError("unknown native comparison case")
@@ -46,6 +56,8 @@ def replay(client, case, folder):
                         trace_sha256=digests)
     if not same_session or digests[0] == digests[1] or any(
             t["terminal"] != "answer_present" for _, t in turns):
+        return dict(observations, replay="withheld")
+    if result_identity(client, traces[0]) == result_identity(client, traces[1]):
         return dict(observations, replay="withheld")
     with TemporaryDirectory() as tmp:
         original = Path(tmp) / "original"

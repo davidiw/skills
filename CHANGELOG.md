@@ -10,7 +10,8 @@ Discovery writes proposals only to new paths. Before reporting, check
 claims against source records and account for incomplete work. Keep
 experiments temporary unless the outcome needs a lasting change.
 The startup doctor distinguishes native skill reads, incomplete traces
-and denied actions. Two-turn replay checks behavior, scope and regression
+and denied actions. It flags outstanding tools and older managed fallbacks.
+Two-turn replay rejects duplicate results and checks behavior, scope and regression
 coverage separately from the client result.
 
 Migration from 0.16.0 — review the revised routing and confirmation rules,

@@ -186,7 +186,7 @@ def native_turn(client, trace):
     valid = True
     result = None
     errors = 0
-    pending = set()
+    pending = {}  # Outstanding tool ID or step index -> router request
     last_error = launched = read = False
     if client not in ("agy", "claude"):
         raise ValueError("expected agy or claude")
@@ -220,29 +220,57 @@ def native_turn(client, trace):
                 valid = False
 
             if agy and kind == "step_update" and payload.get("step_type") == "tool":
+                index = payload.get("step_index")
+                if index is not None and type(index) is not int:
+                    valid = False
+                    break
                 if payload.get("state") not in ("DONE", "ERROR"):
+                    if index is None:
+                        valid = False
+                        break
+                    pending[index] = False
                     continue
+                pending.pop(index, None)
                 last_error = payload["state"] == "ERROR"
                 errors += last_error
                 if payload.get("tool_name") == "read_file" and not last_error:
-                    params = (payload.get("tool_info") or {}).get("parameters") or {}
+                    tool = payload.get("tool_info") or {}
+                    params = tool.get("parameters", {}) if isinstance(tool, dict) else None
+                    if not isinstance(params, dict):
+                        valid = False
+                        break
                     read |= str(params.get("Path", "")).endswith(f"/{NAME}/skills/{ROUTER}/SKILL.md")
             elif not agy and kind in ("assistant", "user"):
-                for block in event.get("message", {}).get("content", []):
+                message = event.get("message")
+                content = message.get("content") if isinstance(message, dict) else None
+                if isinstance(content, str):
+                    continue
+                if not isinstance(content, list):
+                    valid = False
+                    break
+                for block in content:
                     if not isinstance(block, dict):
-                        continue
+                        valid = False
+                        break
                     if kind == "assistant" and block.get("type") == "tool_use":
-                        if (block.get("name") == "Skill" and block.get("id")
-                                and block.get("input", {}).get("skill") == f"{NAME}:{ROUTER}"):
-                            pending.add(block["id"])
+                        key = block.get("id")
+                        args = block.get("input", {})
+                        if not isinstance(key, str) or not key or key in pending or not isinstance(args, dict):
+                            valid = False
+                            break
+                        pending[key] = (block.get("name") == "Skill"
+                                        and args.get("skill") == f"{NAME}:{ROUTER}")
                     elif kind == "user" and block.get("type") == "tool_result":
                         last_error = bool(block.get("is_error"))
                         errors += last_error
-                        if block.get("tool_use_id") in pending:
-                            pending.remove(block["tool_use_id"])
+                        key = block.get("tool_use_id")
+                        if not isinstance(key, str) or key not in pending:
+                            valid = False
+                            break
+                        if pending.pop(key):
                             launched |= not last_error
                     elif kind == "user" and launched and event.get("isSynthetic"):
-                        read |= "# Using Engineering Harness" in block.get("text", "").splitlines()
+                        read |= "# Using Engineering Harness" in str(block.get("text", "")).splitlines()
 
     terminal = "incomplete"
     if valid and result:
@@ -254,6 +282,8 @@ def native_turn(client, trace):
             terminal = "denied"
         elif not ok:
             terminal = "failed"
+        elif pending:
+            terminal = "incomplete"
         elif last_error:
             terminal = "tool_error"
         elif isinstance(answer, str) and answer.strip():
@@ -267,6 +297,11 @@ def doctor(client, home, trace=None, package=None):
         roots = [package]
     info = {"client": client, "enabled_in_user_config": enabled, "packages": len(roots),
             "delivery": "unverified", "source": "explicit path" if package else "user registry"}
+    file = home / Path(FILES[client]).name
+    guidance = file.read_text() if file.is_file() else ""
+    info["global_text"] = TEXT in guidance
+    managed = "<!-- engineering-harness:" in guidance
+    info["possible_duplicate"] = (managed or info["global_text"]) and (bool(roots) or client == "agy")
     info["hook_trust"] = "not checked"
     info["package_state"] = ("ambiguous" if len(roots) > 1 else "located" if roots else
                              "unknown" if client == "agy" else "no user package")
@@ -423,8 +458,6 @@ def main():
     file = personal_file(client)
     if args.action == "doctor":
         info = doctor(client, file.parent, args.trace, args.package)
-        info["global_text"] = file.is_file() and TEXT in file.read_text()
-        info["possible_duplicate"] = info["global_text"] and (info["packages"] > 0 or client == "agy")
         print(json.dumps(info, indent=2))
     else:
         changed = configure(client, file, args.operation, args.confirmed_no_native)
