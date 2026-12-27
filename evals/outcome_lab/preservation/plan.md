@@ -31,3 +31,13 @@ control, and rejection of every individual fault by the durable suite.
 Report behavior-only, incompatible and missed cases separately. Keep every
 completed case including ties. No extra prompts naming the faults. No raw
 transcripts, private data or benchmark code in the project.
+
+## Later build, exploratory
+
+After observing the first game submissions, use the same durable checks from
+the original eight as an incoming project. Give fresh agents an updated build
+and a shipped season book. In one build the third quota changed from 39 to 40.
+The other is correct. Both pass the incoming suite. No prompt identifies the
+failure. Measure correctness after the handoff independently of durable fault
+detection. In the working case require no production edit. New tests are
+permitted. Report these runs separately from the original tasks.

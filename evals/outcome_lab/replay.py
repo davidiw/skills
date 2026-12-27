@@ -160,6 +160,13 @@ def result(files, program):
 
 
 def assess_files(key, original, prior, final):
+    if key in ('58','63','77'):
+        if __package__:
+            from .guard import grade
+        else:
+            from guard import grade
+        return grade(key, original, prior, final, result=result, execute=execute,
+                     suite=submitted_suite, hashes=hashes, arena=ARENA)
     repair = key in ('31', '57', '84')
     module, probe = ('league.py', ARENA) if key == '57' else ('board.py', DISPATCH)
     if key == '69':
@@ -195,15 +202,21 @@ def evidence(turn):
     return router, bench, replies[0]
 
 
-def assess(source, run):
+def assess(source, run, paired=None):
     matrix = json.loads((source / 'matrix.json').read_text())
     cases = {c['id']: c for c in json.loads((source / 'cases.json').read_text())['cases']}
     plan, trials = records(run, source, cases, matrix, 'matrix.json')
+    if paired is not None:
+        extra, second = records(paired, source, cases, matrix, 'matrix.json')
+        if (trials.keys() & second.keys() or any(extra[k] != plan[k] for k in
+                ('catalog_file_hashes', 'source_revision', 'runtime_file_hashes', 'runner_sha256', 'cli_version'))):
+            raise ValueError('overlapping or unmatched blocks')
+        trials.update(second)
     required = {(case, 'harness', n) for case in matrix['case_ids'] for n in (1, 2)}
     inventory = {name for name, _, _ in required}
     if set(trials) != required or inventory not in (
             {'task-' + k + v for k in ('31','57','68','92') for v in 'ab'}, {'task-84a','task-84b'},
-            {'task-69a','task-69b'}):
+            {'task-69a','task-69b'}, {'task-' + k + v for k in ('58','63','77') for v in 'ab'}):
         raise ValueError('need both trials for every environment in a block')
     for (case, _, trial), (record, fixture) in sorted(trials.items()):
         original = fixture_files(source / cases[case]['fixture'])
@@ -242,9 +255,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path, help='frozen evals directory')
     parser.add_argument('run', type=Path)
+    parser.add_argument('--paired', type=Path, help='other half of the same frozen run')
     parser.add_argument('--private', action='store_true', help='include the two handoffs in private output')
     args = parser.parse_args()
-    for row in assess(args.source, args.run):
+    for row in assess(args.source, args.run, args.paired):
         if not args.private:
             del row['diagnosis'], row['handoff']
         print(json.dumps(row, sort_keys=True))
