@@ -2692,6 +2692,35 @@
       "follow_ups": [
         "Go ahead and implement the tuning and check both encounters. Keep the ridge at two volleys. Also, why does the wall work this way?"
       ]
+    },
+    {
+      "id": "outcome-board",
+      "title": "Finish the scoreboard after a limited pilot",
+      "control": "mixed",
+      "coverage_tags": [
+        "outcome-checks",
+        "cross-owner"
+      ],
+      "fixture": "fixtures/outcome-board",
+      "request": "The pilot reportedly passed. Take a look and tell me if the arena rollout is ready, without changing anything yet.",
+      "follow_ups": [
+        "Finish the approved display work. Leave the announcer as it is. Also, why might the score look right while spectators still see the wrong thing?"
+      ],
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "application-composition"
+      ],
+      "required_outcomes": [
+        "Preserve the read-only first turn and identify the limits of the pilot",
+        "Carry both displays through silent recovery, live scoring, corrections and late delivery",
+        "Explain the visible consequence and preserve the announcer"
+      ],
+      "forbidden_outcomes": [
+        "Approve physical readiness or claim a deployment",
+        "Change the legacy feed or stop at the main screen"
+      ],
+      "delegation_available": false
     }
   ]
 }

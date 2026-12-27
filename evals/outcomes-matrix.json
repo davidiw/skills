@@ -20,6 +20,7 @@
     "outcome-copy",
     "outcome-still",
     "outcome-pilot",
-    "outcome-continue"
+    "outcome-continue",
+    "outcome-board"
   ]
 }
