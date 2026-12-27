@@ -13,17 +13,16 @@ The repository includes a Codex marketplace at
 `.agents/plugins/marketplace.json`. Adding this repository as a marketplace
 exposes the `plugins/engineering-harness/` runtime plugin for installation.
 
-Stable **0.15.0** adds runnable design comparisons, optimization against a
-measured target, reusable product verification drivers and bounded model
-checking for durable workflows.
+Stable **0.16.0** adds a trusted session-start hook, confirmation in
+the agent's own words and an optional second look at finished work.
 See the [changes and migration](CHANGELOG.md).
 
 ## Install
 
-Install the immutable **0.15.0** stable release:
+Install the immutable **0.16.0** stable release:
 
 ```bash
-codex plugin marketplace add davidiw/skills --ref v0.15.0
+codex plugin marketplace add davidiw/skills --ref v0.16.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
@@ -92,7 +91,7 @@ exposes descriptions for a run. This affects every listed skill. Check the
 rendered catalog before attributing behavior to a description change.
 For a repository that should routinely use the harness, review the
 [short project instruction](plugins/engineering-harness/templates/agent-routing.md).
-On the development candidate these commands add it once and verify the text.
+These commands add it once and verify the text.
 
 ```sh
 python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSITORY --install-routing
@@ -100,7 +99,7 @@ python3 plugins/engineering-harness/scripts/profile_repository.py TARGET_REPOSIT
 ```
 
 Review the AGENTS.md diff. Keep equivalent custom rules in their owning file.
-The 0.16.0 candidate [startup integration and doctor](docs/startup.md) can provide
+The [startup integration and doctor](docs/startup.md) can provide
 routing and confirmation across projects. Check for duplicates before opting
 in. The [comparison](evals/results/first-turn/README.md) covers the limits.
 Start a fresh session in the target directory and check actual tool actions.
@@ -116,7 +115,7 @@ independent of agent startup.
 
 ### Take a second look
 
-In the 0.16.0 candidate, at the end of a task, ask **“What could we do better?”** or
+At the end of a task, ask **“What could we do better?”** or
 **“Run a finish review.”** In a new chat, name the change and what it
 was meant to achieve. For explicit invocation use
 `$using-engineering-harness Run a finish review on this change.`

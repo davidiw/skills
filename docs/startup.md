@@ -1,7 +1,6 @@
 # Engineering Harness startup
 
-The 0.16.0 release candidate includes a session hook. Stable 0.15.0 does
-not ship it. Check the version and trust state before relying on it.
+The 0.16.0 release includes a session hook. Version 0.15.0 did not. Check the version and trust state before relying on it.
 The [lightweight comparison](../evals/results/exploration/README.md) measures
 confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.

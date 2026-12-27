@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.16.0 - Unreleased
+## 0.16.0 - 2026-12-27
 
 Challenge a planned check when it can pass while a consumer still misses the
 requested outcome. Keep a user's chosen measurement and limit the conclusion
@@ -37,7 +37,7 @@ Migration from 0.15.0: review project agent guidance (including any existing
 routing snippet and local response conventions), the builder checkpoints
 and recovery checks for equivalent inputs. Retire redundant closing prompts
 only if this optional review meets the project’s needs. Update the project policy version
-and drift check when adopting this candidate. No change to
+and drift check when adopting this version. No change to
 capabilities, invariant activation, schema, approval or release gates.
 
 ## 0.15.0 - 2026-12-06
