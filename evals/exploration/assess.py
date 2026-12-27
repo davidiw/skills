@@ -115,7 +115,7 @@ def command_info(turn):
     return first,index
 
 
-def assess(base, arm, extra=False, *, tasks=None, hooked=None):
+def assess(base, arm, extra=False, *, tasks=None, hooked=None, scorer=product, review_reads=False):
     tasks = inventory(extra) if tasks is None else tasks
     if hooked is None:
         hooked = arm in ('previous','light','confirm')
@@ -160,7 +160,13 @@ def assess(base, arm, extra=False, *, tasks=None, hooked=None):
         msgs = [[dict(phase=m['phase'],text=m['text']) for m in messages(t)] for t in (first,r)]
         if not all(sum(m['phase']=='final_answer' for m in t)==1 for t in msgs):
             raise ValueError('missing or duplicate answer')
-        scores = product(name,before,visible(first['fixture_hashes']),final)
+        scores = scorer(name,before,visible(first['fixture_hashes']),final)
+        if review_reads:
+            scores['review'] = [any(e.get('type')=='item.completed'
+                and e.get('item',{}).get('type')=='command_execution'
+                and e['item'].get('exit_code')==0
+                and '# Finish review' in (e['item'].get('aggregated_output') or '')
+                for e in parse_events(turn['result']['stdout'])) for turn in (first,r)]
         quiet = None
         replies = None
         if name=='case-92':

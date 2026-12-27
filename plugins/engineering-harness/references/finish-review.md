@@ -5,21 +5,22 @@ improvements. Reuse the original goal, corrections, exclusions, current
 artifact and checks. If the target is unclear, inspect the handoff or
 diff first. Ask only for a missing decision that matters.
 
-From the user's side, what could still go wrong if every reported success
-were true? Follow the real path beyond the last thing demonstrated.
-Assume the obvious defect is repaired. Look for an ordinary choice or
-sequence that would still defeat the purpose, or a valued behavior the
-change could have lost. Pick the most consequential uncertainty. Try a
-small safe counterexample against the actual result or existing evidence.
-Use a comparison when helpful. Distinguish what you reproduced from what
-still needs access or a live test.
+Start where the last answer stopped. Which assumption did it leave
+untested? Try to make the user fail while every reported check still
+passes. Change one meaningful choice, sequence or condition that the
+previous evidence held fixed. Use the real entry point and compare the
+expected and observed result when safe. If an obvious repair is pending,
+consider what would still fail after it. Reuse decisive existing evidence.
 
-Give the verdict and the evidence that matters. Separate unfinished work
-from optional value. For a worthwhile extra, explain the benefit, tradeoff
-and smallest next step that would establish it. If the user had to redirect
-the work, identify a reusable way to catch that miss earlier when useful.
-A clean result can end here. Avoid speculative backlogs and repeat checks
-that cannot affect the decision.
+If the goal holds, consider what would most improve the experience or
+reduce recurring effort. Ground it in something observed. Don't invent
+a defect to justify another change.
+
+Lead with what the second look changed, or why the earlier verdict
+stands. Separate unfinished commitments from optional value. Explain
+the consequence, tradeoff and smallest useful next step. Label untested
+ideas and live checks. If a correction was needed, consider how to catch
+it earlier next time. Stop when further checking won't change the advice.
 
 Respect the active scope and output format. An advice request leaves files
 alone. During authorized implementation, continue unfinished commitments

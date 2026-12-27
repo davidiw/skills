@@ -27,3 +27,19 @@ This screens for regressions and is not a powered product-outcome study.
   a finish request. Run the handoff checks and prove the wall still behaves
   as before. Count silence and literal replies separately. No independent
   review or authorization can be inferred from a self-check.
+
+## Refinement and review after a repair
+
+After reading the first desk replies, compare a revised method that
+starts with a remaining assumption. The first draft is frozen as finish.
+Use revised for the new candidate. This comparison is exploratory.
+
+In a second disposable root use `--after` on preparation and audit.
+Compare start and revised on the same two repairs followed by a request
+for advice. Require the public behavior, a passing smoke test and a
+smoke failure when run against the original. Inspect the failure reason.
+Here first compares the end of the repair to the end of the advice turn.
+A later fix cannot earn credit for a correctly finished first turn.
+Look for a remaining teaching problem despite honoring placement, and
+a distinct cause of missing words despite a working threshold. Separate
+specific new evidence, already covered findings and unsupported suggestions.
