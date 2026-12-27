@@ -546,3 +546,34 @@ read command. A command can bundle other work. `builder_turn` is the
 first observed return of the builder heading. The turn counters reject
 mismatched totals and conflicting response IDs. Read the
 [comparison](results/first-turn/README.md) for the full conditions and limits.
+
+## Assessing a user intervention
+
+Start from a correction that changed the next engineering action. Retain
+the earlier request, constraints, candidate revision and last handback
+privately. Identify the first decision that made another user message
+necessary. Distinguish omitted work, a known concern deferred despite an
+available test, and information or authority the user supplied only later.
+
+Freeze the decision criterion before collecting answers. Hold back the
+correction, the proposed repair and any later tests. A replay of the
+original project needs the files that existed then, the same available
+tools and authority, and a fresh context. A decision brief alone can
+test judgment but cannot establish that the agent would have found the
+problem in source, run the test or executed the repair.
+
+1. Run the earlier checks on the pre-intervention revision. Then apply
+   the distinguishing check to that revision and the correction. Include
+   a legitimate behavior that must remain intact. Record errors separately
+   from product failures. Label any tests selected after seeing the fix.
+2. Score the action before revealing the correction. A warning earns
+   detection credit only if it identifies the relevant risk. If the
+   original agent had already noticed it, repeating the warning cannot
+   count as preventing the intervention. Check which concrete next step
+   the agent performed or committed to before handoff.
+3. Keep the project evidence, decision scores and actual user corrections
+   separate. Compare paired wins, losses and ties by incident. Repeat runs
+   do not add new incidents. Record whether a check needed new access,
+   unavailable evidence or a preference that was not previously specified.
+4. Inspect [Desktop activation](../docs/startup.md#verify-desktop-separately)
+   independently. Never score a successful read as a prevented correction.

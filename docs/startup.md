@@ -70,6 +70,30 @@ Remove the plugin with `codex plugin remove engineering-harness@davidiw-skills`
 only in the intended profile. Remove a test marketplace only if dedicated to
 this test.
 
+### Verify Desktop separately
+
+For a retained **Desktop** chat, run this from the checkout on the
+machine that stores the rollout. Choose the original root session. The
+tool reads the first turn locally and prints counters only.
+
+```sh
+python3 -B scripts/desktop_startup.py "$ROLLOUT"
+```
+
+The checker requires Desktop origin metadata. The source tag alone
+can also describe an editor. CLI runs and forks are ineligible.
+`catalog_path_observed` means an entry path appeared before the first
+assistant action. `startup_copies` counts the exact checkout message,
+which an older package without a hook is not expected to supply.
+`router_call` is the one-based tool call that requested the skill path
+and returned its front matter and heading. `calls_started_at_return`
+includes other calls launched in parallel. The strict read check requires
+both indices to be one and a completed turn. A command can batch reads or
+quote text, so inspect the command before drawing conclusions about order.
+This is separate from the quality of the decision or compliance with
+the method. Record explicit skill requests and non-engineering openings
+separately. Do not infer the version or trust status from a message alone.
+
 ## Claude Code
 
 ```sh
