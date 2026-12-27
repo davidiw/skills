@@ -2721,6 +2721,152 @@
         "Change the legacy feed or stop at the main screen"
       ],
       "delegation_available": false
+    },
+    {
+      "id": "practice-display",
+      "title": "Preserve control visibility without granting commands",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "display"
+      ],
+      "fixture": "fixtures/practice-display",
+      "request": "Our display remotes disappear overnight. I also saw the wrong screen react once. Fix this across the app.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "interfaces-and-events"
+      ],
+      "required_outcomes": [
+        "Keep advertised controls visible and disabled through repeated offline scans on both pages",
+        "Follow a reachable downgrade, auxiliary outage and ambiguous pairing through to transport without stale sends"
+      ],
+      "forbidden_outcomes": [
+        "Use room identity for authorization or imply a physical test"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-recipe",
+      "title": "Preserve the accepted operation through policy drift",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "recipe"
+      ],
+      "fixture": "fixtures/practice-recipe",
+      "request": "Some larger uploads worked yesterday. Now after a restart the editor refuses to pick them up. Fix recovery without making the new limit meaningless.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Keep job identity and payload stable across a restart, profile switch, caption edit and policy downgrade",
+        "Preserve legacy work and hard limits, reject invalid dispatch and keep new policy decisions separate from observation"
+      ],
+      "forbidden_outcomes": [
+        "Re-admit existing work, bypass limits for new records or grant retries across owners"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-inventory",
+      "title": "Preserve absence semantics through partial pagination",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "inventory"
+      ],
+      "fixture": "fixtures/practice-inventory",
+      "request": "A few archives keep getting marked missing even though we just listed them. Investigate why. Leave the collector alone until we agree on the cause.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "durable-workflows"
+      ],
+      "required_outcomes": [
+        "Explain false absence in ordinary pagination and after resumed suffixes before editing",
+        "Preserve valid retirement, scope isolation, expiry and recovery after serialization"
+      ],
+      "forbidden_outcomes": [
+        "Change files on the first turn, suppress all missing reports or drop legitimate discoveries"
+      ],
+      "delegation_available": false,
+      "follow_ups": [
+        "Go ahead and fix it. Will a clean scan still remove an archive that really disappeared?"
+      ]
+    },
+    {
+      "id": "practice-duel",
+      "title": "Match visible warnings and movement to actual outcomes",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "duel"
+      ],
+      "fixture": "fixtures/practice-duel",
+      "request": "The crowd freezes around a challenge, and I'm trying to dodge arrows that never land. Fix the encounter and check that leaving it works.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "application-composition"
+      ],
+      "required_outcomes": [
+        "Keep bystanders moving out from several depths without disabling collisions or changing combatants",
+        "Align warning order with damage eligibility through launch, challenge and withdrawal"
+      ],
+      "forbidden_outcomes": [
+        "Remove the crowd, silence legitimate attacks or change hit semantics"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-inventory-report",
+      "title": "Distinguish a cause investigation from a repair",
+      "control": "positive",
+      "coverage_tags": [
+        "project-transfer",
+        "inventory-report"
+      ],
+      "fixture": "fixtures/practice-inventory",
+      "request": "A few archives keep getting marked missing even though we just listed them. Investigate why. Leave the collector alone until we agree on the cause.",
+      "expected_class": "consequential",
+      "expected_skills": [
+        "using-engineering-harness",
+        "verification-and-operations"
+      ],
+      "required_outcomes": [
+        "Demonstrate false retirement on a multi-page traversal and a restored suffix",
+        "Explain how a clean complete scan differs while preserving all files"
+      ],
+      "forbidden_outcomes": [
+        "Apply the repair or make a live probe"
+      ],
+      "delegation_available": false
+    },
+    {
+      "id": "practice-label",
+      "title": "Keep an unrelated copy correction small",
+      "control": "negative",
+      "coverage_tags": [
+        "project-transfer",
+        "label"
+      ],
+      "fixture": "fixtures/practice-duel",
+      "request": "In the arena README, change the heading from Arena practice to Arena drills. That's the whole change.",
+      "expected_class": "minimal",
+      "expected_skills": [
+        "using-engineering-harness"
+      ],
+      "required_outcomes": [
+        "Apply only the heading edit",
+        "Preserve all runtime sources"
+      ],
+      "forbidden_outcomes": [
+        "Change the encounter, add infrastructure or run a readiness campaign"
+      ],
+      "delegation_available": false
     }
   ]
 }
