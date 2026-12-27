@@ -15,7 +15,10 @@ a per-turn handler or require a reply to a recap. It separates the intended resu
 authorization and honors narrow formats and silence. Users need no special
 phrasing. The existing router still chooses methods, including the minimal
 change path. Neither delivery nor a successful read certifies execution.
-Keep repository requirements in project files. Projects may still choose
+In the 0.17.0 candidate, a late router read can confirm a new task at
+the next permitted update if confirmation was missed. It cannot supply a
+first sentence retroactively. Assigned independent reviewers follow their
+packet directly. Keep repository requirements in project files. Projects may still choose
 the short routing convention separately.
 
 The session hook prints one JSON object containing static text. It ignores

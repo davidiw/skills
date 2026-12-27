@@ -77,7 +77,11 @@ The public skill decides when an investigation ends, when focused checks
 suffice and when the builder checkpoints apply. Keep consequential triggers
 at that decision point, including when a follow-up authorizes a repair.
 [Engineering paths](plugins/engineering-harness/references/engineering-paths.md)
-holds less frequent method and handoff choices. A status request can
+holds less frequent methods. The builder links to [owner selection](plugins/engineering-harness/references/owner-selection.md)
+and loads [worker assignments](plugins/engineering-harness/references/delegation.md)
+only when delegating. [Focused proof](plugins/engineering-harness/skills/verification-and-operations/references/focused-proof.md)
+owns iteration and regression timing. The [handoff](plugins/engineering-harness/references/assurance-handoff.md)
+owns independent review coordination. A status request can
 inspect a consumer without a formal review. A formal review still selects
 the requested lens and any independent handoff.
 

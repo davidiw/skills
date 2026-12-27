@@ -17,6 +17,9 @@ Stable **0.16.0** adds a trusted session-start hook, confirmation in
 the agent's own words and an optional second look at finished work.
 See the [changes and migration](CHANGELOG.md).
 
+The unreleased 0.17.0 checkout simplifies routing and protects existing
+profiles. Stable installation instructions below still target 0.16.0.
+
 ## Install
 
 Install the immutable **0.16.0** stable release:

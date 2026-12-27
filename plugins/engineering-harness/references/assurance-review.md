@@ -28,18 +28,9 @@ unreachable/out-of-scope claims need evidence or an explicit limit.
 
 ## Independence
 
-A reviewer assigned the gate through a separate handoff without builder history
-performs it directly and records that assignment. Builders use the
-[fresh-context handoff](assurance-handoff.md) after implementation checks.
-Reviewer skills in the builder are **self-review**; unavailable required independent
-review leaves that gate pending. Do not invent independence requirements for
-review-only requests that lack them.
-
-For combined campaigns, provide authorized fresh reviewers scope/non-goals,
-snapshot, contracts, permitted effects and assigned coverage rows. One fresh context
-can cover both lenses on a bounded path. Reconcile complete findings and uncovered
-rows with actual context status; delegation and production-scale coverage are not
-guaranteed.
+Assigned reviewers inspect their coverage directly. Use the [handoff](assurance-handoff.md)
+for independent gates. One context can cover both lenses on a bounded path.
+Reconcile coverage rows and actual context separation before closing a campaign.
 
 ## Findings and receipt
 

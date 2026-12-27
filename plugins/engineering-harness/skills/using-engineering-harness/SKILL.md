@@ -1,38 +1,42 @@
 ---
 name: using-engineering-harness
-description: Assess, implement, debug, design or review software, hardware and product experiences. Revisit finished work for missed outcomes and worthwhile improvements. Skip standalone copy and formatting.
+description: Assess, design, implement, debug or review software, hardware and product experiences. Revisit finished work. Skip standalone copy and formatting.
 ---
 
 # Using Engineering Harness
 
-Check repository instructions and the owning contract. Separate the
-intended result from what is authorized now. Keep pending work through
-interruptions. Choose again when a follow-up authorizes action.
+Reviewers assigned without builder history follow their packet directly.
+If a new task lacks confirmation, give the goal, why if evident and scope
+in your own words at the next permitted update. Respect opt-outs, formats
+and silence across turns. Carry pending work through follow-ups.
+Mention only material changes.
 
-- **Review or release decision.** Route code reviews, audits and launch
-  or release readiness through [engineering paths](../../references/engineering-paths.md)
-  first. For release or required independence, coordinate a fresh review
-  before reading reviewer instructions. If unavailable, label self-review
-  and leave the gate pending. A finish review cannot satisfy it.
-- **“What could we do better?”** For an end-of-task second look, use the
-  [finish review](../../references/finish-review.md). Advice alone authorizes no edits.
-- **Status or investigation only.** Inspect the actual consumer and evidence.
-  For a progress assessment, suppose the obvious fix worked. Try to defeat
-  the original goal through normal use even then. Run a small distinguishing
-  check when feasible. Distinguish observations from assumptions and
-  report gaps without making unrequested changes.
-- **Design or change.** Before designing or editing, follow the [builder checkpoints](../../references/change-classification.md)
-  for changes to permissions or identity, sensitive data handling,
-  shared contention, persistent or external effects or shared evidence policy,
-  and for work spanning contracts, migrations or physical proof. These boundaries apply even to a local
-  bug fix. Find the owner through the repository profile when available.
-- **Settled local change outside those boundaries.** For reversible edits
-  within one contract and settled experience intent, run the focused check.
-  If it can miss an interaction or accessibility defect use [focused proof](../verification-and-operations/references/evidence-contract.md#repeatable-product-check).
-  For unresolved causes use [diagnosis](../verification-and-operations/references/diagnosis.md).
-  For excerpts name the remaining integration check. Reclassify if scope grows.
+Check project guidance and the owning contract. Reassess when authority
+or risk changes. If existing behavior meets the goal, verify it. Keep
+experiments disposable unless the outcome requires a lasting change.
 
-For other changes, open design choices, product experiences,
-project adoption, specialized methods, PR delivery or policy conflicts,
-use [engineering paths](../../references/engineering-paths.md) before the
-relevant decision. Respect scope, independent review and release boundaries throughout.
+- **Status, advice or investigation only.** Check the actual consumer and
+  effect. Separate facts from assumptions. Leave production unchanged.
+  For a requested second look use [finish review](../../references/finish-review.md).
+- **Review.** For launch, release or required independence, arrange
+  [fresh review](../../references/assurance-handoff.md) before reading reviewer
+  methods. Self-review leaves that gate pending. For ordinary code review use
+  [change review](../verification-and-operations/references/change-review.md).
+- **Design or change.** Use [builder checkpoints](../../references/change-classification.md)
+  before design or edits changing trust, authority, identity, sensitive data use,
+  contention, persistence, external effects, work outliving its caller,
+  public/provider or wire contracts, or shared evidence policy. Also use them
+  for migrations, cross-contract work and physical proof.
+- **Reversible local fix within one settled contract outside those boundaries.**
+  Test the fix and preserved behavior at the normal entry point.
+  For unclear causes use [diagnosis](../verification-and-operations/references/diagnosis.md).
+  For interaction or accessibility gaps use [product proof](../verification-and-operations/references/product-check.md).
+  For excerpts name the missing integration check.
+
+For specialist reviews, open product or design choices, adoption, PR delivery,
+policy conflicts and other paths, use [engineering paths](../../references/engineering-paths.md).
+
+Could the goal still fail after the obvious fix? Test a plausible miss
+that could change the answer. Stop once settled. Check key claims against
+the source, including exceptions. Finish all unblocked work within scope
+and state what remains unverified.
