@@ -313,6 +313,8 @@ def validate_evals(errors: list[str]) -> None:
     validate_field_work_matrix(field_work_matrix, case_by_id, errors)
     outcomes = json.loads((ROOT / "evals/outcomes-matrix.json").read_text(encoding="utf-8"))
     validate_outcomes_matrix(outcomes, case_by_id, errors)
+    practice = json.loads((ROOT / "evals/practice-matrix.json").read_text(encoding="utf-8"))
+    validate_practice_matrix(practice, case_by_id, errors)
 
 
 def validate_field_work_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
@@ -338,6 +340,26 @@ def validate_outcomes_matrix(matrix: object, cases: dict, errors: list[str]) -> 
         require(isinstance(follow, list) and len(follow) == count and all(
             isinstance(prompt, str) and prompt.strip() and not any(name in prompt for name in SKILL_NAMES)
             for prompt in follow), prefix + f"invalid continuation: {key}", errors)
+        require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
+
+
+def validate_practice_matrix(matrix: object, cases: dict, errors: list[str]) -> None:
+    prefix = "practice matrix: "
+    validate_natural_cohort(matrix, cases, errors, "practice", prefix)
+    required = {"display", "recipe", "inventory", "duel", "renderer", "inventory-report", "label"}
+    require({"practice-" + key for key in required} <= cases.keys(),
+            prefix + "missing repair or scope control", errors)
+    pilot = cases.get("practice-inventory-report", {})
+    repair = cases.get("practice-inventory", {})
+    for field in ("request", "fixture"):
+        require(pilot.get(field) == repair.get(field), prefix + "unmatched investigation", errors)
+    for key, case in cases.items():
+        if not key.startswith("practice-"):
+            continue
+        follow = case.get("follow_ups", [])
+        require(isinstance(follow, list) and len(follow) == int(key == "practice-inventory")
+                and all(isinstance(p, str) and p.strip() and not any(s in p for s in SKILL_NAMES)
+                        for p in follow), prefix + f"invalid continuation: {key}", errors)
         require(not case.get("context"), prefix + f"uncoached request required: {key}", errors)
 
 

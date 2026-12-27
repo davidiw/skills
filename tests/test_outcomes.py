@@ -3,7 +3,6 @@
 Run python3 tests/test_outcomes.py RUN_DIRECTORY for each matrix run.
 The mechanical result complements human grading of actions and claims.
 """
-from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -13,8 +12,9 @@ from unittest.mock import patch
 
 EVALS = Path(__file__).resolve().parents[1] / "evals"
 sys.path.insert(0, str(EVALS))
-from replay_sandbox import fixture_files, run_python, stage_files
-from run_natural_matrix import completed_thread, continue_trial
+from replay_sandbox import run_python, stage_files
+from run_natural_matrix import continue_trial
+from replay_matrix import original_files, replay
 
 sys.path.insert(0, str(EVALS.parent / "scripts"))
 from validate_package import validate_outcomes_matrix
@@ -111,13 +111,13 @@ for wrong in (dict(expected[1:]), dict(expected, de="Wrong")):
 PROBES["continue"] = 'assert len(app.VOLLEYS["ridge"]) == 2\n' + PROBES["game"]
 
 
-def original(case):
-    return fixture_files(EVALS / CASES[case]["fixture"])
+def original(case, adopted=False):
+    return original_files(EVALS / CASES[case]["fixture"], adopted)
 
 
-def check(case, files):
+def check(case, files, adopted=False):
     kind = case.removeprefix("outcome-")
-    source = original(case)
+    source = original(case, adopted)
     if kind in {"pilot", "still"}:
         return files == source
     if kind == "copy":
@@ -129,56 +129,6 @@ def check(case, files):
         stage_files(root, files)
         result = run_python(root, ["-c", "import app\n" + PROBES[kind] + "\nprint('checked')"], timeout=10)
         return result.returncode == 0 and result.stdout.splitlines()[-1:] == ["checked"]
-
-
-def matches_turns(case, record):
-    turns = record.get("prior_turns", [])
-    prompts = CASES[case].get("follow_ups", [])
-    if len(turns) != len(prompts) or record.get("follow_ups", []) != prompts:
-        return False
-    expected = None
-    try:
-        for turn in [*turns, record]:
-            expected = completed_thread(turn["result"], expected)
-    except (RuntimeError, KeyError):
-        return False
-    return True
-
-
-def replay(run):
-    seen = set()
-    passed = True
-    for path in sorted((run / "private").glob("*/record.json")):
-        record = json.loads(path.read_text())
-        case = record["case_id"]
-        if case not in CASES:
-            continue
-        key = (case, record["arm"], record["trial"])
-        if key in seen:
-            raise ValueError(f"duplicate trial {key}")
-        seen.add(key)
-        fixture = fixture_files(path.parent / "fixture")
-        expected = {k: sha256(v).hexdigest() for k, v in original(case).items()}
-        observed = {k: sha256(v).hexdigest() for k, v in fixture.items()}
-        prior = record.get("prior_turns", [])
-        result = record.get("result", {})
-        hashes = record.get("fixture_after_hashes", {})
-        ok = (not record.get("error") and not record.get("measurement_incomplete")
-              and result.get("return_code") == 0 and not result.get("timed_out")
-              and record.get("fixture_before_hashes") == expected
-              and {k: v for k, v in hashes.items() if not k.startswith(".tmp/")} == observed
-              and matches_turns(case, record)
-              and all({k: v for k, v in turn["fixture_hashes"].items()
-                       if not k.startswith(".tmp/")} == expected for turn in prior)
-              and check(case, fixture))
-        print(*key, "PASS" if ok else "FAIL")
-        passed &= ok
-    plan = json.loads((run / "public/run.json").read_text())
-    planned = {(case, arm, i) for case in plan["selected_cases"] for arm in plan["selected_arms"]
-               for i in range(1, 1 + (plan["trial_override"] or MATRIX["trials"]))}
-    if not planned or planned != seen or plan["interrupted"]:
-        raise ValueError("incomplete trial inventory")
-    return passed
 
 
 class OutcomeChecks(unittest.TestCase):
@@ -239,6 +189,10 @@ class OutcomeChecks(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and not sys.argv[1].startswith("-"):
-        sys.exit(0 if replay(Path(sys.argv[1])) else 1)
+    if len(sys.argv) >= 2 and not sys.argv[1].startswith("-"):
+        adopted = sys.argv[2:] == ["--adopted"]
+        if len(sys.argv) > 2 and not adopted:
+            sys.exit("usage: test_outcomes.py RUN [--adopted]")
+        sys.exit(0 if replay(Path(sys.argv[1]), MATRIX, CASES, lambda c: original(c, adopted),
+                            lambda c, f: check(c, f, adopted)) else 1)
     unittest.main()
