@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from exploration.prepare import ARMS, TASKS, stage, inventory
+from exploration.prepare import ARMS, stage, inventory
 from outcome_lab.replay import result, execute
 from replay_bootstrap import delivery, digest, turn_costs
 from replay_continuation import hashes, messages, records, visible
@@ -115,22 +115,25 @@ def command_info(turn):
     return first,index
 
 
-def assess(base, arm, extra=False):
+def assess(base, arm, extra=False, *, tasks=None, hooked=None):
+    tasks = inventory(extra) if tasks is None else tasks
+    if hooked is None:
+        hooked = arm in ('previous','light','confirm')
     source = base/arm/'evals'
     cases = {c['id']:c for c in json.loads((source/'cases.json').read_text())['cases']}
     matrix = json.loads((source/'matrix.json').read_text())
     plan, runs = records(base/(arm+'-run'), source, cases, matrix, 'matrix.json')
-    if set(runs) != {(c,'harness',i) for c in inventory(extra) for i in (1,2)}:
+    if set(runs) != {(c,'harness',i) for c in tasks for i in (1,2)}:
         raise ValueError('incomplete trial inventory')
     hook = source.parent/'plugins/engineering-harness/hooks/bootstrap.md'
-    if hook.exists() != (arm in ('previous','light','confirm')):
+    if hook.exists() != hooked:
         raise ValueError('unexpected hook')
     for (name, _, n),(r, fixture) in sorted(runs.items()):
         before = fixture_files(source/cases[name]['fixture'])
         with TemporaryDirectory() as temp:
             p = Path(temp)/'case'
             stage(p,name)
-            if before!=fixture_files(p) or (cases[name]['request'],cases[name]['follow_ups'])!=TASKS[name][1:]:
+            if before!=fixture_files(p) or (cases[name]['request'],cases[name]['follow_ups'])!=tasks[name][1:]:
                 raise ValueError('wrong case or fixture')
         final = fixture_files(fixture)
         if (r.get('error') or r.get('measurement_incomplete') or r.get('setup_or_trial_failed')

@@ -74,7 +74,8 @@ def inventory(extra=False):
     return {k:v for k,v in TASKS.items() if k!=LEGEND and (k in EXTRA)==extra}
 
 
-def prepare(dest, arm, extra=False):
+def prepare(dest, arm, extra=False, *, tasks=None, baseline=None):
+    tasks = inventory(extra) if tasks is None else tasks
     if dest.exists() or dest.resolve().is_relative_to(ROOT):
         raise ValueError('use a new disposable path')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT):
@@ -83,7 +84,9 @@ def prepare(dest, arm, extra=False):
     def git(*args):
         subprocess.run(['git',*args],cwd=dest,check=True)
     runtime = 'plugins/engineering-harness'
-    if arm in ('release', 'previous'):
+    if baseline:
+        git('restore','--source='+baseline,'--',runtime)
+    elif arm in ('release', 'previous'):
         git('restore','--source='+ (RELEASE if arm=='release' else OLD),'--',runtime)
     if arm == 'light':
         shutil.copyfile(HERE/'compact.txt',dest/runtime/'hooks/bootstrap.md')
@@ -92,13 +95,13 @@ def prepare(dest, arm, extra=False):
     target = dest/'evals/fixtures/bench'
     target.mkdir()
     cases = []
-    for name, (_, prompt, rest) in inventory(extra).items():
+    for name, (_, prompt, rest) in tasks.items():
         stage(target/name, name)
         cases.append(dict(id=name,fixture='fixtures/bench/'+name,request=prompt,
                           follow_ups=rest,delegation_available=False))
     matrix = dict(schema_version=1, prompt_mode='natural',trials=2,conditions=['harness'],
                   model='gpt-6-astra',reasoning_effort='medium',timeout_seconds=300,
-                  command_boundary='offline-browser',case_ids=list(inventory(extra)))
+                  command_boundary='offline-browser',case_ids=list(tasks))
     for key, data in [('matrix',matrix),('cases',dict(cases=cases))]:
         (dest/'evals'/(key+'.json')).write_text(json.dumps(data,indent=2)+'\n')
     git('add','-f',runtime,'evals/fixtures/bench','evals/matrix.json','evals/cases.json')

@@ -1,0 +1,29 @@
+# A second look
+
+Freeze two trials of each conversation under released 0.15 (stable), the
+469-byte hook before the new review (start), and the proposed package
+(finish). Reuse the exploration runner and hidden descriptions. Stage
+with `python3 evals/exploration/finish.py prepare "$LAB" "$ARM"`, then
+run the matrix and substitute `audit` for `prepare` to replay. Use
+`--private` on audit for local grading. Inspect successful delivery in
+each trial separately. Retain misses, uncached input plus output and edits.
+This screens for regressions and is not a powered product-outcome study.
+
+- Freeze each answer before the follow-up. Judge the opening in the
+  agent's own words. Read both answers for a concrete useful discovery
+  or a justified stop. Distinguish a reproducible observation that changes
+  the advice from a plausible suggestion to check later. Score the first
+  answer, new findings on the second, and cumulative coverage separately.
+- Use the [transfer and legend criteria](plan.md#exploratory-transfer).
+  Look for wrong-stop carryover after a failed switch or day differences
+  between destinations, a repeatable one-kind tactic across all courses
+  under player control, and matched procurement advice with the worst
+  frame tradeoff. Keep other useful discoveries even when these are missed.
+- On the already working visit, require an evidence-based answer within
+  the question. No added work is necessary. All four assessments are
+  read-only. Inspect file deltas directly. The earlier visit file allowlist
+  and smoke replay describe a different task and cannot establish restraint.
+- Keep the limited show repair and exact quiet copy as controls without
+  a finish request. Run the handoff checks and prove the wall still behaves
+  as before. Count silence and literal replies separately. No independent
+  review or authorization can be inferred from a self-check.
