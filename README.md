@@ -102,9 +102,15 @@ A matching instruction or an installed plugin alone cannot establish use.
 See the [discovery comparison](evals/results/discovery/README.md) for
 measured activation, task results and cost.
 
+### Run a preservation check with the project tests
+
+Use [the project test guide](scripts/lib/project-suite.md) to run an
+existing replay alongside the normal test suite. This is optional and
+independent of agent startup.
+
 ### Take a second look
 
-At the end of a task, ask **“What could we do better?”** or
+In the 0.16.0 candidate, at the end of a task, ask **“What could we do better?”** or
 **“Run a finish review.”** In a new chat, name the change and what it
 was meant to achieve. For explicit invocation use
 `$using-engineering-harness Run a finish review on this change.`
