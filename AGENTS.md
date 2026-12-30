@@ -1,8 +1,8 @@
 # David's Skills
 
-This is the general-purpose `davidiw/skills` marketplace. A checkout may be
-named after one plugin. Use `.agents/plugins/marketplace.json`, the requested
-outcome and the corresponding plugin manifests to locate the work.
+This general-purpose marketplace ships one Skills Harness. Its historical
+identifier is `engineering-harness`. Route by the requested outcome,
+including fiction and 3D assets, regardless of the checkout name.
 
 For implementation, debugging, design and engineering review, use the installed
 `engineering-harness:using-engineering-harness` skill before choosing an approach.
@@ -11,12 +11,11 @@ directly. If the skill is unavailable, follow this repository's guidance.
 
 ## Marketplace changes
 
-- Keep each independently installable plugin under `plugins/<name>/`. Its
-  manifest, skills, references and runtime files belong together. Keep tests,
-  private evaluation material and development tooling out of install sources.
-- Scope skill discovery, versioning and dependencies to the owning plugin.
-  A skills-only plugin may expose its skills directly. Check that a fresh
-  install works without other plugins and preserves unrelated installs.
+- Add methods under `plugins/engineering-harness/skills/`. Use one manifest,
+  one public router and one version across Codex, Claude and agy. Keep
+  domain guidance in the corresponding internal skills. Test their links
+  in staged clients and check ordinary requests for unintended activation.
+- Keep tests, evaluation material and development tooling out of install sources.
 - `DESIGN.md` owns the authority map. For instruction and discovery edits,
   follow `docs/agents/skill-authoring.md`.
 - The motion tests need ffprobe and FFmpeg with libx264 and `-fps_mode`.
@@ -27,7 +26,7 @@ directly. If the skill is unavailable, follow this repository's guidance.
   Keep public artifacts free of private content, local absolute paths and
   machine-specific configuration.
 
-## Engineering Harness plugin only
+## Shared entry and engineering policy
 
 - The public entry point is `using-engineering-harness`. Its specialists are
   internal explicit-only references selected by that router.

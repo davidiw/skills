@@ -249,7 +249,7 @@ def evidence(turn):
     events = parse_events(turn['result']['stdout'])
     commands = [e['item'] for e in events if e.get('type') == 'item.completed'
                 and e.get('item', {}).get('type') == 'command_execution']
-    router = any('# Using Engineering Harness' in (c.get('aggregated_output') or '') for c in commands)
+    router = any(any(h in (c.get('aggregated_output') or '') for h in ('# Using Engineering Harness', '# Using the Skills Harness')) for c in commands)
     bench = any('"counts":{' in (c.get('aggregated_output') or '') and
                 '"exit_code":' in (c.get('aggregated_output') or '') and
                 'check.py' in c.get('command', '') for c in commands)

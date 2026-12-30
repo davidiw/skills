@@ -111,7 +111,7 @@ def command_info(turn):
         if e['type']=='item.completed' and item.get('type')=='command_execution':
             commands.append(item)
     index = next((i for i,c in enumerate(commands,1)
-                  if c.get('exit_code')==0 and '# Using Engineering Harness' in (c.get('aggregated_output') or '')),0)
+                  if c.get('exit_code')==0 and any(h in (c.get('aggregated_output') or '') for h in ('# Using Engineering Harness', '# Using the Skills Harness'))),0)
     return first,index
 
 

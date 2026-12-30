@@ -72,14 +72,32 @@ class StartupTests(unittest.TestCase):
             (root / file).write_text("drift")
             self.assertFalse(doctor(client, self.tmp, package=root)["matches_checkout"])
 
+    def test_native_route_break_is_detected(self):
+        source = ROOT / "skills" / ROUTER / "SKILL.md"
+        text = source.read_text()
+        broken = text.replace("../write-stories/SKILL.md", "../removed/SKILL.md")
+        read = Path.read_text
+        with patch.object(Path, "read_text", lambda path, *a, **kw:
+                          broken if path == source else read(path, *a, **kw)):
+            with self.assertRaisesRegex(ValueError, "missing router dependency"):
+                stage("claude", self.tmp / "broken")
+
     def test_short_routes_resolve_in_each_client(self):
         for client in ("codex", "agy", "claude"):
             with self.subTest(client=client):
                 root = ROOT if client == "codex" else stage(client, self.tmp / client)
                 resources = root if client == "codex" else root / "resources"
                 router = root / "skills" / ROUTER / "SKILL.md"
+                art = resources / "skills/create-3d-assets"
+                story = resources / "skills/write-stories"
+                self.assertEqual((art / "scripts/compare_motion.py").read_bytes(),
+                                 (ROOT / "skills/create-3d-assets/scripts/compare_motion.py").read_bytes())
                 verification = resources / "skills/verification-and-operations/references"
                 for source, targets in (
+                    (router, [art / "SKILL.md", story / "SKILL.md"]),
+                    (art / "SKILL.md", [art / "references/motion.md", art / "references/foundations.md"]),
+                    (story / "SKILL.md", [story / "references/interactive-stories.md",
+                                         story / "references/returning-readers.md"]),
                     (router, [verification / "change-review.md", verification / "product-check.md"]),
                     (resources / "references/change-classification.md",
                      [resources / "references/owner-selection.md",

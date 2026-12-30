@@ -2,28 +2,28 @@
 
 ## Objective
 
-David’s Skills distributes independent plugins for different kinds of work.
-The catalog selects install sources. Each plugin owns its own interface,
-version, discovery rules and files. A checkout name has no bearing on scope.
+David’s Skills distributes one Skills Harness. The historical plugin ID
+`engineering-harness` and entry skill `using-engineering-harness` preserve
+client registrations and repository references. Route by outcome. Select
+creative methods directly, combine them for mixed tasks and apply engineering
+policy to the engineering work involved. One shared workflow carries intent,
+scope and verification across all parts of the requested result.
 
-Engineering Harness helps coding agents make consequential software and
-hardware changes safely while leaving simple work simple. Within that plugin,
-the internal reasoning order is:
+For engineering, the internal reasoning order is:
 
 ```text
 authority -> lifetime -> contracts -> composition -> data evolution
           -> enforcement -> exact evidence -> authorized operation
 ```
 
-The harness public workflow is only `bootstrap`, `adopt`, `change`, or `harden`.
+The engineering workflows are `bootstrap`, `adopt`, `change`, or `harden`.
 Specialist selection and `minimal`, `bounded`, `consequential`, or
 `stabilization` classification are internal routing details.
 
 ## Authority map
 
-Each plugin manifest owns its identity and version. The skill entry points
-under each plugin own their task guidance. The harness policies, evaluation
-corpus and migration rules below apply to Engineering Harness alone.
+The plugin manifest owns the shared version. Each internal method owns its
+domain guidance. Engineering invariants apply within their activation scope.
 
 | Concern | Normative source | Consumers or derived artifacts |
 | --- | --- | --- |
@@ -59,13 +59,9 @@ facts for their eval case. Neither can override the authorities above.
 
 ## Install boundary
 
-Each marketplace entry installs its own directory under `plugins/`.
-The two creative plugins own their respective skills and have no harness
-dependency or startup hooks. Their versions are independent of harness policy.
-
-The Engineering Harness entry installs `plugins/engineering-harness/`. That directory owns
+The single marketplace entry installs `plugins/engineering-harness/`. That directory owns
 runtime skills, references, templates, the manifest, license, and the profile
-scanner/validator consumed by adoption. Runtime file links stay within each plugin.
+scanner/validator consumed by adoption. Runtime file links stay within that plugin.
 Repository rules, architecture/provenance, generators, package validators, tests,
 evaluation fixtures, expected outcomes, and evidence stay outside the install
 source. Legacy root `.codex-plugin/`, `skills/`, `references/`, and `templates/`
@@ -95,11 +91,14 @@ the requested lens and any independent handoff.
 
 ## Skill boundaries
 
-The router plus fourteen specialists remain separate because they answer different
-questions:
+The public router loads internal methods as needed. Creative methods have
+no engineering invariant ownership. A mixed request can use both creative
+methods and a relevant engineering path.
 
 | Skill | Question it owns |
 | --- | --- |
+| `write-stories` | Whose voice, knowledge and choices carry the scene? |
+| `create-3d-assets` | Does the asset read and perform in its destination? |
 | `architecture-foundations` | Who owns the fact and what is the system shape? |
 | `durable-workflows` | What must remain true when work outlives its caller? |
 | `interfaces-and-events` | What can an independently evolving consumer rely on? |

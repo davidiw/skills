@@ -1,6 +1,6 @@
 interface:
-  display_name: "Use Engineering Harness"
-  short_description: "Engineering, product experience, and assurance"
-  default_prompt: "Use $using-engineering-harness to carry out the requested engineering or product experience work with the relevant owners and checks."
+  display_name: "Skills Harness"
+  short_description: "Engineering, 3D assets and storytelling"
+  default_prompt: "Use $using-engineering-harness to choose the methods for this task and verify the result."
 policy:
   allow_implicit_invocation: true

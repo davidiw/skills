@@ -1,15 +1,36 @@
 ---
 name: using-engineering-harness
-description: Assess, design, implement, debug or review software, hardware and product experiences. Revisit finished work. Skip standalone copy and formatting.
+description: Write or revise fiction, dialogue and game narratives. Create or evaluate 3D assets, rigs and motion. Assess, design, implement, debug or review software, hardware and product experiences. Combine these for mixed tasks. Skip routine copy and formatting.
 ---
 
-# Using Engineering Harness
+# Using the Skills Harness
 
 Reviewers assigned without builder history follow their packet directly.
 If a new task lacks confirmation, give the goal, why if evident and scope
 in your own words at the next permitted update. Respect opt-outs, formats
 and silence across turns. Carry pending work through follow-ups.
 Mention only material changes.
+
+## Choose by the requested outcome
+
+Read the linked skill before working in its domain. Resolve links relative
+to this file. Load only the relevant methods, reusing them on follow-ups.
+
+- For fiction, scene critique, dialogue, live play or game narrative, read
+  [Write Stories](../write-stories/SKILL.md). Engineering user stories and
+  factual anecdotes stay outside this route.
+- For 3D modeling, materials, rigging, motion or in-scene comparison, read
+  [Create 3D Assets](../create-3d-assets/SKILL.md). Fabrication CAD and
+  standalone illustrations stay outside this route.
+- When the task spans domains, combine the relevant skills. Check the join
+  in the medium the audience gets. For example, can a player see the hand
+  release the key before the next line assumes they have it? If the brief
+  also calls for implementation, apply the engineering path to that part.
+
+For creative work alone, skip the engineering section. Respect the requested
+form. Keep process notes out of the piece. Use the shared finish below.
+
+## Engineering and product work
 
 Check project guidance and the owning contract. Reassess when authority
 or risk changes. If existing behavior meets the goal, verify it. Keep
@@ -35,6 +56,12 @@ experiments disposable unless the outcome requires a lasting change.
 
 For specialist reviews, open product or design choices, adoption, PR delivery,
 policy conflicts and other paths, use [engineering paths](../../references/engineering-paths.md).
+
+## Shared finish
+
+Check what the user will actually receive. For an independent review when
+requested, give fresh reviewers the same material and criteria without a
+preferred answer. Resolve concrete findings and recheck the affected work.
 
 Could the goal still fail after the obvious fix? Test a plausible miss
 that could change the answer. Stop once settled. Check key claims against

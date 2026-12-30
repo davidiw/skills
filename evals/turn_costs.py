@@ -36,7 +36,7 @@ def turn_costs(path, expected):
                 elif kind in {"function_call_output", "custom_tool_call_output"}:
                     call = commands.pop(item.get("call_id"), "")
                     output = str(item.get("output", ""))
-                    if ROUTER in output:
+                    if ROUTER in output or "# Using the Skills Harness" in output:
                         pending.add("router")
                         row["router_outputs"] += 1
                     if REVIEW in call:

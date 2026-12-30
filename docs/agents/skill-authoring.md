@@ -1,14 +1,15 @@
 # Authoring skills
 
-Start from the target plugin in the marketplace. Keep its instructions and
-references self-contained. Use natural prompts to test when the skill should
+Add each new discipline as a method inside the shared harness. Link it from
+the router, make its invocation policy explicit-only and add a natural
+case to `evals/cases.json`. Keep its references self-contained. Use natural prompts to test when the skill should
 help and a neighboring request where it should stay out of the way. Compare
 observable results with and without the skill. Verify the installed copy.
 
-## Engineering Harness instructions
+## Shared routing and engineering policy
 
-The router and specialist requirements below apply inside
-`plugins/engineering-harness/` only. DESIGN.md owns the package authority map.
+DESIGN.md owns the package authority map. Engineering invariants and
+review gates apply to engineering work within a mixed request.
 
 - Start with the demonstrated missed decision and its existing owner. Keep one
   canonical rule; reuse an exact contract reference instead of loading another

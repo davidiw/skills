@@ -15,6 +15,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1] / "plugins/engineering-harness"
 NAME = "engineering-harness"
 ROUTER = "using-engineering-harness"
+ROUTER_HEADINGS = ("# Using the Skills Harness", "# Using Engineering Harness")
 CATALOG = "davidiw-skills"
 MANIFEST = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
 TEXT = (ROOT / "hooks/bootstrap.md").read_text().strip()
@@ -49,14 +50,15 @@ def stage(client, dest):
             '<path d="M17 14v36m30-36v36M17 32h30" stroke="#70efbf" stroke-width="8"/>'
             '</svg>\n')
         (plugin / "README.md").write_text(
-            "# Engineering Harness\n\nUse this plugin for implementation, debugging, "
-            "design and engineering review. It requires Python 3 on PATH. The session "
+            "# Skills Harness\n\nUse this plugin for fiction, dialogue, 3D assets, "
+            "product design and engineering. It requires Python 3 on PATH. The session "
             "hook introduces the workflow before your first message. You can ask to skip "
             "recaps. The public skill selects detailed methods on demand. No project "
-            "instructions are required.\n")
+            "instructions are required.\n\nAfter registering the marketplace, run\n\n"
+            "`claude plugin install engineering-harness@davidiw-skills`\n")
         shutil.copytree(ROOT / "hooks", plugin / "hooks", ignore=shutil.ignore_patterns("__pycache__"))
     else:
-        manifest(plugin, {**meta, "displayName": "Engineering Harness"})
+        manifest(plugin, {**meta, "displayName": MANIFEST["interface"]["displayName"]})
         (plugin / "rules").mkdir()
         (plugin / "rules/AGENTS.md").write_text(TEXT + "\n")
     shutil.copyfile(ROOT / "LICENSE", plugin / "LICENSE")
@@ -175,7 +177,7 @@ def router_observations(path):
             elif (active and event.get("type") == "response_item"
                   and kind in {"function_call_output", "custom_tool_call_output"}):
                 output = str(item.get("output", ""))
-                if "name: " + ROUTER in output and "# Using Engineering Harness" in output:
+                if "name: " + ROUTER in output and any(h in output for h in ROUTER_HEADINGS):
                     turns[-1] += 1
     return turns
 
@@ -270,7 +272,8 @@ def native_turn(client, trace):
                         if pending.pop(key):
                             launched |= not last_error
                     elif kind == "user" and launched and event.get("isSynthetic"):
-                        read |= "# Using Engineering Harness" in str(block.get("text", "")).splitlines()
+                        lines = str(block.get("text", "")).splitlines()
+                        read |= any(h in lines for h in ROUTER_HEADINGS)
 
     terminal = "incomplete"
     if valid and result:

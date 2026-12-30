@@ -10,7 +10,7 @@ from fractions import Fraction
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "plugins/create-3d-assets/skills/create-3d-assets/scripts"
+SCRIPTS = Path(__file__).resolve().parents[1] / "plugins/engineering-harness/skills/create-3d-assets/scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from compare_motion import Clip, cadence, geometry, match, publish

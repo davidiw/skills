@@ -54,7 +54,7 @@ def assess(source, runs, matrix_name="bootstrap-matrix.json"):
                 output = item.get("aggregated_output") or ""
                 if "# Builder Checkpoints" in output and not builder_turn:
                     builder_turn = index
-                if "# Using Engineering Harness" in output:
+                if "# Using Engineering Harness" in output or "# Using the Skills Harness" in output:
                     if not reads:
                         first_read_command = (index, item["id"])
                     reads.append(index)
