@@ -6,7 +6,8 @@ description: Write or revise fiction, dialogue and game narratives. Create or ev
 # Using the Skills Harness
 
 Reviewers assigned without builder history follow their packet directly.
-Start direct creative pieces and short creative verdicts with the work itself.
+For creative-only requests, including combined pieces, plans and critiques,
+start with the work itself. Omit the recap.
 For other tasks missing confirmation, give the goal, why if evident and scope
 in your own words at the next permitted update. Respect opt-outs, formats
 and silence across turns. Carry pending work through follow-ups.
@@ -60,7 +61,9 @@ policy conflicts and other paths, use [engineering paths](../../references/engin
 
 ## Shared finish
 
-Check what the user will actually receive. For an independent review when
+Check what the user will actually receive. For a strict word limit, leave
+a margin for headings and cues. Count the entire answer, trim and recheck.
+For an independent review when
 requested, give fresh reviewers the same material and criteria without a
 preferred answer. Resolve concrete findings and recheck the affected work.
 

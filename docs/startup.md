@@ -7,7 +7,7 @@ which activation and cost claims the trials support.
 
 ## Check routing after an upgrade
 
-Direct creative pieces and brief creative verdicts start without a recap.
+Creative-only requests, including combined scenes, start without a recap.
 Use one public entry, `engineering-harness:using-engineering-harness`.
 The stable identifier still applies to creative work. Try fresh sessions
 without naming any skills. Ask for a fictional scene, a 3D grip diagnosis,

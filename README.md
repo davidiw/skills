@@ -41,9 +41,12 @@ Retire duplicate personal links. In a new session, try an ordinary story
 request and a model review. Check which internal files were actually read.
 See [changes and migration](CHANGELOG.md) for existing project profiles.
 
-For rollback to the earlier engineering-only tag, re-register with
-`codex plugin marketplace add davidiw/skills --ref v0.17.0` and reinstall
-the plugin. Use the recorded commit to restore any separate creative plugins.
+After removal, repeat the requests in fresh sessions and check that all
+methods come from the unified plugin. To roll back, first run
+`codex plugin marketplace remove davidiw-skills`. Register the recorded
+commit again, reinstall the previous plugins and check their settings.
+For the earlier engineering-only tag the registration command is
+`codex plugin marketplace add davidiw/skills --ref v0.17.0`.
 
 For installations and upgrades, open `/hooks` in Codex CLI.
 Review the [startup command and files](docs/startup.md#codex) before
