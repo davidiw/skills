@@ -5,11 +5,17 @@ description: Create, improve or evaluate 3D models for games, animation and inte
 
 # Create 3D Assets
 
-Judge the asset where people will use it. In a bounded review, lead with the
-decision and the smallest test that could reverse it. Stay within the requested
-length. Use the checks below selectively. A study can
-end with a comparison, a model needs usable geometry, and an integration
-needs the exported asset working in its destination.
+Judge the asset where people will use it. A study can end with a comparison,
+a model needs usable geometry, and an integration needs the exported asset
+working in its destination.
+
+## If asked for a short decision
+
+Give a compact verdict in three sentences unless the user specifies a format.
+Lead with the call and its strongest reason. Name the smallest controlled
+change that could reverse it. Close with a measurable go or stop rule and
+what to keep if the change fails. Leave checklists and process notes out.
+Verify hard limits on the finished response, using a counter when available.
 
 ## Pick the right target
 
@@ -35,6 +41,8 @@ Treat suspected causes as hypotheses until a comparison distinguishes them.
   Use smaller surface detail to explain construction and wear. Test a material
   on the curved surface under the target light before texturing the set.
   Match the destination's units, axes, material channels and export format.
+  For a drop-in replacement, preserve the names, hierarchy and pivots the
+  consumer relies on. Exercise the full travel of moving parts.
 - If the shape looks weak, compare silhouette and untextured views. If only
   the finish suffers, compare flat color, a neutral light and the scene light.
   Locate the first loss between the source, cleanup, bake, export and runtime.
