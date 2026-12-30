@@ -1089,7 +1089,8 @@ def validate_marketplace(marketplace: dict, errors: list[str]) -> None:
         }
         if root != PLUGIN_ROOT:
             validate_runtime_boundary(root, errors)
-            require(not (root / "hooks").exists(), f"{name}: unexpected startup hooks", errors)
+            require("hooks" not in manifest and not (root / "hooks").exists(),
+                    f"{name}: unexpected startup hooks", errors)
             require(any((root / "skills").glob("*/SKILL.md")), f"{name}: missing skill", errors)
 
     entries = marketplace.get("plugins")

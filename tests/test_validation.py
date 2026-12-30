@@ -551,6 +551,13 @@ class MarketplaceMetadataTest(unittest.TestCase):
                 errors = []
                 validate_marketplace(catalog, errors)
                 self.assertEqual(errors, [])
+                manifest_path = plugin / ".codex-plugin/plugin.json"
+                manifest = json.loads(manifest_path.read_text())
+                manifest_path.write_text(json.dumps(dict(manifest, hooks="./startup.json")))
+                validate_marketplace(catalog, errors)
+                self.assertEqual(errors, ["new-field: unexpected startup hooks"])
+                manifest_path.write_text(json.dumps(manifest))
+                errors.clear()
                 profile["project"]["kind"] = "codex-plugin"
                 path.write_text(json.dumps(profile))
                 validate_marketplace(catalog, errors)
