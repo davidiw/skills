@@ -93,7 +93,14 @@ def probe(path):
 
 
 def match(clips):
-    anchor = min(clips, key=lambda c: Fraction(c.stream["time_base"]))
+    # A coarse clock can still describe every frame exactly. Prefer that
+    # evidence over a finer clock with a rounded rate estimate.
+    def clock_priority(clip):
+        tick = Fraction(clip.stream["time_base"])
+        rate = cadence(clip.stream, clip.frames)
+        return (1 / (tick * rate)).denominator != 1, tick, rate
+
+    anchor = min(clips, key=clock_priority)
     rate = cadence(anchor.stream, anchor.frames)
     for clip in clips:
         if clip.size != anchor.size:

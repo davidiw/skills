@@ -29,7 +29,7 @@ requires Engineering Harness. The older harness tag below predates both.
 
 The optional [motion comparison tool](plugins/create-3d-assets/skills/create-3d-assets/references/motion.md)
 and its tests require Python 3, ffprobe and FFmpeg with libx264 and
-`-fps_mode` support. Run `python3 tests/test_compare_motion.py` from the checkout.
+`-fps_mode` support. Run `python3 -B tests/test_compare_motion.py` from the checkout.
 
 ## Engineering Harness
 

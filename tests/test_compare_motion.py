@@ -1,4 +1,4 @@
-"""Run with python3 tests/test_compare_motion.py. Requires FFmpeg, ffprobe and libx264."""
+"""Run with python3 -B tests/test_compare_motion.py. Requires FFmpeg, ffprobe and libx264."""
 
 import errno
 import json
@@ -78,6 +78,41 @@ class ComparisonTest(unittest.TestCase):
 
     def test_matroska_rate_estimate(self):
         self.check_remux("60000/1001", True)
+
+    def test_two_fractional_matroska_inputs(self):
+        source = self.source("source.mp4", "60000/1001")
+        clips = [self.cwd / name for name in ("one.mkv", "two.mkv")]
+        for clip in clips:
+            ffmpeg("-i", source, "-c", "copy", clip)
+        self.compare(*clips)
+        info = json.loads(subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_entries", "stream=avg_frame_rate,nb_frames",
+            "-of", "json", self.output,
+        ]))
+        stream, = info["streams"]
+        # Both remuxes may report 19001/317 instead of the original
+        # 60000/1001. Without the source, preserve their reported cadence.
+        reported = Fraction(subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", clips[0],
+        ], text=True).strip())
+        self.assertEqual(Fraction(stream["avg_frame_rate"]), reported)
+        self.assertLess(abs(90 / reported - 90 * Fraction(1001, 60000)), Fraction(1, 1000))
+        self.assertEqual(int(stream["nb_frames"]), 90)
+
+    def test_exact_clock_beats_finer_rounded_clock(self):
+        def clip(clock, rate, timestamps):
+            stream = dict(time_base=clock, r_frame_rate=rate, color_range="tv",
+                          color_space="bt709", color_transfer="bt709", color_primaries="bt709")
+            return Clip(stream, [dict(best_effort_timestamp=t) for t in timestamps], (96, 64))
+
+        exact = clip("1/60", "60/1", range(6))
+        rounded = clip("1/1000", "59999/1000", [0, 17, 33, 50, 67, 83])
+        for order in ([exact, rounded], [rounded, exact]):
+            self.assertEqual(match(order), (60, 6))
+        distinct = clip("1/59999", "59999/1000", range(0, 6000, 1000))
+        with self.assertRaisesRegex(ValueError, "frame rate"):
+            match([exact, distinct])
 
     def test_ambiguous_clock(self):
         meta = dict(time_base="1/1000", r_frame_rate="60/1", avg_frame_rate="60000/1001")

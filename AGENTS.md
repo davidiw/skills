@@ -19,7 +19,8 @@ directly. If the skill is unavailable, follow this repository's guidance.
   install works without other plugins and preserves unrelated installs.
 - `DESIGN.md` owns the authority map. For instruction and discovery edits,
   follow `docs/agents/skill-authoring.md`.
-- Run `python3 -m unittest discover -s tests`, `python3 scripts/validate_package.py`
+- The motion tests need ffprobe and FFmpeg with libx264 and `-fps_mode`.
+  Run `python3 -B -m unittest discover -s tests`, `python3 -B scripts/validate_package.py`
   and the official plugin and skill validators before integration.
 - Implementation, integration, tagging, marketplace installation and public
   release are separate actions. Perform only the scopes the user named.

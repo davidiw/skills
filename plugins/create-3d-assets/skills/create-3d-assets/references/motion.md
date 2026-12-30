@@ -44,7 +44,10 @@ python3 "/path/to/create-3d-assets/scripts/compare_motion.py" -o comparison.mp4 
 
 Trim to a shared time window without changing speed. Use short clips with
 matching dimensions, orientation, frame count and
-constant rate. Container rounding is allowed. If cadence differs or frames
+constant rate. Container rounding is allowed. Include an original with an
+exact frame clock when available. If every container reports a rounded
+estimate, the helper cannot recover the original rate from that alone.
+If cadence differs or frames
 are missing, recapture on a common clock or compare the originals separately.
 Interpolating a missing contact can hide the very fault under investigation.
 Evenly spaced timestamps can hide duplicated frames. Check the original
