@@ -1,8 +1,14 @@
-# Authoring Harness instructions
+# Authoring skills
 
-Use when editing discovery, skills, agent-facing policy or their references. This
-is repository development guidance, not installed runtime policy. DESIGN.md owns
-the package authority map; repository/platform validators own accepted formats.
+Start from the target plugin in the marketplace. Keep its instructions and
+references self-contained. Use natural prompts to test when the skill should
+help and a neighboring request where it should stay out of the way. Compare
+observable results with and without the skill. Verify the installed copy.
+
+## Engineering Harness instructions
+
+The router and specialist requirements below apply inside
+`plugins/engineering-harness/` only. DESIGN.md owns the package authority map.
 
 - Start with the demonstrated missed decision and its existing owner. Keep one
   canonical rule; reuse an exact contract reference instead of loading another

@@ -3,12 +3,13 @@
   "harness_policy_version": "0.17.0",
   "status": "accepted",
   "project": {
-    "name": "engineering-harness",
-    "kind": "codex-plugin",
+    "name": "davidiw/skills",
+    "kind": "codex-plugin-marketplace",
     "sensitive_data": false
   },
   "sources": {
     "agent_rules": "AGENTS.md",
+    "marketplace": ".agents/plugins/marketplace.json",
     "architecture": "DESIGN.md",
     "invariants": "plugins/engineering-harness/references/invariants.json",
     "capability_activation": "plugins/engineering-harness/references/capability-activation.json",

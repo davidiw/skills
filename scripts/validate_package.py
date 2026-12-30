@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Engineering Harness authorities, structure, and public artifacts."""
+"""Validate marketplace packages, Engineering Harness policy and public artifacts."""
 
 from __future__ import annotations
 
@@ -1057,27 +1057,50 @@ def validate_manifest_sources_and_version(errors: list[str]) -> None:
     for authority in ("DESIGN.md", "references/invariants.json", "references/capability-activation.json", "references/versioning.md"):
         require(authority in agent_rules, f"AGENTS.md is missing authority pointer: {authority}", errors)
 
-    marketplace = json.loads(MARKETPLACE_PATH.read_text(encoding="utf-8"))
-    expected_marketplace = {
-        "name": "davidiw-skills",
-        "interface": {"displayName": "David's Skills"},
-        "plugins": [
-            {
-                "name": manifest.get("name"),
-                "source": {"source": "local", "path": "./plugins/engineering-harness"},
-                "policy": {
-                    "installation": "AVAILABLE",
-                    "authentication": "ON_INSTALL",
-                },
-                "category": "Developer Tools",
-            }
-        ],
-    }
-    require(
-        marketplace == expected_marketplace,
-        "marketplace metadata differs from the runtime engineering-harness plugin",
-        errors,
-    )
+    validate_marketplace(json.loads(MARKETPLACE_PATH.read_text(encoding="utf-8")), errors)
+
+
+def validate_marketplace(marketplace: dict, errors: list[str]) -> None:
+    profile = json.loads((ROOT / "engineering-harness.json").read_text(encoding="utf-8"))
+    project = profile["project"]
+    require((project["name"], project["kind"]) == ("davidiw/skills", "codex-plugin-marketplace")
+            and profile["sources"].get("marketplace") == str(MARKETPLACE_PATH.relative_to(ROOT)),
+            "repository profile must identify the skills marketplace", errors)
+    expected = {}
+    for root in sorted((ROOT / "plugins").iterdir()):
+        name = root.name
+        if root.is_symlink() or not root.is_dir():
+            errors.append(f"{name}: expected a local plugin directory")
+            continue
+        path = root / ".codex-plugin/plugin.json"
+        if not path.is_file():
+            errors.append(f"{name}: missing plugin manifest")
+            continue
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        category = manifest.get("interface", {}).get("category")
+        require(isinstance(category, str) and bool(category.strip()), f"{name}: missing category", errors)
+        require(manifest.get("name") == name, f"{name}: mismatched plugin name", errors)
+        require(manifest.get("skills") == "./skills/", f"{name}: invalid skills root", errors)
+        expected[name] = {
+            "name": name,
+            "source": {"source": "local", "path": f"./plugins/{name}"},
+            "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+            "category": category,
+        }
+        if root != PLUGIN_ROOT:
+            validate_runtime_boundary(root, errors)
+            require("hooks" not in manifest and not (root / "hooks").exists(),
+                    f"{name}: unexpected startup hooks", errors)
+            require(any((root / "skills").glob("*/SKILL.md")), f"{name}: missing skill", errors)
+
+    entries = marketplace.get("plugins")
+    require(marketplace.get("name") == "davidiw-skills"
+            and marketplace.get("interface") == {"displayName": "David's Skills"}
+            and set(marketplace) == {"name", "interface", "plugins"}
+            and isinstance(entries, list) and len(entries) == len(expected)
+            and all(entry in entries for entry in expected.values()),
+            "marketplace differs from plugin inventory or installation policy", errors)
+
 
 
 def validate_repository_layout(repository_root: Path, errors: list[str]) -> None:
@@ -1086,7 +1109,7 @@ def validate_repository_layout(repository_root: Path, errors: list[str]) -> None
         path = repository_root / name
         require(
             not (path.exists() or path.is_symlink()),
-            f"repository layout: legacy policy root {name} is forbidden; use plugins/engineering-harness/{name}",
+            f"repository layout: legacy policy root {name} is forbidden; use the owning plugin under plugins/",
             errors,
         )
 
@@ -1194,7 +1217,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print("engineering-harness package is valid")
+    print("Marketplace and Engineering Harness checks passed")
     return 0
 
 

@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from profile_repository import agent_routing, check_drift, propose_profile, scan_repository  # noqa: E402
 from render_invariants import OUTPUT, render  # noqa: E402
-from validate_package import validate_eval_receipt, validate_evals, validate_field_work_matrix  # noqa: E402
+from validate_package import (  # noqa: E402
+    validate_eval_receipt, validate_evals, validate_field_work_matrix, validate_marketplace,
+)
 from validate_profile import validate_profile  # noqa: E402
 
 
@@ -498,28 +500,68 @@ class MarketplaceMetadataTest(unittest.TestCase):
             "https://github.com/davidiw/skills/project-profile.schema.json",
         )
 
-    def test_marketplace_exposes_only_runtime_plugin(self) -> None:
-        manifest = json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())
-        marketplace = json.loads(
-            (ROOT / ".agents" / "plugins" / "marketplace.json").read_text()
-        )
+    def test_marketplace_matches_independent_plugins(self) -> None:
+        marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        entries = marketplace["plugins"]
+        self.assertTrue({"engineering-harness", "create-3d-assets", "write-stories"}
+                        <= {p["name"] for p in entries})
+        errors = []
+        validate_marketplace(marketplace, errors)
+        self.assertEqual(errors, [])
+        for change in ("missing", "duplicate", "redirect", "forced"):
+            with self.subTest(change=change):
+                altered = copy.deepcopy(marketplace)
+                plugins = altered["plugins"]
+                if change == "missing":
+                    plugins.pop()
+                elif change == "duplicate":
+                    plugins.append(plugins[0])
+                elif change == "redirect":
+                    plugins[1]["source"]["path"] = plugins[0]["source"]["path"]
+                else:
+                    plugins[2]["policy"]["installation"] = "INSTALLED_BY_DEFAULT"
+                errors = []
+                validate_marketplace(altered, errors)
+                self.assertIn("marketplace differs from plugin inventory or installation policy", errors)
 
-        self.assertEqual(marketplace["name"], "davidiw-skills")
-        self.assertEqual(marketplace["interface"], {"displayName": "David's Skills"})
-        self.assertEqual(
-            marketplace["plugins"],
-            [
-                {
-                    "name": manifest["name"],
-                    "source": {"source": "local", "path": "./plugins/engineering-harness"},
-                    "policy": {
-                        "installation": "AVAILABLE",
-                        "authentication": "ON_INSTALL",
-                    },
-                    "category": "Developer Tools",
-                }
-            ],
-        )
+    def test_checkout_name_does_not_define_the_catalog(self) -> None:
+        catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            checkout = Path(folder) / "engineering-harness"
+            plugin = checkout / "plugins" / "new-field"
+            (plugin / ".codex-plugin").mkdir(parents=True)
+            (plugin / ".codex-plugin/plugin.json").write_text(json.dumps({
+                "name": "new-field", "skills": "./skills/", "interface": {"category": "Education"}
+            }))
+            for skill in ("read", "practice"):
+                directory = plugin / "skills" / skill
+                directory.mkdir(parents=True)
+                (directory / "SKILL.md").write_text("Practice an exercise.")
+            profile = json.loads((ROOT / "engineering-harness.json").read_text())
+            path = checkout / "engineering-harness.json"
+            path.write_text(json.dumps(profile))
+            catalog["plugins"] = [{
+                "name": "new-field", "category": "Education",
+                "source": {"source": "local", "path": "./plugins/new-field"},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+            }]
+            with patch("validate_package.ROOT", checkout), patch(
+                "validate_package.MARKETPLACE_PATH", checkout / ".agents/plugins/marketplace.json"
+            ):
+                errors = []
+                validate_marketplace(catalog, errors)
+                self.assertEqual(errors, [])
+                manifest_path = plugin / ".codex-plugin/plugin.json"
+                manifest = json.loads(manifest_path.read_text())
+                manifest_path.write_text(json.dumps(dict(manifest, hooks="./startup.json")))
+                validate_marketplace(catalog, errors)
+                self.assertEqual(errors, ["new-field: unexpected startup hooks"])
+                manifest_path.write_text(json.dumps(manifest))
+                errors.clear()
+                profile["project"]["kind"] = "codex-plugin"
+                path.write_text(json.dumps(profile))
+                validate_marketplace(catalog, errors)
+                self.assertIn("repository profile must identify the skills marketplace", errors)
 
 
 class EvaluationCorpusTest(unittest.TestCase):

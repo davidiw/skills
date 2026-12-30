@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create 3D Assets"
+  short_description: "Build and compare models in motion and in context"
+  default_prompt: "Use $create-3d-assets to improve this character and compare it with the original in a working scene."
