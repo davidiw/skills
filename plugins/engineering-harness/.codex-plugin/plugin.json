@@ -1,7 +1,7 @@
 {
   "name": "engineering-harness",
-  "version": "0.17.0",
-  "description": "Proportional software and hardware engineering, repository-owned evidence policy, product experience, and security/privacy assurance for coding agents.",
+  "version": "0.18.0",
+  "description": "One workflow for engineering, product design, 3D assets and storytelling. Use the methods needed for the task and check the finished result.",
   "author": {
     "name": "davidiw",
     "url": "https://github.com/davidiw"
@@ -20,13 +20,17 @@
     "interface-design",
     "brand-and-language",
     "hardware-engineering",
-    "hardware-qualification"
+    "hardware-qualification",
+    "fiction",
+    "game-narrative",
+    "3d-modeling",
+    "animation"
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Engineering Harness",
-    "shortDescription": "Engineering, product experience, and assurance.",
-    "longDescription": "Bootstrap or adopt repositories, route ordinary changes, harden demonstrated friction, and coordinate changed-path or pre-launch security/privacy assurance with explicit reviewer-independence status. Resolve meaningful UX, interface, and brand decisions with repository design authority, bounded scope, and proportional rendered evidence. Design electrical circuits, PCBs and mechanical assemblies, prepare manufacturing handoffs, and plan hardware qualification with explicit prototype and production evidence limits.",
+    "displayName": "Skills Harness",
+    "shortDescription": "Engineering, 3D assets and storytelling in one workflow.",
+    "longDescription": "Write and edit fiction, build and evaluate 3D assets, or combine both with engineering in a working product. Bootstrap or adopt repositories, route ordinary changes, harden demonstrated friction, and coordinate changed-path or pre-launch security/privacy assurance with explicit reviewer-independence status. Resolve meaningful UX, interface, and brand decisions with repository design authority, bounded scope, and proportional rendered evidence. Design electrical circuits, PCBs and mechanical assemblies, prepare manufacturing handoffs, and plan hardware qualification with explicit prototype and production evidence limits.",
     "developerName": "davidiw",
     "category": "Developer Tools",
     "capabilities": [
@@ -38,15 +42,17 @@
       "Product experience",
       "Interface design",
       "Brand and language",
-      "Hardware engineering"
+      "Hardware engineering",
+      "3D assets and motion",
+      "Fiction and dialogue"
     ],
     "defaultPrompt": [
+      "Revise this conversation so the choice feels earned and each route keeps its secrets.",
+      "Compare these character models in motion and recommend which to use in the scene.",
+      "Build a playable encounter where the dialogue and movement tell the same story.",
       "Bootstrap this repository with the smallest useful engineering harness.",
       "Adopt this existing repository and propose an evidence-backed capability profile.",
-      "Make this change or harden this hotspot using the smallest justified scope and focused verification.",
-      "Review this system for security and privacy readiness before launch, reporting coverage and reviewer independence.",
-      "Review this experience and propose the smallest useful correction within its accepted product and brand direction.",
-      "Design or review this PCB prototype and prepare its manufacturing handoff, distinguishing physical test questions from production acceptance."
+      "Make this change or harden this hotspot using the smallest justified scope and focused verification."
     ]
   }
 }

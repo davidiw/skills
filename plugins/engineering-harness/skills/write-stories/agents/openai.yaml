@@ -2,3 +2,5 @@ interface:
   display_name: "Write Stories"
   short_description: "Write and revise fiction, dialogue and game campaigns"
   default_prompt: "Use $write-stories to revise this chapter so the next decision feels earned and the characters keep their voices."
+policy:
+  allow_implicit_invocation: false

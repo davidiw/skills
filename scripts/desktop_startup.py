@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from engineering_harness import TEXT, ROUTER, _count_messages
+from engineering_harness import TEXT, ROUTER, ROUTER_HEADINGS, _count_messages
 
 
 def inspect_startup(path, expected=TEXT):
@@ -52,7 +52,7 @@ def inspect_startup(path, expected=TEXT):
                         output = str(item.get("output", ""))
                         index = calls.pop(item.get("call_id"), None)
                         if (index and first is None and "name: " + ROUTER in output
-                                and "# Using Engineering Harness" in output):
+                                and any(h in output for h in ROUTER_HEADINGS)):
                             first = (index, started)
                 yield line
         counts = _count_messages(first_turn(), expected)

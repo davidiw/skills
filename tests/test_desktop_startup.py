@@ -28,7 +28,7 @@ class DesktopTests(unittest.TestCase):
         if overlap:
             project()
         emit("response_item", type="custom_tool_call_output", call_id="other" if mismatch else "read",
-             output="name: " + ROUTER + "\n# Using Engineering Harness")
+             output="name: " + ROUTER + "\n# Using the Skills Harness")
         emit("event_msg", type="task_aborted" if aborted else "task_complete")
         emit("event_msg", type="task_started")
         emit("response_item", type="message", role="developer", content=[{"text": TEXT}])

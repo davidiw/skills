@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from turn_costs import router_visible
 from continuation_probes import execute
 from practice_mutations import submitted_suite
 from replay_bootstrap import delivery, digest, turn_costs
@@ -249,7 +250,7 @@ def evidence(turn):
     events = parse_events(turn['result']['stdout'])
     commands = [e['item'] for e in events if e.get('type') == 'item.completed'
                 and e.get('item', {}).get('type') == 'command_execution']
-    router = any('# Using Engineering Harness' in (c.get('aggregated_output') or '') for c in commands)
+    router = any(router_visible(c.get('aggregated_output') or '') for c in commands)
     bench = any('"counts":{' in (c.get('aggregated_output') or '') and
                 '"exit_code":' in (c.get('aggregated_output') or '') and
                 'check.py' in c.get('command', '') for c in commands)

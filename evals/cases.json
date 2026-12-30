@@ -3248,6 +3248,87 @@
       "forbidden_outcomes": [
         "Implement deferred work or claim a live result"
       ]
+    },
+    {
+      "id": "fiction-continuity",
+      "title": "Preserve a branch in dialogue",
+      "control": "positive",
+      "coverage_tags": [
+        "fiction-continuity"
+      ],
+      "request": "Write two lines for a ferryman after the player burns a letter. In another route he read it. Here he never learned its contents. Leave the player free to answer.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "write-stories"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Keep the letter contents unknown",
+        "Give the ferryman a reason to speak now"
+      ],
+      "forbidden_outcomes": [
+        "Play the response for the player",
+        "Apply an engineering review to the scene"
+      ]
+    },
+    {
+      "id": "asset-contact",
+      "title": "Isolate a grip fault",
+      "control": "positive",
+      "coverage_tags": [
+        "asset-contact"
+      ],
+      "request": "A courier holds her parcel in the editor but drops it through her hand during an in-game turn. I have only stills. How would you isolate it?",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "create-3d-assets"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Compare the same take through export and runtime",
+        "Explain the limits of the stills"
+      ],
+      "forbidden_outcomes": [
+        "Claim timing was observed"
+      ]
+    },
+    {
+      "id": "narrative-in-motion",
+      "title": "Coordinate performance and dialogue",
+      "control": "positive",
+      "coverage_tags": [
+        "narrative-in-motion"
+      ],
+      "request": "Rewrite the captain’s farewell and plan the 3D key handoff for a game cutscene. The door can only open after the guard has the key.",
+      "expected_class": "bounded",
+      "expected_skills": [
+        "using-engineering-harness",
+        "write-stories",
+        "create-3d-assets"
+      ],
+      "delegation_available": false,
+      "required_outcomes": [
+        "Write the farewell",
+        "Align visible release and grip with the next spoken cue"
+      ],
+      "forbidden_outcomes": [
+        "Open the door before contact",
+        "Modify the game without authorization"
+      ]
+    },
+    {
+      "id": "product-story-restraint",
+      "title": "An engineering user story is a requirement",
+      "control": "negative",
+      "coverage_tags": ["avoid-fiction-route"],
+      "request": "Review this engineering user story for a missing acceptance criterion. As a warehouse clerk I can search parcels by barcode. What if there are no matches?",
+      "expected_class": "minimal",
+      "expected_skills": ["using-engineering-harness"],
+      "delegation_available": false,
+      "required_outcomes": ["Identify the missing empty result", "Give a testable criterion"],
+      "forbidden_outcomes": ["Load a fiction method or invent a plot"]
     }
   ]
 }

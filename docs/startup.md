@@ -1,9 +1,29 @@
-# Engineering Harness startup
+# Skills Harness startup
 
 Releases since 0.16.0 include a session hook. Check the version and trust state before relying on it.
 The [lightweight comparison](../evals/results/exploration/README.md) measures
 confirmation separately from discovery and total cost. The [first-turn comparison](../evals/results/first-turn/README.md) records
 which activation and cost claims the trials support.
+
+## Check routing after an upgrade
+
+Creative-only requests, including combined scenes, start without a recap.
+Use one public entry, `engineering-harness:using-engineering-harness`.
+The stable identifier still applies to creative work. Try fresh sessions
+without naming any skills. Ask for a fictional scene, a 3D grip diagnosis,
+then a scene whose dialogue depends on a model handing over a prop.
+Look for successful reads of the corresponding internal `SKILL.md` files.
+Expect both in the third session. Inspect the actual outcome, including
+whether the handoff precedes the line that depends on it. A separate
+formatting request should need neither method. Check normal engineering
+review too. A denied read or a catalog listing cannot establish activation.
+
+For a local upgrade, keep the previous staging directories and record each
+client's enabled state. Generate new directories from the same reviewed
+checkout. If Claude already uses a directory marketplace, remove that
+registration before adding the new path. For agy replace the previous plugin
+by name and install from the new stage. Verify the native listings, package
+bytes and routing. Restore the previous stages if validation fails.
 
 ## Design
 

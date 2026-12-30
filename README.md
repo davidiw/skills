@@ -1,63 +1,54 @@
-# David's Skills
+# Skills Harness
 
-Install any of these plugins independently from the Codex marketplace in
-[`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+One install per client covers engineering, 3D assets and storytelling.
+The entry point follows the task, even when it crosses domains. The
+existing plugin ID `engineering-harness` and public skill name
+`using-engineering-harness` still work.
 
-| Plugin | Use it for |
+| Request | Internal guidance |
 | --- | --- |
-| [Create 3D Assets](plugins/create-3d-assets/skills/create-3d-assets/SKILL.md) | Modeling, motion, export and in-scene comparisons |
-| [Write Stories](plugins/write-stories/skills/write-stories/SKILL.md) | Fiction, dialogue, editing, branching stories and continuity |
-| [Engineering Harness](#engineering-harness) | Software and hardware engineering, verification and review |
+| Revise a scene or preserve a player's choices | [Write Stories](plugins/engineering-harness/skills/write-stories/SKILL.md) |
+| Model a prop or isolate a motion problem | [Create 3D Assets](plugins/engineering-harness/skills/create-3d-assets/SKILL.md) |
+| Build, assess or debug software and hardware | [Engineering workflows](#engineering-workflows) |
+| Create a playable scene | Combine the relevant methods and verify the transition from dialogue to action |
 
-## Install the creative plugins
+## Install
 
-Use a reviewed commit containing the plugins. For example, from this checkout
-after the commit has landed on GitHub, run the registration command once
-and choose either or both install commands.
+For **0.18.0**, use the full SHA of the reviewed merge on main.
+From a clean checkout updated to that merge, verify the commit and run
 
 ```bash
+git rev-parse HEAD
 codex plugin marketplace add davidiw/skills --ref "$(git rev-parse HEAD)"
-codex plugin add create-3d-assets@davidiw-skills
-codex plugin add write-stories@davidiw-skills
-```
-
-If the marketplace is already pinned to another revision, record that pin and
-your installed plugins before removing the registration with
-`codex plugin marketplace remove davidiw-skills`. Register the new revision and
-reinstall the plugins you use. Start a fresh session. Neither creative plugin
-requires Engineering Harness. The older harness tag below predates both.
-
-The optional [motion comparison tool](plugins/create-3d-assets/skills/create-3d-assets/references/motion.md)
-and its tests require Python 3, ffprobe and FFmpeg with libx264 and
-`-fps_mode` support. Run `python3 -B tests/test_compare_motion.py` from the checkout.
-
-## Engineering Harness
-
-Engineering Harness is an owned Codex plugin for making consequential software and hardware
-changes without imposing distributed-system ceremony on ordinary work. It helps
-an agent locate authority, reason about lifetime and contracts, preserve data
-and compatibility, and produce evidence appropriate to the actual risk.
-
-It is not a framework, architecture replacement, issue tracker, deployment
-system, mandatory document set, or durable-runtime vendor. Repository-specific
-instructions and accepted product decisions remain authoritative.
-
-Stable **0.17.0** simplifies routing, preserves existing profiles and
-checks native client traces. See the [changes and migration](CHANGELOG.md).
-
-### Install the harness alone
-
-Install the immutable **0.17.0** stable release:
-
-```bash
-codex plugin marketplace add davidiw/skills --ref v0.17.0
 codex plugin add engineering-harness@davidiw-skills
 ```
 
-To upgrade an existing registration pinned to an older release, first run
-`codex plugin marketplace remove davidiw-skills`, then run both commands above.
+For Claude and agy, [stage and install the native packages](docs/startup.md)
+from the same commit. Each exposes one router. The optional
+[motion helper](plugins/engineering-harness/skills/create-3d-assets/references/motion.md)
+and its tests require Python 3, ffprobe and FFmpeg with libx264 and
+`-fps_mode` support. Run `python3 -B tests/test_compare_motion.py` from the checkout.
 
-For 0.17.0 installations and upgrades, open `/hooks` in Codex CLI.
+### Upgrade from 0.17.0
+
+Record your current pin, enabled plugins, settings and hook trust. If the
+marketplace is pinned to an older revision, remove the registration with
+`codex plugin marketplace remove davidiw-skills`, then register and install
+as above. Verify the new package before removing old standalone copies
+with `codex plugin remove write-stories@davidiw-skills` and
+`codex plugin remove create-3d-assets@davidiw-skills` if present.
+Retire duplicate personal links. In a new session, try an ordinary story
+request and a model review. Check which internal files were actually read.
+See [changes and migration](CHANGELOG.md) for existing project profiles.
+
+After removal, repeat the requests in fresh sessions and check that all
+methods come from the unified plugin. To roll back, first run
+`codex plugin marketplace remove davidiw-skills`. Register the recorded
+commit again, reinstall the previous plugins and check their settings.
+For the earlier engineering-only tag the registration command is
+`codex plugin marketplace add davidiw/skills --ref v0.17.0`.
+
+For installations and upgrades, open `/hooks` in Codex CLI.
 Review the [startup command and files](docs/startup.md#codex) before
 trusting the hook. Start a fresh session and check delivery. If you leave
 the hook untrusted, invoke `$using-engineering-harness` explicitly when
@@ -75,7 +66,7 @@ codex plugin marketplace add /path/to/skills-checkout
 codex plugin add engineering-harness@davidiw-skills
 ```
 
-## Four workflows
+## Engineering workflows
 
 Ordinary requests can enter `change` through the public router when the client
 selects it. Invoke `$using-engineering-harness` when explicitly asking to
@@ -218,10 +209,12 @@ rewritten. See
 
 ## Internal skills
 
-The router progressively loads fourteen internal specialists:
+The router loads these methods as needed.
 
 | Skill | Normative responsibility |
 | --- | --- |
+| `write-stories` | Fiction, dialogue, player agency and continuity |
+| `create-3d-assets` | Models, rigging, movement, export and comparison in context |
 | `architecture-foundations` | Authority, quality scenarios, ownership, boundaries, and composition |
 | `durable-workflows` | Work lifetime, admission, replay, coalescing, fencing, and bounded units |
 | `interfaces-and-events` | Independently consumed contracts, event truth, delivery, and boundary types |
@@ -274,5 +267,5 @@ Release behavior and migration requirements are defined in
 [`plugins/engineering-harness/references/versioning.md`](plugins/engineering-harness/references/versioning.md) and recorded in
 [`CHANGELOG.md`](CHANGELOG.md).
 
-Engineering Harness is available under the
+Skills Harness is available under the
 [`BSD-3-Clause`](LICENSE) license.

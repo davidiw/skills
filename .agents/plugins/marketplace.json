@@ -15,30 +15,6 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Developer Tools"
-    },
-    {
-      "name": "create-3d-assets",
-      "source": {
-        "source": "local",
-        "path": "./plugins/create-3d-assets"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Design"
-    },
-    {
-      "name": "write-stories",
-      "source": {
-        "source": "local",
-        "path": "./plugins/write-stories"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Writing"
     }
   ]
 }

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.18.0 - Commit-pinned deployment
+
+Use the reviewed main merge SHA for this deployment. The previous stable
+tag remains available for rollback. Skills Harness combines engineering,
+3D assets and fiction under one entry point. It selects only the methods needed for the requested work
+and checks combined scenes across dialogue, motion and implementation.
+The session guidance now covers creative requests. Native packages carry
+the same internal references and motion helper.
+
+Migration from 0.17.0 — keep the existing plugin and router identifiers.
+Install the unified package from a reviewed commit. Verify both creative
+routes, then retire any standalone creative plugins and duplicate links.
+Restage Claude and agy from that same checkout. Check startup and hook
+trust after upgrading. Review the policy change before updating accepted
+project profiles to 0.18.0. Preserve project decisions and exceptions.
+Engineering invariants, schema and release gates are unchanged.
+
 ## 0.17.0 - 2026-12-27
 
 Startup reflects each new task once and preserves opt-outs. The router

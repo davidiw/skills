@@ -25,7 +25,8 @@ PUBLIC_REPOSITORY = "https://github.com/davidiw/skills"
 MARKETPLACE_PATH = ROOT / ".agents" / "plugins" / "marketplace.json"
 ROUTER_SKILL = "using-engineering-harness"
 SKILL_NAMES = {path.parent.name for path in (PLUGIN_ROOT / "skills").glob("*/SKILL.md")}
-SPECIALIST_SKILLS = SKILL_NAMES - {ROUTER_SKILL}
+CREATIVE_SKILLS = {"create-3d-assets", "write-stories"}
+SPECIALIST_SKILLS = SKILL_NAMES - {ROUTER_SKILL} - CREATIVE_SKILLS
 IMPLICIT_SKILLS = {ROUTER_SKILL}
 RUNGS = {
     "principle",
@@ -103,6 +104,11 @@ def validate_skills(errors: list[str]) -> None:
     names = {path.parent.name for path in skill_files}
     require(ROUTER_SKILL in names, f"public router skill is missing: {ROUTER_SKILL}", errors)
     require(names == SKILL_NAMES, "skill inventory changed during validation", errors)
+    router = PLUGIN_ROOT / "skills" / ROUTER_SKILL / "SKILL.md"
+    routes = set(LINK_PATTERN.findall(router.read_text(encoding="utf-8"))) if router.is_file() else set()
+    for name in CREATIVE_SKILLS:
+        require(name in names and f"../{name}/SKILL.md" in routes,
+                f"{name}: missing internal creative route", errors)
     descriptions: set[str] = set()
     for path in skill_files:
         frontmatter = parse_frontmatter(path, errors)
@@ -1005,6 +1011,8 @@ def validate_eval_receipts(
 
 def validate_manifest_sources_and_version(errors: list[str]) -> None:
     manifest = json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    require(manifest.get("interface", {}).get("category") == "Developer Tools",
+            "manifest and marketplace categories differ", errors)
     require(manifest.get("name") == "engineering-harness", "unexpected plugin name", errors)
     require(manifest.get("skills") == "./skills/", "manifest must expose ./skills/", errors)
     require(manifest.get("homepage") == PUBLIC_REPOSITORY, "manifest homepage is incorrect", errors)
@@ -1066,41 +1074,21 @@ def validate_marketplace(marketplace: dict, errors: list[str]) -> None:
     require((project["name"], project["kind"]) == ("davidiw/skills", "codex-plugin-marketplace")
             and profile["sources"].get("marketplace") == str(MARKETPLACE_PATH.relative_to(ROOT)),
             "repository profile must identify the skills marketplace", errors)
-    expected = {}
-    for root in sorted((ROOT / "plugins").iterdir()):
-        name = root.name
-        if root.is_symlink() or not root.is_dir():
-            errors.append(f"{name}: expected a local plugin directory")
-            continue
-        path = root / ".codex-plugin/plugin.json"
-        if not path.is_file():
-            errors.append(f"{name}: missing plugin manifest")
-            continue
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-        category = manifest.get("interface", {}).get("category")
-        require(isinstance(category, str) and bool(category.strip()), f"{name}: missing category", errors)
-        require(manifest.get("name") == name, f"{name}: mismatched plugin name", errors)
-        require(manifest.get("skills") == "./skills/", f"{name}: invalid skills root", errors)
-        expected[name] = {
-            "name": name,
-            "source": {"source": "local", "path": f"./plugins/{name}"},
+    root = ROOT / "plugins" / "engineering-harness"
+    manifests = list(root.parent.glob("*/.codex-plugin/plugin.json"))
+    require(manifests == [root / ".codex-plugin/plugin.json"] and not root.is_symlink(),
+            "all skills must ship in the single harness plugin", errors)
+    expected = {
+        "name": "davidiw-skills",
+        "interface": {"displayName": "David's Skills"},
+        "plugins": [{
+            "name": "engineering-harness",
+            "source": {"source": "local", "path": "./plugins/engineering-harness"},
             "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
-            "category": category,
-        }
-        if root != PLUGIN_ROOT:
-            validate_runtime_boundary(root, errors)
-            require("hooks" not in manifest and not (root / "hooks").exists(),
-                    f"{name}: unexpected startup hooks", errors)
-            require(any((root / "skills").glob("*/SKILL.md")), f"{name}: missing skill", errors)
-
-    entries = marketplace.get("plugins")
-    require(marketplace.get("name") == "davidiw-skills"
-            and marketplace.get("interface") == {"displayName": "David's Skills"}
-            and set(marketplace) == {"name", "interface", "plugins"}
-            and isinstance(entries, list) and len(entries) == len(expected)
-            and all(entry in entries for entry in expected.values()),
-            "marketplace differs from plugin inventory or installation policy", errors)
-
+            "category": "Developer Tools",
+        }],
+    }
+    require(marketplace == expected, "marketplace must offer one optional harness", errors)
 
 
 def validate_repository_layout(repository_root: Path, errors: list[str]) -> None:
