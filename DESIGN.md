@@ -55,7 +55,11 @@ facts for their eval case. Neither can override the authorities above.
 
 ## Install boundary
 
-The marketplace installs only `plugins/engineering-harness/`. That directory owns
+Each marketplace entry installs its own directory under `plugins/`.
+The two creative plugins own their respective skills and have no harness
+dependency or startup hooks. Their versions are independent of harness policy.
+
+The Engineering Harness entry installs `plugins/engineering-harness/`. That directory owns
 runtime skills, references, templates, the manifest, license, and the profile
 scanner/validator consumed by adoption. Runtime file links stay within it.
 Repository rules, architecture/provenance, generators, package validators, tests,

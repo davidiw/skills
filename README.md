@@ -1,4 +1,37 @@
-# Engineering Harness
+# David's Skills
+
+Install any of these plugins independently from the Codex marketplace in
+[`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
+
+| Plugin | Use it for |
+| --- | --- |
+| [Create 3D Assets](plugins/create-3d-assets/skills/create-3d-assets/SKILL.md) | Modeling, motion, export and in-scene comparisons |
+| [Write Stories](plugins/write-stories/skills/write-stories/SKILL.md) | Fiction, dialogue, editing, branching stories and continuity |
+| [Engineering Harness](#engineering-harness) | Software and hardware engineering, verification and review |
+
+## Install the creative plugins
+
+Use a reviewed commit containing the plugins. For example, from this checkout
+after the commit has landed on GitHub, run the registration command once
+and choose either or both install commands.
+
+```bash
+codex plugin marketplace add davidiw/skills --ref "$(git rev-parse HEAD)"
+codex plugin add create-3d-assets@davidiw-skills
+codex plugin add write-stories@davidiw-skills
+```
+
+If the marketplace is already pinned to another revision, record that pin and
+your installed plugins before removing the registration with
+`codex plugin marketplace remove davidiw-skills`. Register the new revision and
+reinstall the plugins you use. Start a fresh session. Neither creative plugin
+requires Engineering Harness. The older harness tag below predates both.
+
+The optional [motion comparison tool](plugins/create-3d-assets/skills/create-3d-assets/references/motion.md)
+and its tests require Python 3, ffprobe and FFmpeg with libx264 and
+`-fps_mode` support. Run `python3 tests/test_compare_motion.py` from the checkout.
+
+## Engineering Harness
 
 Engineering Harness is an owned Codex plugin for making consequential software and hardware
 changes without imposing distributed-system ceremony on ordinary work. It helps
@@ -9,14 +42,10 @@ It is not a framework, architecture replacement, issue tracker, deployment
 system, mandatory document set, or durable-runtime vendor. Repository-specific
 instructions and accepted product decisions remain authoritative.
 
-The repository includes a Codex marketplace at
-`.agents/plugins/marketplace.json`. Adding this repository as a marketplace
-exposes the `plugins/engineering-harness/` runtime plugin for installation.
-
 Stable **0.17.0** simplifies routing, preserves existing profiles and
 checks native client traces. See the [changes and migration](CHANGELOG.md).
 
-## Install
+### Install the harness alone
 
 Install the immutable **0.17.0** stable release:
 

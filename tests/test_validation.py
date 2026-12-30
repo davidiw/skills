@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from profile_repository import agent_routing, check_drift, propose_profile, scan_repository  # noqa: E402
 from render_invariants import OUTPUT, render  # noqa: E402
-from validate_package import validate_eval_receipt, validate_evals, validate_field_work_matrix  # noqa: E402
+from validate_package import (  # noqa: E402
+    validate_eval_receipt, validate_evals, validate_field_work_matrix, validate_marketplace,
+)
 from validate_profile import validate_profile  # noqa: E402
 
 
@@ -498,28 +500,29 @@ class MarketplaceMetadataTest(unittest.TestCase):
             "https://github.com/davidiw/skills/project-profile.schema.json",
         )
 
-    def test_marketplace_exposes_only_runtime_plugin(self) -> None:
-        manifest = json.loads((PLUGIN_ROOT / ".codex-plugin" / "plugin.json").read_text())
-        marketplace = json.loads(
-            (ROOT / ".agents" / "plugins" / "marketplace.json").read_text()
-        )
-
-        self.assertEqual(marketplace["name"], "davidiw-skills")
-        self.assertEqual(marketplace["interface"], {"displayName": "David's Skills"})
-        self.assertEqual(
-            marketplace["plugins"],
-            [
-                {
-                    "name": manifest["name"],
-                    "source": {"source": "local", "path": "./plugins/engineering-harness"},
-                    "policy": {
-                        "installation": "AVAILABLE",
-                        "authentication": "ON_INSTALL",
-                    },
-                    "category": "Developer Tools",
-                }
-            ],
-        )
+    def test_marketplace_requires_all_three_independent_plugins(self) -> None:
+        marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+        entries = marketplace["plugins"]
+        self.assertEqual([p["name"] for p in entries],
+                         ["engineering-harness", "create-3d-assets", "write-stories"])
+        errors = []
+        validate_marketplace(marketplace, errors)
+        self.assertEqual(errors, [])
+        for change in ("missing", "duplicate", "redirect", "forced"):
+            with self.subTest(change=change):
+                altered = copy.deepcopy(marketplace)
+                plugins = altered["plugins"]
+                if change == "missing":
+                    plugins.pop()
+                elif change == "duplicate":
+                    plugins.append(plugins[0])
+                elif change == "redirect":
+                    plugins[1]["source"]["path"] = "./plugins/engineering-harness"
+                else:
+                    plugins[2]["policy"]["installation"] = "INSTALLED_BY_DEFAULT"
+                errors = []
+                validate_marketplace(altered, errors)
+                self.assertIn("marketplace differs from approved plugin list", errors)
 
 
 class EvaluationCorpusTest(unittest.TestCase):

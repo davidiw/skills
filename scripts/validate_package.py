@@ -1057,27 +1057,45 @@ def validate_manifest_sources_and_version(errors: list[str]) -> None:
     for authority in ("DESIGN.md", "references/invariants.json", "references/capability-activation.json", "references/versioning.md"):
         require(authority in agent_rules, f"AGENTS.md is missing authority pointer: {authority}", errors)
 
-    marketplace = json.loads(MARKETPLACE_PATH.read_text(encoding="utf-8"))
-    expected_marketplace = {
+    validate_marketplace(json.loads(MARKETPLACE_PATH.read_text(encoding="utf-8")), errors)
+
+
+def validate_marketplace(marketplace: dict, errors: list[str]) -> None:
+    categories = {
+        "engineering-harness": "Developer Tools",
+        "create-3d-assets": "Design",
+        "write-stories": "Writing",
+    }
+    expected = {
         "name": "davidiw-skills",
         "interface": {"displayName": "David's Skills"},
         "plugins": [
             {
-                "name": manifest.get("name"),
-                "source": {"source": "local", "path": "./plugins/engineering-harness"},
-                "policy": {
-                    "installation": "AVAILABLE",
-                    "authentication": "ON_INSTALL",
-                },
-                "category": "Developer Tools",
+                "name": name,
+                "source": {"source": "local", "path": f"./plugins/{name}"},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                "category": category,
             }
+            for name, category in categories.items()
         ],
     }
-    require(
-        marketplace == expected_marketplace,
-        "marketplace metadata differs from the runtime engineering-harness plugin",
-        errors,
-    )
+    require(marketplace == expected, "marketplace differs from approved plugin list", errors)
+    for name, category in categories.items():
+        root = ROOT / "plugins" / name
+        if root.is_symlink() or not root.is_dir():
+            errors.append(f"{name}: expected a local plugin directory")
+            continue
+        manifest = json.loads((root / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+        require(manifest.get("name") == name, f"{name}: mismatched plugin name", errors)
+        require(manifest.get("interface", {}).get("category") == category,
+                f"{name}: marketplace category mismatch", errors)
+        require(manifest.get("skills") == "./skills/", f"{name}: invalid skills root", errors)
+        if root != PLUGIN_ROOT:
+            validate_runtime_boundary(root, errors)
+            require(not (root / "hooks").exists(), f"{name}: unexpected startup hooks", errors)
+            skill = root / "skills" / name / "SKILL.md"
+            require(skill.is_file() and skill.resolve().is_relative_to(root.resolve()),
+                    f"{name}: missing or external skill", errors)
 
 
 def validate_repository_layout(repository_root: Path, errors: list[str]) -> None:
