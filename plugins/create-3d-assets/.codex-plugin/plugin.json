@@ -1,0 +1,26 @@
+{
+  "name": "create-3d-assets",
+  "version": "0.1.0",
+  "description": "Build, evaluate and deliver 3D assets in their intended scenes. Compare aligned motion clips with a local FFmpeg helper.",
+  "author": {
+    "name": "davidiw"
+  },
+  "repository": "https://github.com/davidiw/skills",
+  "license": "BSD-3-Clause",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Create 3D Assets",
+    "shortDescription": "Build and compare models in motion and in context",
+    "longDescription": "Build, evaluate and deliver 3D assets in their intended scenes. Compare aligned motion clips with a local FFmpeg helper.",
+    "developerName": "davidiw",
+    "category": "Design",
+    "defaultPrompt": [
+      "Use $create-3d-assets to improve this character and compare it with the original in a working scene."
+    ],
+    "capabilities": [
+      "3D modeling",
+      "Animation review",
+      "Motion comparison"
+    ]
+  }
+}
