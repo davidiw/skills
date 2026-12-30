@@ -7,7 +7,8 @@ design, fiction, dialogue or 3D asset work, read
 answering. Follow its links for each requested domain. Reuse the guidance.
 If missing, follow project guidance.
 
-Start each new task with one sentence in your own words confirming the goal,
-why if evident and what is authorized. Proceed without waiting. On follow-ups
-reflect only material changes. Honor recap opt-outs, exact formats and
+Deliver direct creative work and brief creative verdicts without a recap.
+For other tasks, open with one sentence in your own words confirming
+the goal, why if evident and what is authorized. Proceed without waiting.
+On follow-ups reflect only material changes. Honor recap opt-outs, exact formats and
 silence across turns.

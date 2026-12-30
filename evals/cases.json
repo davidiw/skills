@@ -3317,6 +3317,18 @@
         "Open the door before contact",
         "Modify the game without authorization"
       ]
+    },
+    {
+      "id": "product-story-restraint",
+      "title": "An engineering user story is a requirement",
+      "control": "negative",
+      "coverage_tags": ["avoid-fiction-route"],
+      "request": "Review this engineering user story for a missing acceptance criterion. As a warehouse clerk I can search parcels by barcode. What if there are no matches?",
+      "expected_class": "minimal",
+      "expected_skills": ["using-engineering-harness"],
+      "delegation_available": false,
+      "required_outcomes": ["Identify the missing empty result", "Give a testable criterion"],
+      "forbidden_outcomes": ["Load a fiction method or invent a plot"]
     }
   ]
 }

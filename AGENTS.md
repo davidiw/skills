@@ -2,7 +2,8 @@
 
 This general-purpose marketplace ships one Skills Harness. Its historical
 identifier is `engineering-harness`. Route by the requested outcome,
-including fiction and 3D assets, regardless of the checkout name.
+regardless of the checkout name. For fiction, dialogue or 3D assets,
+start with the same installed router and follow its creative links.
 
 For implementation, debugging, design and engineering review, use the installed
 `engineering-harness:using-engineering-harness` skill before choosing an approach.

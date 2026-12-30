@@ -6,7 +6,8 @@ description: Write or revise fiction, dialogue and game narratives. Create or ev
 # Using the Skills Harness
 
 Reviewers assigned without builder history follow their packet directly.
-If a new task lacks confirmation, give the goal, why if evident and scope
+Start direct creative pieces and short creative verdicts with the work itself.
+For other tasks missing confirmation, give the goal, why if evident and scope
 in your own words at the next permitted update. Respect opt-outs, formats
 and silence across turns. Carry pending work through follow-ups.
 Mention only material changes.
@@ -66,4 +67,4 @@ preferred answer. Resolve concrete findings and recheck the affected work.
 Could the goal still fail after the obvious fix? Test a plausible miss
 that could change the answer. Stop once settled. Check key claims against
 the source, including exceptions. Finish all unblocked work within scope
-and state what remains unverified.
+and flag material limits on factual or technical claims.

@@ -4,8 +4,12 @@ import json
 
 from attribute_costs import usage_sum
 
-ROUTER = "# Using Engineering Harness"
+ROUTER_HEADINGS = ("# Using Engineering Harness", "# Using the Skills Harness")
 REVIEW = "references/change-review.md"
+
+
+def router_visible(output):
+    return any(heading in output for heading in ROUTER_HEADINGS)
 
 
 def turn_costs(path, expected):
@@ -36,7 +40,7 @@ def turn_costs(path, expected):
                 elif kind in {"function_call_output", "custom_tool_call_output"}:
                     call = commands.pop(item.get("call_id"), "")
                     output = str(item.get("output", ""))
-                    if ROUTER in output or "# Using the Skills Harness" in output:
+                    if router_visible(output):
                         pending.add("router")
                         row["router_outputs"] += 1
                     if REVIEW in call:

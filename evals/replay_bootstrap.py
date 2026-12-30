@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from engineering_harness import delivery
-from turn_costs import turn_costs
+from turn_costs import router_visible, turn_costs
 from replay_continuation import complete_trials, records, score
 from replay_sandbox import fixture_files
 from run_natural_matrix import parse_events
@@ -54,7 +54,7 @@ def assess(source, runs, matrix_name="bootstrap-matrix.json"):
                 output = item.get("aggregated_output") or ""
                 if "# Builder Checkpoints" in output and not builder_turn:
                     builder_turn = index
-                if "# Using Engineering Harness" in output or "# Using the Skills Harness" in output:
+                if router_visible(output):
                     if not reads:
                         first_read_command = (index, item["id"])
                     reads.append(index)

@@ -1075,7 +1075,8 @@ def validate_marketplace(marketplace: dict, errors: list[str]) -> None:
             and profile["sources"].get("marketplace") == str(MARKETPLACE_PATH.relative_to(ROOT)),
             "repository profile must identify the skills marketplace", errors)
     root = ROOT / "plugins" / "engineering-harness"
-    require(set(root.parent.iterdir()) == {root} and root.is_dir() and not root.is_symlink(),
+    manifests = list(root.parent.glob("*/.codex-plugin/plugin.json"))
+    require(manifests == [root / ".codex-plugin/plugin.json"] and not root.is_symlink(),
             "all skills must ship in the single harness plugin", errors)
     expected = {
         "name": "davidiw-skills",

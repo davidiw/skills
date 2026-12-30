@@ -1,9 +1,10 @@
 # Changelog
 
-## 0.18.0 - Unreleased
+## 0.18.0 - Commit-pinned deployment
 
-Skills Harness combines engineering, 3D assets and fiction under one
-entry point. It selects only the methods needed for the requested work
+Use the reviewed main merge SHA for this deployment. The previous stable
+tag remains available for rollback. Skills Harness combines engineering,
+3D assets and fiction under one entry point. It selects only the methods needed for the requested work
 and checks combined scenes across dialogue, motion and implementation.
 The session guidance now covers creative requests. Native packages carry
 the same internal references and motion helper.

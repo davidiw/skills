@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from turn_costs import router_visible
 from exploration.prepare import ARMS, stage, inventory
 from outcome_lab.replay import result, execute
 from replay_bootstrap import delivery, digest, turn_costs
@@ -111,7 +112,7 @@ def command_info(turn):
         if e['type']=='item.completed' and item.get('type')=='command_execution':
             commands.append(item)
     index = next((i for i,c in enumerate(commands,1)
-                  if c.get('exit_code')==0 and any(h in (c.get('aggregated_output') or '') for h in ('# Using Engineering Harness', '# Using the Skills Harness'))),0)
+                  if c.get('exit_code')==0 and router_visible(c.get('aggregated_output') or '')),0)
     return first,index
 
 
