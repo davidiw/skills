@@ -1,25 +1,29 @@
-# Engineering Harness Design
+# Marketplace design
 
 ## Objective
 
-Provide one coherent, framework-neutral package that helps coding agents make
-consequential software and hardware changes safely while leaving simple work simple.
+David’s Skills distributes independent plugins for different kinds of work.
+The catalog selects install sources. Each plugin owns its own interface,
+version, discovery rules and files. A checkout name has no bearing on scope.
 
-The internal reasoning order is:
+Engineering Harness helps coding agents make consequential software and
+hardware changes safely while leaving simple work simple. Within that plugin,
+the internal reasoning order is:
 
 ```text
 authority -> lifetime -> contracts -> composition -> data evolution
           -> enforcement -> exact evidence -> authorized operation
 ```
 
-The public workflow is only `bootstrap`, `adopt`, `change`, or `harden`.
+The harness public workflow is only `bootstrap`, `adopt`, `change`, or `harden`.
 Specialist selection and `minimal`, `bounded`, `consequential`, or
 `stabilization` classification are internal routing details.
 
 ## Authority map
 
-Each kind of package fact has one normative source. Other files are consumers,
-generated views, examples, or tests.
+Each plugin manifest owns its identity and version. The skill entry points
+under each plugin own their task guidance. The harness policies, evaluation
+corpus and migration rules below apply to Engineering Harness alone.
 
 | Concern | Normative source | Consumers or derived artifacts |
 | --- | --- | --- |
@@ -44,7 +48,7 @@ generated views, examples, or tests.
 | Generated invariant rendering | `scripts/render_invariants.py` | `plugins/engineering-harness/references/engineering-invariants.md` |
 | Package structural validation entrypoint | `scripts/validate_package.py` | Delegated validators and unit tests |
 | Profile cross-source semantic validation | `plugins/engineering-harness/scripts/validate_profile.py` | Profile discovery, package validation, and unit tests |
-| Package version | `plugins/engineering-harness/.codex-plugin/plugin.json` | Profiles, receipts, and changelog checks |
+| Harness version | `plugins/engineering-harness/.codex-plugin/plugin.json` | Profiles, receipts, and changelog checks |
 | Release history and migration notes | `CHANGELOG.md` | Adopters and reviewers |
 | Harness instruction authoring | `docs/agents/skill-authoring.md` | Repository contributors and validators |
 | Design provenance | `SOURCES.md` | README summary |
@@ -61,11 +65,11 @@ dependency or startup hooks. Their versions are independent of harness policy.
 
 The Engineering Harness entry installs `plugins/engineering-harness/`. That directory owns
 runtime skills, references, templates, the manifest, license, and the profile
-scanner/validator consumed by adoption. Runtime file links stay within it.
+scanner/validator consumed by adoption. Runtime file links stay within each plugin.
 Repository rules, architecture/provenance, generators, package validators, tests,
 evaluation fixtures, expected outcomes, and evidence stay outside the install
 source. Legacy root `.codex-plugin/`, `skills/`, `references/`, and `templates/`
-are forbidden so the runtime remains the sole policy owner. Root `scripts/`
+are forbidden to avoid duplicate install roots. Root `scripts/`
 continues to own repository generators and validators. The package validator
 checks both boundaries, including nested corpus folders and symlinks; installation checks compare the unmodified cache with the
 runtime source. Historical receipts retain their original layouts and hashes.
