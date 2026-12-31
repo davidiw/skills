@@ -54,6 +54,19 @@ actual run, launches, reference planes and transitions a model does and does not
 cover. Request fabricator review of concrete process conflicts; do not invent a
 service or guarantee that the assembler does not offer.
 
+## Hand off a ready-to-print filament project
+
+Open the exact download in the intended slicer. Check that the printer, nozzle,
+material, layer height and support settings survive reload and that each part
+matches the final export in shape, count and print orientation. If the slicer
+discards the configuration and imports only geometry, correct the project and
+repeat the reload before labeling it ready to print.
+
+Inspect the toolpaths the operator will print. Verify that each intended part
+receives extrusion from its first layer through its expected height, and inspect
+critical bridges, retaining lips and support interfaces in layer view. Label a
+viewing assembly as such when handing it over for design review.
+
 ## Complete the correction and handback
 
 For a demonstrated export or placement fault, correct its authoritative producer
